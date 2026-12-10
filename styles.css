@@ -7885,3 +7885,10 @@ body {
 .studio-meta a:hover {
   text-decoration-color: #d0582a;
 }
+
+.studio-copy {
+  font-size: 10px;
+  color: #b8b8b8;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
