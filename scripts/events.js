@@ -210,6 +210,9 @@
         <div class="client-guide-contact">
           <span class="client-guide-cta-label">Discuss ${article} ${sectionName} project:</span>
           <span class="client-guide-icons">
+            <a href="tel:+919886402289" title="Call +91 98864 02289" aria-label="Call +91 98864 02289">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2.2 1.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </a>
             <a href="mailto:vikram@testingwaters.net?subject=${mailSubject}" title="Email vikram@testingwaters.net" aria-label="Email">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
             </a>
