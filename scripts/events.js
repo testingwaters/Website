@@ -278,7 +278,7 @@
       const panel = document.getElementById(item.panelId);
       applyStyle(
         document.body,
-        `transition: all 0.5s ease-in-out; background-image: url(${item.image}); background-size: 100% 100%;`
+        `transition: all 0.5s ease-in-out; background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(${item.image}); background-size: 100% 100%;`
       );
       applyStyle(startScreen, "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;");
       DISCIPLINES.forEach((other) => {
@@ -298,7 +298,7 @@
     function openStartScreen() {
       applyStyle(
         document.body,
-        "transition: all 0.5s ease-in-out; background-image: url(Images/cover.jpg); background-size: 100% 100%;"
+        "transition: all 0.5s ease-in-out; background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(Images/cover.jpg); background-size: 100% 100%;"
       );
       DISCIPLINES.forEach((item) => {
         applyStyle(

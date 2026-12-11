@@ -9,7 +9,7 @@ body {
     perspective: 1400px;
     transform-style: preserve-3d;
     height: 100%;
-    background-image: url(Images/cover.jpg);
+    background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(Images/cover.jpg);
     background-repeat:no-repeat;
     background-color: transparent;
     background-size: 100% 100%;
@@ -7944,14 +7944,4 @@ body {
 .step-dot.is-active {
   background: #ffffff;
   border-color: #ffffff;
-}
-
-/* Subtle dark scrim over background images for foreground legibility */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: rgba(16, 16, 16, 0.35);
-  pointer-events: none;
-  z-index: 0;
 }
