@@ -377,48 +377,211 @@
   outline: none;
 }
 
-/* Lightbox for on-demand media */
-.tw-lightbox {
+/* Dedicated On-Demand Media Gallery Modal */
+.tw-gallery-modal {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(14, 14, 14, 0.9);
+  backdrop-filter: blur(6px);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 20px;
 }
 
-.tw-lightbox[hidden] {
+.tw-gallery-modal[hidden] {
   display: none;
 }
 
-.tw-lightbox-img {
-  max-width: min(90vw, 960px);
-  max-height: 78vh;
-  border-radius: 4px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+.tw-gallery-dialog {
+  width: min(92vw, 920px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(30, 30, 30, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
 }
 
-.tw-lightbox-caption {
-  margin-top: 10px;
-  font-size: 12px;
-  color: #e6e6e6;
+.tw-gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(20, 20, 20, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.tw-lightbox-close {
-  position: absolute;
-  top: 16px;
-  right: 22px;
-  background: rgba(40, 40, 40, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+.tw-gallery-title {
+  font-size: 13px;
+  font-weight: bold;
   color: #ffffff;
-  font-size: 20px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tw-gallery-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.tw-gallery-counter {
+  font-size: 11px;
+  color: #b8b8b8;
+}
+
+.tw-gallery-close {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e6e6e6;
+  font-size: 18px;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
   cursor: pointer;
+}
+
+.tw-gallery-close:hover,
+.tw-gallery-close:focus-visible {
+  border-color: #d0582a;
+  color: #ffffff;
+  outline: none;
+}
+
+.tw-gallery-stage {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 48px;
+  background: #121212;
+  overflow: hidden;
+}
+
+.tw-gallery-media {
+  max-width: 100%;
+  max-height: 58vh;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.tw-gallery-doc-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(40, 40, 40, 0.9);
+  color: #f2f2f2;
+  text-align: center;
+}
+
+.tw-gallery-doc-link {
+  padding: 7px 14px;
+  border-radius: 4px;
+  background: #d0582a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.tw-gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  background: rgba(24, 24, 24, 0.85);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tw-gallery-nav:hover,
+.tw-gallery-nav:focus-visible {
+  border-color: #d0582a;
+  background: rgba(208, 88, 42, 0.3);
+  outline: none;
+}
+
+.tw-gallery-nav[hidden] {
+  display: none;
+}
+
+.tw-gallery-prev {
+  left: 10px;
+}
+
+.tw-gallery-next {
+  right: 10px;
+}
+
+.tw-gallery-caption {
+  padding: 8px 14px;
+  font-size: 12px;
+  color: #d8d8d8;
+  text-align: center;
+  background: rgba(24, 24, 24, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tw-gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  background: rgba(20, 20, 20, 0.98);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tw-gallery-thumbs[hidden] {
+  display: none;
+}
+
+.tw-gallery-thumb {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #1a1a1a;
+  color: #f3a688;
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tw-gallery-thumb.is-active {
+  border-color: #d0582a;
+}
+
+.tw-gallery-thumb img,
+.tw-gallery-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Small screens: responsive bottom dock so the chat stays reachable and readable */

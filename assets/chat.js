@@ -254,10 +254,22 @@
           <button type="submit" class="tw-chat-send">Ask</button>
         </form>
       </section>
-      <div class="tw-lightbox" id="tw-lightbox" hidden role="dialog" aria-modal="true" aria-label="Media preview">
-        <button type="button" class="tw-lightbox-close" id="tw-lightbox-close" aria-label="Close preview">&times;</button>
-        <img class="tw-lightbox-img" id="tw-lightbox-img" alt="" />
-        <div class="tw-lightbox-caption" id="tw-lightbox-caption"></div>
+      <div class="tw-gallery-modal" id="tw-gallery-modal" hidden role="dialog" aria-modal="true" aria-label="Project media gallery">
+        <div class="tw-gallery-dialog">
+          <header class="tw-gallery-header">
+            <span class="tw-gallery-title" id="tw-gallery-title"></span>
+            <div class="tw-gallery-meta">
+              <span class="tw-gallery-counter" id="tw-gallery-counter"></span>
+              <button type="button" class="tw-gallery-close" id="tw-gallery-close" aria-label="Close gallery">&times;</button>
+            </div>
+          </header>
+          <div class="tw-gallery-stage" id="tw-gallery-stage">
+            <button type="button" class="tw-gallery-nav tw-gallery-prev" id="tw-gallery-prev" aria-label="Previous media">&#8249;</button>
+            <button type="button" class="tw-gallery-nav tw-gallery-next" id="tw-gallery-next" aria-label="Next media">&#8250;</button>
+          </div>
+          <div class="tw-gallery-caption" id="tw-gallery-caption"></div>
+          <div class="tw-gallery-thumbs" id="tw-gallery-thumbs"></div>
+        </div>
       </div>
     `;
 
@@ -276,10 +288,15 @@
       form: root.querySelector("#tw-chat-form"),
       input: root.querySelector("#tw-chat-input"),
       micBtn: root.querySelector("#tw-chat-mic"),
-      lightbox: root.querySelector("#tw-lightbox"),
-      lightboxImg: root.querySelector("#tw-lightbox-img"),
-      lightboxCaption: root.querySelector("#tw-lightbox-caption"),
-      lightboxClose: root.querySelector("#tw-lightbox-close")
+      galleryModal: root.querySelector("#tw-gallery-modal"),
+      galleryTitle: root.querySelector("#tw-gallery-title"),
+      galleryCounter: root.querySelector("#tw-gallery-counter"),
+      galleryClose: root.querySelector("#tw-gallery-close"),
+      galleryStage: root.querySelector("#tw-gallery-stage"),
+      galleryPrev: root.querySelector("#tw-gallery-prev"),
+      galleryNext: root.querySelector("#tw-gallery-next"),
+      galleryCaption: root.querySelector("#tw-gallery-caption"),
+      galleryThumbs: root.querySelector("#tw-gallery-thumbs")
     };
   }
 
@@ -290,16 +307,98 @@
       ui.messages.scrollTop = ui.messages.scrollHeight;
     }
 
-    function openLightbox(src, caption) {
-      ui.lightboxImg.src = src;
-      ui.lightboxImg.alt = caption || "";
-      ui.lightboxCaption.textContent = caption || "";
-      ui.lightbox.hidden = false;
+    const galleryState = {
+      title: "",
+      items: [],
+      index: 0
+    };
+
+    function renderGalleryItem() {
+      const { items, index, title } = galleryState;
+      const item = items[index];
+      if (!item) return;
+
+      ui.galleryStage.querySelectorAll(".tw-gallery-media, .tw-gallery-doc-card").forEach((el) => el.remove());
+
+      if (item.type === "video") {
+        const video = document.createElement("video");
+        video.className = "tw-gallery-media";
+        video.src = item.path;
+        video.controls = true;
+        video.preload = "metadata";
+        ui.galleryStage.insertBefore(video, ui.galleryNext);
+      } else if (item.type === "document") {
+        const card = document.createElement("div");
+        card.className = "tw-gallery-doc-card";
+        card.innerHTML = `
+          <div>${escapeHtml(item.caption || item.name || "Document")}</div>
+          <a class="tw-gallery-doc-link" href="${escapeHtml(item.path)}" target="_blank" rel="noopener noreferrer">Open Document</a>
+        `;
+        ui.galleryStage.insertBefore(card, ui.galleryNext);
+      } else {
+        const img = document.createElement("img");
+        img.className = "tw-gallery-media";
+        img.src = item.path;
+        img.alt = item.caption || title;
+        ui.galleryStage.insertBefore(img, ui.galleryNext);
+      }
+
+      ui.galleryTitle.textContent = title;
+      ui.galleryCounter.textContent = `${index + 1} / ${items.length}`;
+      ui.galleryCaption.textContent = item.caption || item.name || title;
+
+      const multi = items.length > 1;
+      ui.galleryPrev.hidden = !multi;
+      ui.galleryNext.hidden = !multi;
+      ui.galleryThumbs.hidden = !multi;
+
+      ui.galleryThumbs.querySelectorAll(".tw-gallery-thumb").forEach((btn, i) => {
+        btn.classList.toggle("is-active", i === index);
+      });
     }
 
-    function closeLightbox() {
-      ui.lightbox.hidden = true;
-      ui.lightboxImg.removeAttribute("src");
+    function openGallery(entry, startIndex = 0) {
+      const items = getMediaItems(entry);
+      if (!items.length) return;
+      galleryState.title = entry.title || "Testing Waters Media";
+      galleryState.items = items;
+      galleryState.index = Math.max(0, Math.min(startIndex, items.length - 1));
+
+      ui.galleryThumbs.innerHTML = "";
+      items.forEach((item, i) => {
+        const thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "tw-gallery-thumb";
+        thumb.setAttribute("aria-label", item.caption || `Item ${i + 1}`);
+        if (item.type === "video") {
+          thumb.innerHTML = `<video src="${escapeHtml(item.path)}" preload="metadata" muted></video>`;
+        } else if (item.type === "document") {
+          thumb.textContent = "PDF";
+        } else {
+          thumb.innerHTML = `<img src="${escapeHtml(item.path)}" loading="lazy" alt="" />`;
+        }
+        thumb.addEventListener("click", () => {
+          galleryState.index = i;
+          renderGalleryItem();
+        });
+        ui.galleryThumbs.appendChild(thumb);
+      });
+
+      renderGalleryItem();
+      ui.galleryModal.hidden = false;
+      ui.galleryClose.focus();
+    }
+
+    function closeGallery() {
+      ui.galleryModal.hidden = true;
+      ui.galleryStage.querySelectorAll(".tw-gallery-media, .tw-gallery-doc-card").forEach((el) => el.remove());
+      galleryState.items = [];
+    }
+
+    function stepGallery(delta) {
+      if (!galleryState.items.length) return;
+      galleryState.index = (galleryState.index + delta + galleryState.items.length) % galleryState.items.length;
+      renderGalleryItem();
     }
 
     function appendUserMessage(text) {
@@ -307,46 +406,6 @@
       el.className = "tw-msg tw-msg--user";
       el.textContent = text;
       ui.messages.appendChild(el);
-      scrollToBottom();
-    }
-
-    function renderMediaStrip(container, entry) {
-      const items = getMediaItems(entry);
-      if (!items.length) return;
-      const strip = document.createElement("div");
-      strip.className = "tw-media-strip";
-
-      items.forEach((item) => {
-        if (item.type === "document") {
-          const link = document.createElement("a");
-          link.className = "tw-media-card tw-media-doc";
-          link.href = item.path;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = item.caption || item.name;
-          strip.appendChild(link);
-          return;
-        }
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tw-media-card";
-        if (item.type === "video") {
-          btn.innerHTML = `
-            <video src="${escapeHtml(item.path)}" preload="metadata" muted></video>
-            <span class="tw-media-caption">${escapeHtml(item.caption || item.name)}</span>
-          `;
-        } else {
-          btn.innerHTML = `
-            <img src="${escapeHtml(item.path)}" loading="lazy" alt="${escapeHtml(item.caption || entry.title)}" />
-            <span class="tw-media-caption">${escapeHtml(item.caption || entry.title)}</span>
-          `;
-          btn.addEventListener("click", () => openLightbox(item.path, item.caption || entry.title));
-        }
-        strip.appendChild(btn);
-      });
-
-      container.appendChild(strip);
       scrollToBottom();
     }
 
@@ -386,18 +445,15 @@
 
       const actions = el.querySelector(".tw-msg-actions");
       if (mediaItems.length > 0) {
+        const mediaBtn = document.createElement("button");
+        mediaBtn.type = "button";
+        mediaBtn.className = "tw-action-btn";
+        mediaBtn.textContent = `Open Media Gallery (${mediaItems.length})`;
+        mediaBtn.addEventListener("click", () => openGallery(entry, 0));
+        actions.appendChild(mediaBtn);
+
         if (wantsMedia) {
-          renderMediaStrip(el, entry);
-        } else {
-          const mediaBtn = document.createElement("button");
-          mediaBtn.type = "button";
-          mediaBtn.className = "tw-action-btn";
-          mediaBtn.textContent = `View Media (${mediaItems.length})`;
-          mediaBtn.addEventListener("click", () => {
-            mediaBtn.remove();
-            renderMediaStrip(el, entry);
-          });
-          actions.appendChild(mediaBtn);
+          openGallery(entry, 0);
         }
       }
 
@@ -556,10 +612,26 @@
 
     ui.launcher.addEventListener("click", () => setOpen(true));
     ui.closeBtn.addEventListener("click", () => setOpen(false));
-    ui.lightboxClose.addEventListener("click", closeLightbox);
-    ui.lightbox.addEventListener("click", (e) => {
-      if (e.target === ui.lightbox) closeLightbox();
+    ui.galleryClose.addEventListener("click", closeGallery);
+    ui.galleryPrev.addEventListener("click", () => stepGallery(-1));
+    ui.galleryNext.addEventListener("click", () => stepGallery(1));
+    ui.galleryModal.addEventListener("click", (e) => {
+      if (e.target === ui.galleryModal) closeGallery();
     });
+
+    window.addEventListener("keydown", (e) => {
+      if (ui.galleryModal.hidden) return;
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        closeGallery();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepGallery(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepGallery(1);
+      }
+    }, true);
 
     ui.chips.addEventListener("click", (e) => {
       const chip = e.target.closest(".tw-chip");
@@ -576,8 +648,8 @@
     ui.panel.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        if (!ui.lightbox.hidden) {
-          closeLightbox();
+        if (!ui.galleryModal.hidden) {
+          closeGallery();
         } else {
           setOpen(false);
         }
