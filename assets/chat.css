@@ -193,6 +193,19 @@
   margin-bottom: 2px;
 }
 
+.tw-msg-link {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+}
+
+.tw-msg-link:hover,
+.tw-msg-link:focus-visible {
+  color: #f3a688;
+  text-decoration-color: #d0582a;
+  outline: none;
+}
+
 .tw-msg-actions {
   display: flex;
   flex-wrap: wrap;

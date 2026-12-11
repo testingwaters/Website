@@ -6,7 +6,6 @@ Testing Waters is based in Kalyan Nagar, Bangalore (est. 2004) and led by Princi
 - **Phone / WhatsApp**: +91 98864 02289
 - **Email**: vikram@testingwaters.net
 - **Office**: 821, 4th A Cross, 9th Main, 1st Block, Kalyan Nagar, Bangalore 560043
-- **Scrapbook**: https://gitbook.testingwaters.in/
 
 To get started, share your site location, approximate plot or built-up area, project type (new build, renovation, interiors, or BIM/planning), and rough target timeline so we can schedule an initial conversation.
 
@@ -220,4 +219,4 @@ Tags: philosophy, fear, for everything a reason, core concept, approach, ethos, 
 Tags: photos, images, pictures, gallery, portfolio, examples, showcase, work, projects, renders, drawings, slideshow
 MediaFolder: Images
 
-Here is a visual overview across Testing Waters' disciplines—including Architecture, Interiors, Design, Planning, Revitalization, Ideas, Alternate, Digital, and Landscape. For curated project scrapbooks and notes, you can also explore **https://gitbook.testingwaters.in/** or ask about a specific project type (for example, *"renovations"* or *"sustainable homes"*).
+Here is a visual overview across Testing Waters' disciplines—including Architecture, Interiors, Design, Planning, Revitalization, Ideas, Alternate, Digital, and Landscape. You can also ask about a specific project type (for example, *"renovations"* or *"sustainable homes"*).

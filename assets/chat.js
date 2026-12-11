@@ -215,6 +215,21 @@
       .replace(/"/g, "&quot;");
   }
 
+  function formatInlineHtml(text) {
+    return escapeHtml(text)
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/(https?:\/\/[^\s<]+)/g, (url) => {
+        const clean = url.replace(/[.,);]+$/, "");
+        const trail = url.slice(clean.length);
+        return `<a class="tw-msg-link" href="${clean}" target="_blank" rel="noopener noreferrer">${clean}</a>${trail}`;
+      })
+      .replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a class="tw-msg-link" href="mailto:$1">$1</a>')
+      .replace(/(\+\d[\d\s-]{8,}\d)/g, (num) => {
+        const tel = num.replace(/[\s-]+/g, "");
+        return `<a class="tw-msg-link" href="tel:${tel}">${num}</a>`;
+      });
+  }
+
   function renderSectionContent(content) {
     const blocks = String(content || "").split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
     return blocks.map((block) => {
@@ -223,11 +238,11 @@
       if (isList) {
         const itemsHtml = lines
           .map((l) => l.replace(/^([-*]|\d+\.)\s+/, ""))
-          .map((l) => `<li>${escapeHtml(l).replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}</li>`)
+          .map((l) => `<li>${formatInlineHtml(l)}</li>`)
           .join("");
         return `<ul class="tw-msg-list">${itemsHtml}</ul>`;
       }
-      return `<p class="tw-msg-summary">${escapeHtml(block).replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}</p>`;
+      return `<p class="tw-msg-summary">${formatInlineHtml(block)}</p>`;
     }).join("");
   }
 
