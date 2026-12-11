@@ -628,3 +628,9 @@
     height: min(84vh, 560px);
   }
 }
+
+@media (hover: none) {
+  .tw-chat-launcher:hover {
+    transform: none;
+  }
+}

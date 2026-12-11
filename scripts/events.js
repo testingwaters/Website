@@ -313,6 +313,8 @@
       replayStartAnimation(startScreen);
     }
 
+    const supportsHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
     // Bind all 9 discipline buttons
     DISCIPLINES.forEach((item) => {
       const btn = document.getElementById(item.buttonId);
@@ -321,25 +323,27 @@
 
       makeAccessibleButton(btn, btn.textContent.trim());
 
-      btn.addEventListener("mouseover", () => {
-        if (item.axis === "top") {
-          applyStyle(btn, "transition: all 0.5s ease-in; top: 535px;");
-          applyStyle(rollover, "transition: all 0.5s ease-in; opacity: 1; top: 515px;");
-        } else {
-          applyStyle(btn, "transition: all 0.5s ease-in; left: 35px;");
-          applyStyle(rollover, "transition: all 0.5s ease-in; opacity: 1; left: 22px;");
-        }
-      });
+      if (supportsHover) {
+        btn.addEventListener("mouseover", () => {
+          if (item.axis === "top") {
+            applyStyle(btn, "transition: all 0.5s ease-in; top: 535px;");
+            applyStyle(rollover, "transition: all 0.5s ease-in; opacity: 1; top: 515px;");
+          } else {
+            applyStyle(btn, "transition: all 0.5s ease-in; left: 35px;");
+            applyStyle(rollover, "transition: all 0.5s ease-in; opacity: 1; left: 22px;");
+          }
+        });
 
-      btn.addEventListener("mouseout", () => {
-        if (item.axis === "top") {
-          applyStyle(btn, "transition: all 0.5s ease-out; top: 525px;");
-          applyStyle(rollover, "transition: all 0.5s ease-out; opacity: 0; top: 505px;");
-        } else {
-          applyStyle(btn, "transition: all 0.5s ease-out; left: 25px;");
-          applyStyle(rollover, "transition: all 0.5s ease-out; opacity: 0; left: 12px;");
-        }
-      });
+        btn.addEventListener("mouseout", () => {
+          if (item.axis === "top") {
+            applyStyle(btn, "transition: all 0.5s ease-out; top: 525px;");
+            applyStyle(rollover, "transition: all 0.5s ease-out; opacity: 0; top: 505px;");
+          } else {
+            applyStyle(btn, "transition: all 0.5s ease-out; left: 25px;");
+            applyStyle(rollover, "transition: all 0.5s ease-out; opacity: 0; left: 12px;");
+          }
+        });
+      }
 
       btn.addEventListener("click", () => openDiscipline(item));
     });
@@ -347,27 +351,33 @@
     // Bind TWA logo (return to Start Screen)
     if (twaLogo) {
       makeAccessibleButton(twaLogo, "Click for Start Screen");
-      twaLogo.addEventListener("mouseover", () => {
-        applyStyle(twaLogo, "transition: all 0.5s linear; left: 41px;");
-        applyStyle(rolloverTwa, "transition: all 0.5s ease-in; opacity: 1; left: 22px;");
-      });
+      if (supportsHover) {
+        twaLogo.addEventListener("mouseover", () => {
+          applyStyle(twaLogo, "transition: all 0.5s linear; left: 41px;");
+          applyStyle(rolloverTwa, "transition: all 0.5s ease-in; opacity: 1; left: 22px;");
+        });
 
-      twaLogo.addEventListener("mouseout", () => {
-        applyStyle(twaLogo, "transition: all 0.5s linear; left: 27px;");
-        applyStyle(rolloverTwa, "transition: all 0.5s ease-out; opacity: 0; left: 8px;");
-      });
+        twaLogo.addEventListener("mouseout", () => {
+          applyStyle(twaLogo, "transition: all 0.5s linear; left: 27px;");
+          applyStyle(rolloverTwa, "transition: all 0.5s ease-out; opacity: 0; left: 8px;");
+        });
+      }
 
       twaLogo.addEventListener("click", openStartScreen);
     }
 
-    // Bind Start Screen FEAR hover caption
+    // Bind Start Screen FEAR caption (hover on desktop, visible by default on touchscreens)
     if (startScreen && fearCaption) {
-      startScreen.addEventListener("mouseover", () => {
-        applyStyle(fearCaption, "transition: all 0.5s ease-in; opacity: 1;");
-      });
-      startScreen.addEventListener("mouseout", () => {
-        applyStyle(fearCaption, "transition: all 0.5s ease-out; opacity: 0;");
-      });
+      if (supportsHover) {
+        startScreen.addEventListener("mouseover", () => {
+          applyStyle(fearCaption, "transition: all 0.5s ease-in; opacity: 1;");
+        });
+        startScreen.addEventListener("mouseout", () => {
+          applyStyle(fearCaption, "transition: all 0.5s ease-out; opacity: 0;");
+        });
+      } else {
+        applyStyle(fearCaption, "opacity: 1;");
+      }
     }
 
     // Allow Escape key to return to Start Screen
