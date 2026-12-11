@@ -7667,7 +7667,8 @@ body {
   line-height: 1.45 !important;
   color: #f2f2f2 !important;
   background-color: rgba(51, 51, 51, 0.901961) !important;
-  padding: 10px 12px !important;
+  height: 245px !important;
+  padding: 12px 14px !important;
   box-sizing: border-box !important;
   overflow-y: auto !important;
 }
@@ -7737,7 +7738,7 @@ body {
   border: none;
   padding: 1px 0;
   font-family: Verdana, Geneva, Tahoma, sans-serif !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: bold !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
@@ -7762,8 +7763,8 @@ body {
 
 .client-guide,
 .client-guide * {
-  font-size: 11.5px !important;
-  line-height: 1.32 !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
 }
 
 .client-guide-summary {
@@ -7773,11 +7774,11 @@ body {
 
 .client-guide-scope {
   margin: 0 0 6px 0 !important;
-  padding-left: 15px !important;
+  padding-left: 18px !important;
 }
 
 .client-guide-scope li {
-  margin-bottom: 2px !important;
+  margin-bottom: 4px !important;
   color: #d8d8d8 !important;
 }
 
@@ -7803,8 +7804,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   color: #e6e6e6 !important;
   text-decoration: none !important;
   transition: color 160ms ease, transform 160ms ease;
@@ -7816,8 +7817,8 @@ body {
 }
 
 .client-guide-icons svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   display: block;
 }
 /* Common Studio Links & Contact Bar */
