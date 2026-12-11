@@ -261,6 +261,7 @@
     const startScreen = document.getElementById("TestingWaters");
     const twaLogo = document.getElementById("twaLogo");
     const rolloverTwa = document.getElementById("rolloverTWAlogo");
+    const photoCredit = document.getElementById("studio-photo-credit");
     const fearCaption = startScreen
       ? startScreen.querySelector('[data-grp-id="ForEverythingAReason"]')
       : null;
@@ -290,6 +291,7 @@
       });
       applyStyle(twaLogo, "transition: all 0.5s linear; top: 275px;");
       applyStyle(rolloverTwa, "transition: all 0.5s linear; top: 275px;");
+      if (photoCredit) photoCredit.hidden = true;
       replayStartAnimation(panel);
     }
 
@@ -307,6 +309,7 @@
       applyStyle(startScreen, "transition: all 0.5s ease-in; opacity: 1; pointer-events: auto; z-index: 10;");
       applyStyle(twaLogo, "transition: all 0.5s linear; top: 300px;");
       applyStyle(rolloverTwa, "transition: all 0.5s linear; top: 300px;");
+      if (photoCredit) photoCredit.hidden = false;
       replayStartAnimation(startScreen);
     }
 

@@ -6559,11 +6559,12 @@ body {
     font-family: Arial;
     height: 20px;
     position: absolute;
-    text-align: left;
-    width: 225px;
-    left: -225px;
+    text-align: right;
+    width: 200px;
+    left: 237px;
     color: rgb(0, 0, 0);
-    top: 825px;
+    top: 772px;
+    font-size: 11px;
 }
 [data-group="TestingWaters"] .grp-lsb0.a-h2rt {
     border-color: rgb(0, 0, 238);
@@ -7887,22 +7888,28 @@ body {
   text-decoration-color: #d0582a;
 }
 
-.studio-bottom-meta {
+.studio-footer-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 6px 14px;
   width: 100%;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
   font-size: 10px;
-  color: #b8b8b8;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
   letter-spacing: 0.04em;
 }
 
+.studio-photo-credit[hidden] {
+  display: none;
+}
+
 .studio-photo-credit a {
-  color: #e6e6e6;
+  color: #ffffff;
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-decoration-color: rgba(255, 255, 255, 0.45);
 }
 
 .studio-photo-credit a:hover {
@@ -7912,6 +7919,39 @@ body {
 
 .studio-copy {
   font-size: 10px;
-  color: #b8b8b8;
+  color: inherit;
   letter-spacing: 0.04em;
+}
+
+/* 3-Step Progress Indicator Circles */
+.step-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.step-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.step-dot.is-active {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Subtle dark scrim over background images for foreground legibility */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 16, 16, 0.35);
+  pointer-events: none;
+  z-index: 0;
 }

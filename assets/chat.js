@@ -283,9 +283,13 @@
     `;
 
     const studioBar = document.getElementById("studio-bar");
+    const studioFooterRow = document.getElementById("studio-footer-row");
     document.body.appendChild(root);
     if (studioBar) {
       root.appendChild(studioBar);
+    }
+    if (studioFooterRow) {
+      root.appendChild(studioFooterRow);
     }
     return {
       root,
