@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T15:35:12.001Z",
+  "generatedAt": "2026-12-11T16:03:09.528Z",
   "studio": {
     "name": "Testing Waters",
     "tagline": "For Everything A Reason",
@@ -9,6 +9,76 @@
     "email": "vikram@testingwaters.net"
   },
   "entries": [
+    {
+      "id": "sample-courtyard-residence-template",
+      "title": "Sample Courtyard Residence (Template)",
+      "heroImage": "",
+      "mediaFolder": "media/projects/sample-residence",
+      "media": [],
+      "tags": [
+        "sample project",
+        "residence",
+        "house",
+        "courtyard",
+        "bangalore",
+        "30x40",
+        "passive cooling",
+        "brick"
+      ],
+      "summary": "",
+      "sections": [
+        {
+          "heading": "Details",
+          "content": "Replace this sample with a real Testing Waters project (or copy it for each new project).\n\n- **Location**: Bangalore\n- **Plot Size**: 30×40 ft (1,200 sq ft)\n- **Scope**: Architecture, Interiors, Landscape\n- **Key Idea**: Central shaded courtyard for stack ventilation, exposed masonry, and rainwater recharge."
+        }
+      ],
+      "body": "Replace this sample with a real Testing Waters project (or copy it for each new project).\n\n- **Location**: Bangalore\n- **Plot Size**: 30×40 ft (1,200 sq ft)\n- **Scope**: Architecture, Interiors, Landscape\n- **Key Idea**: Central shaded courtyard for stack ventilation, exposed masonry, and rainwater recharge.",
+      "keywords": [
+        "sample",
+        "courtyard",
+        "residence",
+        "template",
+        "project",
+        "house",
+        "bangalore",
+        "30x40",
+        "passive",
+        "cooling",
+        "brick",
+        "details",
+        "replace",
+        "this",
+        "real",
+        "testing",
+        "waters",
+        "copy",
+        "each",
+        "new",
+        "location",
+        "plot",
+        "size",
+        "30",
+        "40",
+        "ft",
+        "200",
+        "sq",
+        "scope",
+        "architecture",
+        "interiors",
+        "landscape",
+        "key",
+        "idea",
+        "central",
+        "shaded",
+        "stack",
+        "ventilation",
+        "exposed",
+        "masonry",
+        "rainwater",
+        "recharge"
+      ],
+      "source": "knowledge/projects/sample-residence.md"
+    },
     {
       "id": "how-do-i-start-a-project-or-contact-testing-waters",
       "title": "How do I start a project or contact Testing Waters?",
