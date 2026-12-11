@@ -7667,8 +7667,10 @@ body {
   line-height: 1.45 !important;
   color: #f2f2f2 !important;
   background-color: rgba(51, 51, 51, 0.901961) !important;
-  height: 245px !important;
-  padding: 12px 14px !important;
+  top: 575px !important;
+  width: 437px !important;
+  height: 175px !important;
+  padding: 10px 14px !important;
   box-sizing: border-box !important;
   overflow-y: auto !important;
 }
@@ -7763,22 +7765,22 @@ body {
 
 .client-guide,
 .client-guide * {
-  font-size: 13.5px !important;
-  line-height: 1.45 !important;
+  font-size: 12.5px !important;
+  line-height: 1.38 !important;
 }
 
 .client-guide-summary {
-  margin: 0 0 6px 0 !important;
+  margin: 0 0 4px 0 !important;
   color: #f2f2f2 !important;
 }
 
 .client-guide-scope {
-  margin: 0 0 6px 0 !important;
+  margin: 0 0 4px 0 !important;
   padding-left: 18px !important;
 }
 
 .client-guide-scope li {
-  margin-bottom: 4px !important;
+  margin-bottom: 2px !important;
   color: #d8d8d8 !important;
 }
 

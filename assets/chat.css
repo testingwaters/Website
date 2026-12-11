@@ -5,7 +5,7 @@
   left: 25px;
   top: 840px;
   z-index: 60;
-  width: 675px;
+  width: 662px;
   max-width: calc(100vw - 50px);
   display: flex;
   flex-direction: column;
@@ -25,7 +25,7 @@
   align-items: center;
   gap: 10px;
   box-sizing: border-box;
-  width: 675px;
+  width: 662px;
   max-width: calc(100vw - 50px);
   height: 44px;
   padding: 0 16px;
@@ -62,7 +62,7 @@
 }
 
 .tw-chat-panel {
-  width: 675px;
+  width: 662px;
   max-width: calc(100vw - 50px);
   height: 440px;
   display: flex;
