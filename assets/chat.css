@@ -61,22 +61,32 @@
   flex-shrink: 0;
 }
 
-.tw-chat-panel {
-  width: 662px;
-  max-width: calc(100vw - 50px);
-  height: 440px;
+.tw-chat-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
   display: flex;
-  flex-direction: column;
-  background: rgba(34, 34, 34, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 4px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
-  overflow: hidden;
-  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(14, 14, 14, 0.72);
+  backdrop-filter: blur(6px);
 }
 
-.tw-chat-panel[hidden] {
+.tw-chat-backdrop[hidden] {
   display: none;
+}
+
+.tw-chat-panel {
+  width: min(92vw, 660px);
+  height: min(80vh, 560px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(34, 34, 34, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
 }
 
 .tw-chat-header {
@@ -606,9 +616,12 @@
     font-size: 14px;
   }
 
+  .tw-chat-backdrop {
+    padding: 12px;
+  }
+
   .tw-chat-panel {
     width: 100%;
-    max-width: 100%;
-    height: min(68vh, 460px);
+    height: min(84vh, 560px);
   }
 }

@@ -230,11 +230,12 @@
     root.id = "tw-chat-root";
 
     root.innerHTML = `
-      <button type="button" class="tw-chat-launcher" id="tw-chat-launcher" aria-expanded="false" aria-controls="tw-chat-panel">
+      <button type="button" class="tw-chat-launcher" id="tw-chat-launcher" aria-expanded="false" aria-controls="tw-chat-backdrop">
         <span class="tw-chat-dot" aria-hidden="true"></span>
         <span>Ask Testing Waters</span>
       </button>
-      <section class="tw-chat-panel" id="tw-chat-panel" aria-label="Testing Waters Studio Guide" hidden>
+      <div class="tw-chat-backdrop" id="tw-chat-backdrop" hidden>
+        <section class="tw-chat-panel" id="tw-chat-panel" role="dialog" aria-modal="true" aria-label="Testing Waters Studio Guide">
         <header class="tw-chat-header">
           <div class="tw-chat-title-wrap">
             <span class="tw-chat-dot" aria-hidden="true"></span>
@@ -253,7 +254,8 @@
           </button>
           <button type="submit" class="tw-chat-send">Ask</button>
         </form>
-      </section>
+        </section>
+      </div>
       <div class="tw-gallery-modal" id="tw-gallery-modal" hidden role="dialog" aria-modal="true" aria-label="Project media gallery">
         <div class="tw-gallery-dialog">
           <header class="tw-gallery-header">
@@ -281,6 +283,7 @@
     return {
       root,
       launcher: root.querySelector("#tw-chat-launcher"),
+      backdrop: root.querySelector("#tw-chat-backdrop"),
       panel: root.querySelector("#tw-chat-panel"),
       closeBtn: root.querySelector("#tw-chat-close"),
       messages: root.querySelector("#tw-chat-messages"),
@@ -586,8 +589,7 @@
 
     function setOpen(open) {
       state.isOpen = open;
-      ui.panel.hidden = !open;
-      ui.launcher.hidden = open;
+      ui.backdrop.hidden = !open;
       ui.launcher.setAttribute("aria-expanded", String(open));
 
       if (!open) {
@@ -612,6 +614,9 @@
 
     ui.launcher.addEventListener("click", () => setOpen(true));
     ui.closeBtn.addEventListener("click", () => setOpen(false));
+    ui.backdrop.addEventListener("click", (e) => {
+      if (e.target === ui.backdrop) setOpen(false);
+    });
     ui.galleryClose.addEventListener("click", closeGallery);
     ui.galleryPrev.addEventListener("click", () => stepGallery(-1));
     ui.galleryNext.addEventListener("click", () => stepGallery(1));
@@ -645,16 +650,12 @@
       handleQuery(val);
     });
 
-    ui.panel.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.isOpen && ui.galleryModal.hidden) {
         e.stopPropagation();
-        if (!ui.galleryModal.hidden) {
-          closeGallery();
-        } else {
-          setOpen(false);
-        }
+        setOpen(false);
       }
-    });
+    }, true);
 
     window.TestingWatersChat = {
       open: () => setOpen(true),
