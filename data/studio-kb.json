@@ -955,7 +955,7 @@
     {
       "id": "can-you-help-design-and-build-a-new-house-on-a-plot-of-land",
       "title": "Can you help design and build a new house on a plot of land?",
-      "heroImage": "Images/architecture.jpg",
+      "heroImage": "",
       "mediaFolder": "",
       "media": [],
       "tags": [
@@ -1032,7 +1032,7 @@
     {
       "id": "do-you-renovate-or-remodel-existing-homes-and-buildings",
       "title": "Do you renovate or remodel existing homes and buildings?",
-      "heroImage": "Images/transform.jpg",
+      "heroImage": "",
       "mediaFolder": "",
       "media": [],
       "tags": [
@@ -1109,7 +1109,7 @@
     {
       "id": "do-you-offer-interior-design-and-custom-furniture-or-millwork",
       "title": "Do you offer interior design and custom furniture or millwork?",
-      "heroImage": "Images/interiors.jpg",
+      "heroImage": "",
       "mediaFolder": "",
       "media": [],
       "tags": [
@@ -1182,7 +1182,7 @@
     {
       "id": "do-you-design-sustainable-passive-climate-or-off-grid-homes",
       "title": "Do you design sustainable, passive-climate, or off-grid homes?",
-      "heroImage": "Images/alternate.jpg",
+      "heroImage": "",
       "mediaFolder": "",
       "media": [],
       "tags": [
@@ -1261,7 +1261,7 @@
     {
       "id": "do-you-offer-revit-dynamo-or-bim-automation-services",
       "title": "Do you offer Revit, Dynamo, or BIM automation services?",
-      "heroImage": "Images/digital.jpg",
+      "heroImage": "",
       "mediaFolder": "",
       "media": [],
       "tags": [
@@ -1331,7 +1331,7 @@
     {
       "id": "do-you-handle-master-planning-and-landscape-design",
       "title": "Do you handle master planning and landscape design?",
-      "heroImage": "Images/landscape.jpg",
+      "heroImage": "",
       "mediaFolder": "",
       "media": [],
       "tags": [
@@ -1815,6 +1815,35 @@
         "than",
         "arbitrary",
         "ornament"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "show-me-testing-waters-projects-and-photos",
+      "title": "Show me Testing Waters projects and photos",
+      "heroImage": "",
+      "mediaFolder": "Images",
+      "media": [
+        { "path": "Images/architecture.jpg", "name": "architecture.jpg", "type": "image", "caption": "Architecture" },
+        { "path": "Images/interiors.jpg", "name": "interiors.jpg", "type": "image", "caption": "Interiors" },
+        { "path": "Images/design.jpg", "name": "design.jpg", "type": "image", "caption": "Design" },
+        { "path": "Images/planning.jpg", "name": "planning.jpg", "type": "image", "caption": "Planning" },
+        { "path": "Images/transform.jpg", "name": "transform.jpg", "type": "image", "caption": "Transform" },
+        { "path": "Images/idea.jpg", "name": "idea.jpg", "type": "image", "caption": "Idea" },
+        { "path": "Images/alternate.jpg", "name": "alternate.jpg", "type": "image", "caption": "Alternate" },
+        { "path": "Images/digital.jpg", "name": "digital.jpg", "type": "image", "caption": "Digital" },
+        { "path": "Images/landscape.jpg", "name": "landscape.jpg", "type": "image", "caption": "Landscape" }
+      ],
+      "tags": [
+        "photos", "images", "pictures", "gallery", "portfolio", "examples",
+        "showcase", "work", "projects", "renders", "drawings", "slideshow"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Here is a visual overview across Testing Waters' disciplines—including Architecture, Interiors, Design, Planning, Revitalization, Ideas, Alternate, Digital, and Landscape. For curated project scrapbooks and notes, you can also explore **https://gitbook.testingwaters.in/** or ask about a specific project type (for example, *\"renovations\"* or *\"sustainable homes\"*).",
+      "keywords": [
+        "show", "testing", "waters", "projects", "photos", "images", "pictures",
+        "gallery", "portfolio", "examples", "showcase", "work", "renders", "drawings", "slideshow"
       ],
       "source": "knowledge/studio.md"
     }

@@ -102,7 +102,6 @@ Yes. A pre-purchase feasibility check helps you avoid costly surprises before co
 
 # Can you help design and build a new house on a plot of land?
 Tags: new house, home, residence, villa, build, feasibility, zoning, gfc, permit, construction, architect
-HeroImage: Images/architecture.jpg
 
 Yes. We handle end-to-end architectural design for new homes and buildings:
 
@@ -115,7 +114,6 @@ Yes. We handle end-to-end architectural design for new homes and buildings:
 
 # Do you renovate or remodel existing homes and buildings?
 Tags: renovate, renovation, remodel, retrofit, restoration, adaptive reuse, old house, existing building, facade upgrade, as-built
-HeroImage: Images/transform.jpg
 
 Yes. We specialize in adaptive reuse and structural transformation—giving existing buildings a second life without tearing them down:
 
@@ -128,7 +126,6 @@ Yes. We specialize in adaptive reuse and structural transformation—giving exis
 
 # Do you offer interior design and custom furniture or millwork?
 Tags: interior, interiors, interior design, room, apartment, office, space planning, millwork, joinery, lighting, furniture, bespoke, custom, turnkey
-HeroImage: Images/interiors.jpg
 
 Yes. Our interiors work treats spatial proportion, natural and artificial light, and custom joinery as an extension of the architecture:
 
@@ -141,7 +138,6 @@ Yes. Our interiors work treats spatial proportion, natural and artificial light,
 
 # Do you design sustainable, passive-climate, or off-grid homes?
 Tags: sustainable, sustainability, eco, green, passive, passive cooling, solar, off-grid, rainwater, low-carbon, earth, mud, bamboo, climate
-HeroImage: Images/alternate.jpg
 
 Yes. When conventional approaches don't fit, we design low-carbon and climate-responsive solutions:
 
@@ -153,7 +149,6 @@ Yes. When conventional approaches don't fit, we design low-carbon and climate-re
 
 # Do you offer Revit, Dynamo, or BIM automation services?
 Tags: bim, revit, dynamo, parametric, computational, generative, automation, script, 3d, fabrication, coordination, grasshopper, rhino, digital
-HeroImage: Images/digital.jpg
 
 Yes. We provide computational design and BIM automation for complex projects and design teams:
 
@@ -165,7 +160,6 @@ Yes. We provide computational design and BIM automation for complex projects and
 
 # Do you handle master planning and landscape design?
 Tags: masterplan, master planning, site plan, campus, layout, phasing, landscape, garden, courtyard, terrace, outdoor, planting, native, stormwater
-HeroImage: Images/landscape.jpg
 
 Yes. We integrate site planning, topography, water, and planting into one cohesive whole:
 
@@ -219,3 +213,11 @@ Our studio is in **Kalyan Nagar, Bangalore**, where we handle full site-coordina
 Tags: philosophy, fear, for everything a reason, core concept, approach, ethos, why
 
 **For Everything A Reason (F.E.A.R.)** is our core design principle: every spatial layout, material choice, and structural detail should be grounded in site context, climate, human proportion, and construction logic rather than arbitrary ornament.
+
+---
+
+# Show me Testing Waters projects and photos
+Tags: photos, images, pictures, gallery, portfolio, examples, showcase, work, projects, renders, drawings, slideshow
+MediaFolder: Images
+
+Here is a visual overview across Testing Waters' disciplines—including Architecture, Interiors, Design, Planning, Revitalization, Ideas, Alternate, Digital, and Landscape. For curated project scrapbooks and notes, you can also explore **https://gitbook.testingwaters.in/** or ask about a specific project type (for example, *"renovations"* or *"sustainable homes"*).

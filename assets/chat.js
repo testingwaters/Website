@@ -15,7 +15,7 @@
   const QUICK_PROMPTS = [
     "Build a home or building",
     "Renovate an existing space",
-    "Interiors & custom work",
+    "Projects & photos",
     "How to start & contact"
   ];
 
@@ -41,7 +41,13 @@
     green: ["sustainable", "passive"],
     reach: ["contact", "phone", "email"],
     call: ["phone", "contact"],
-    meet: ["consultation", "contact", "office"]
+    meet: ["consultation", "contact", "office"],
+    pic: ["photos", "images"],
+    pics: ["photos", "images"],
+    photo: ["photos", "images"],
+    image: ["images", "photos"],
+    work: ["projects", "portfolio"],
+    portfolio: ["projects", "photos", "gallery"]
   };
 
   const state = {
@@ -116,11 +122,12 @@
     const tags = Array.isArray(entry.tags) ? entry.tags : [];
     for (const tag of tags) {
       const tLower = tag.toLowerCase();
+      const tStem = stem(tLower);
       if (qLower.includes(tLower)) {
         score += 8;
       } else {
         for (const tok of tokens) {
-          if (tLower === tok) score += 5;
+          if (tLower === tok || tStem === tok) score += 5;
           else if (tLower.includes(tok) || tok.includes(tLower)) score += 2.5;
         }
       }
@@ -447,7 +454,7 @@
       `;
 
       const actions = el.querySelector(".tw-msg-actions");
-      if (mediaItems.length > 0) {
+      if (wantsMedia && mediaItems.length > 0) {
         const mediaBtn = document.createElement("button");
         mediaBtn.type = "button";
         mediaBtn.className = "tw-action-btn";
@@ -455,9 +462,7 @@
         mediaBtn.addEventListener("click", () => openGallery(entry, 0));
         actions.appendChild(mediaBtn);
 
-        if (wantsMedia) {
-          openGallery(entry, 0);
-        }
+        openGallery(entry, 0);
       }
 
       ui.messages.appendChild(el);
