@@ -1,0 +1,25 @@
+# Testing Waters
+
+> Testing Waters (est. 2004) is an architecture and multidisciplinary design studio in Kalyan Nagar, Bangalore, led by Principal Architect Vikram Subbaiah and founded on the core concept "For Everything A Reason."
+
+## Practice & Services
+
+- **Architecture**: End-to-end design for residences, villas, apartments, and commercial buildings—from site feasibility and zoning through 3D BIM and Good for Construction (GFC) drawings.
+- **Interiors & Custom Design**: Space planning, lighting, material palettes, bespoke furniture, custom joinery/millwork, and turnkey contractor coordination.
+- **Renovations & Adaptive Reuse**: Building audits, as-built BIM documentation, facade upgrades, and structural/MEP retrofits without unnecessary demolition.
+- **Master Planning & Landscape**: Site analysis, phasing, terrain grading, stormwater management, courtyards, and native planting.
+- **Sustainable & Off-Grid**: Passive solar/cooling, natural ventilation, rainwater harvesting, and low-carbon material assemblies.
+- **Digital & BIM**: Parametric geometry and Revit/Dynamo workflow automation.
+
+## Knowledge & Structured Data
+
+- [Studio Q&A Knowledge Base](https://www.testingwaters.net/knowledge/studio.md): Full client-facing Q&A covering process, timelines, fee structure, plot sizes, site visits, approvals, and deliverables.
+- [Structured Studio KB (JSON)](https://www.testingwaters.net/data/studio-kb.json): Machine-readable index of studio Q&As, keywords, and media references.
+
+## Contact
+
+- **Principal**: Vikram Subbaiah
+- **Location**: 821, 4th A Cross, 9th Main, 1st Block, Kalyan Nagar, Bangalore 560043, India
+- **Phone / WhatsApp**: +91 98864 02289
+- **Email**: vikram@testingwaters.net
+- **Website**: https://www.testingwaters.net/
