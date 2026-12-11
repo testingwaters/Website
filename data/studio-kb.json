@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T16:03:09.528Z",
+  "generatedAt": "2026-12-11T16:19:57.491Z",
   "studio": {
     "name": "Testing Waters",
     "tagline": "For Everything A Reason",
@@ -1824,26 +1824,147 @@
       "heroImage": "",
       "mediaFolder": "Images",
       "media": [
-        { "path": "Images/architecture.jpg", "name": "architecture.jpg", "type": "image", "caption": "Architecture" },
-        { "path": "Images/interiors.jpg", "name": "interiors.jpg", "type": "image", "caption": "Interiors" },
-        { "path": "Images/design.jpg", "name": "design.jpg", "type": "image", "caption": "Design" },
-        { "path": "Images/planning.jpg", "name": "planning.jpg", "type": "image", "caption": "Planning" },
-        { "path": "Images/transform.jpg", "name": "transform.jpg", "type": "image", "caption": "Transform" },
-        { "path": "Images/idea.jpg", "name": "idea.jpg", "type": "image", "caption": "Idea" },
-        { "path": "Images/alternate.jpg", "name": "alternate.jpg", "type": "image", "caption": "Alternate" },
-        { "path": "Images/digital.jpg", "name": "digital.jpg", "type": "image", "caption": "Digital" },
-        { "path": "Images/landscape.jpg", "name": "landscape.jpg", "type": "image", "caption": "Landscape" }
+        {
+          "path": "Images/alternate.jpg",
+          "name": "alternate.jpg",
+          "type": "image",
+          "caption": "Alternate"
+        },
+        {
+          "path": "Images/architecture.jpg",
+          "name": "architecture.jpg",
+          "type": "image",
+          "caption": "Architecture"
+        },
+        {
+          "path": "Images/cover.jpg",
+          "name": "cover.jpg",
+          "type": "image",
+          "caption": "Cover"
+        },
+        {
+          "path": "Images/design.jpg",
+          "name": "design.jpg",
+          "type": "image",
+          "caption": "Design"
+        },
+        {
+          "path": "Images/digital.jpg",
+          "name": "digital.jpg",
+          "type": "image",
+          "caption": "Digital"
+        },
+        {
+          "path": "Images/idea.jpg",
+          "name": "idea.jpg",
+          "type": "image",
+          "caption": "Idea"
+        },
+        {
+          "path": "Images/interiors.jpg",
+          "name": "interiors.jpg",
+          "type": "image",
+          "caption": "Interiors"
+        },
+        {
+          "path": "Images/landscape.jpg",
+          "name": "landscape.jpg",
+          "type": "image",
+          "caption": "Landscape"
+        },
+        {
+          "path": "Images/logo.jpg",
+          "name": "logo.jpg",
+          "type": "image",
+          "caption": "Logo"
+        },
+        {
+          "path": "Images/planning.jpg",
+          "name": "planning.jpg",
+          "type": "image",
+          "caption": "Planning"
+        },
+        {
+          "path": "Images/transform.jpg",
+          "name": "transform.jpg",
+          "type": "image",
+          "caption": "Transform"
+        }
       ],
       "tags": [
-        "photos", "images", "pictures", "gallery", "portfolio", "examples",
-        "showcase", "work", "projects", "renders", "drawings", "slideshow"
+        "photos",
+        "images",
+        "pictures",
+        "gallery",
+        "portfolio",
+        "examples",
+        "showcase",
+        "work",
+        "projects",
+        "renders",
+        "drawings",
+        "slideshow"
       ],
       "summary": "",
-      "sections": [],
+      "sections": [
+        {
+          "heading": "Details",
+          "content": "Here is a visual overview across Testing Waters' disciplines—including Architecture, Interiors, Design, Planning, Revitalization, Ideas, Alternate, Digital, and Landscape. For curated project scrapbooks and notes, you can also explore **https://gitbook.testingwaters.in/** or ask about a specific project type (for example, *\"renovations\"* or *\"sustainable homes\"*)."
+        }
+      ],
       "body": "Here is a visual overview across Testing Waters' disciplines—including Architecture, Interiors, Design, Planning, Revitalization, Ideas, Alternate, Digital, and Landscape. For curated project scrapbooks and notes, you can also explore **https://gitbook.testingwaters.in/** or ask about a specific project type (for example, *\"renovations\"* or *\"sustainable homes\"*).",
       "keywords": [
-        "show", "testing", "waters", "projects", "photos", "images", "pictures",
-        "gallery", "portfolio", "examples", "showcase", "work", "renders", "drawings", "slideshow"
+        "show",
+        "me",
+        "testing",
+        "waters",
+        "projects",
+        "photos",
+        "images",
+        "pictures",
+        "gallery",
+        "portfolio",
+        "examples",
+        "showcase",
+        "work",
+        "renders",
+        "drawings",
+        "slideshow",
+        "details",
+        "here",
+        "visual",
+        "overview",
+        "across",
+        "disciplines",
+        "including",
+        "architecture",
+        "interiors",
+        "design",
+        "planning",
+        "revitalization",
+        "ideas",
+        "alternate",
+        "digital",
+        "landscape",
+        "curated",
+        "project",
+        "scrapbooks",
+        "notes",
+        "you",
+        "can",
+        "also",
+        "explore",
+        "https",
+        "gitbook",
+        "testingwaters",
+        "ask",
+        "about",
+        "specific",
+        "type",
+        "example",
+        "renovations",
+        "sustainable",
+        "homes"
       ],
       "source": "knowledge/studio.md"
     }
