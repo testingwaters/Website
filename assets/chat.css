@@ -1,0 +1,451 @@
+/* Testing Waters — Tier 1 Semantic Router, On-Demand Media & Voice Input */
+
+.tw-chat-root {
+  position: absolute;
+  left: 25px;
+  top: 840px;
+  z-index: 60;
+  width: 675px;
+  max-width: calc(100vw - 50px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 32px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  color: #f2f2f2;
+}
+
+.tw-chat-root .studio-bar {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tw-chat-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 675px;
+  max-width: calc(100vw - 50px);
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0;
+  background: rgba(51, 51, 51, 0.72);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.tw-chat-launcher:hover,
+.tw-chat-launcher:focus-visible {
+  border-color: #d0582a;
+  background: rgba(42, 42, 42, 0.94);
+  transform: translateX(4px);
+  outline: none;
+}
+
+.tw-chat-launcher[hidden] {
+  display: none;
+}
+
+.tw-chat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d0582a;
+  flex-shrink: 0;
+}
+
+.tw-chat-panel {
+  width: 675px;
+  max-width: calc(100vw - 50px);
+  height: 440px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(34, 34, 34, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.tw-chat-panel[hidden] {
+  display: none;
+}
+
+.tw-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(24, 24, 24, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tw-chat-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tw-chat-title {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.tw-chat-close {
+  background: transparent;
+  border: none;
+  color: #bbbbbb;
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 6px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.tw-chat-close:hover,
+.tw-chat-close:focus-visible {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+.tw-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.tw-msg {
+  max-width: 92%;
+  padding: 9px 11px;
+  border-radius: 5px;
+  word-wrap: break-word;
+}
+
+.tw-msg--user {
+  align-self: flex-end;
+  background: #d0582a;
+  color: #ffffff;
+}
+
+.tw-msg--bot {
+  align-self: flex-start;
+  background: rgba(56, 56, 56, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ececec;
+}
+
+.tw-msg-title {
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.tw-msg-summary {
+  margin: 0 0 6px 0;
+  color: #d8d8d8;
+}
+
+.tw-msg-summary:last-child {
+  margin-bottom: 0;
+}
+
+.tw-msg-list {
+  margin: 0 0 6px 0;
+  padding-left: 16px;
+  color: #d8d8d8;
+}
+
+.tw-msg-list:last-child {
+  margin-bottom: 0;
+}
+
+.tw-msg-list li {
+  margin-bottom: 2px;
+}
+
+.tw-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tw-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.tw-action-btn:hover,
+.tw-action-btn:focus-visible {
+  border-color: #d0582a;
+  background: rgba(208, 88, 42, 0.22);
+  outline: none;
+}
+
+.tw-media-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tw-media-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #1a1a1a;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+
+.tw-media-card img,
+.tw-media-card video {
+  display: block;
+  width: 100%;
+  height: 76px;
+  object-fit: cover;
+}
+
+.tw-media-caption {
+  display: block;
+  padding: 4px 6px;
+  font-size: 10px;
+  color: #cccccc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tw-media-doc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 76px;
+  padding: 8px;
+  font-size: 11px;
+  color: #f3a688;
+  text-decoration: none;
+  text-align: center;
+}
+
+.tw-chat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(28, 28, 28, 0.9);
+}
+
+.tw-chip {
+  padding: 3px 7px;
+  font-family: inherit;
+  font-size: 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: #cccccc;
+  cursor: pointer;
+}
+
+.tw-chip:hover,
+.tw-chip:focus-visible {
+  border-color: #d0582a;
+  color: #ffffff;
+  outline: none;
+}
+
+.tw-chat-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(24, 24, 24, 0.98);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tw-chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  background: rgba(45, 45, 45, 0.95);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.tw-chat-input:focus {
+  outline: none;
+  border-color: #d0582a;
+}
+
+.tw-chat-mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  background: rgba(45, 45, 45, 0.95);
+  color: #e0e0e0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.tw-chat-mic svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.tw-chat-mic:hover,
+.tw-chat-mic:focus-visible {
+  border-color: #d0582a;
+  color: #ffffff;
+  outline: none;
+}
+
+.tw-chat-mic.is-listening {
+  border-color: #d0582a;
+  background: rgba(208, 88, 42, 0.28);
+  color: #ffffff;
+  animation: tw-mic-pulse 1.2s ease-in-out infinite;
+}
+
+.tw-chat-mic[hidden] {
+  display: none;
+}
+
+@keyframes tw-mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(208, 88, 42, 0.45); }
+  50% { box-shadow: 0 0 0 5px rgba(208, 88, 42, 0); }
+}
+
+.tw-chat-send {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 4px;
+  background: #d0582a;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tw-chat-send:hover,
+.tw-chat-send:focus-visible {
+  background: #e06535;
+  outline: none;
+}
+
+/* Lightbox for on-demand media */
+.tw-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.tw-lightbox[hidden] {
+  display: none;
+}
+
+.tw-lightbox-img {
+  max-width: min(90vw, 960px);
+  max-height: 78vh;
+  border-radius: 4px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.tw-lightbox-caption {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #e6e6e6;
+}
+
+.tw-lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  background: rgba(40, 40, 40, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 20px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Small screens: responsive bottom dock so the chat stays reachable and readable */
+@media (max-width: 768px) {
+  .tw-chat-root {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: 12px;
+    width: auto;
+    max-width: none;
+    gap: 8px;
+    padding-bottom: 0;
+  }
+
+  .tw-chat-launcher {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 4px;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .tw-chat-panel {
+    width: 100%;
+    max-width: 100%;
+    height: min(68vh, 460px);
+  }
+}

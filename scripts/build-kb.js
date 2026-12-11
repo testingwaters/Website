@@ -1,0 +1,217 @@
+#!/usr/bin/env node
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+
+const ROOT_DIR = path.resolve(__dirname, "..");
+const KNOWLEDGE_DIR = path.join(ROOT_DIR, "knowledge");
+const OUTPUT_PATH = path.join(ROOT_DIR, "data", "studio-kb.json");
+
+const MEDIA_TYPES = new Map([
+  [".jpg", "image"],
+  [".jpeg", "image"],
+  [".png", "image"],
+  [".webp", "image"],
+  [".gif", "image"],
+  [".svg", "image"],
+  [".mp4", "video"],
+  [".webm", "video"],
+  [".mov", "video"],
+  [".pdf", "document"]
+]);
+
+const STOP_WORDS = new Set([
+  "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "he",
+  "in", "is", "it", "its", "of", "on", "or", "that", "the", "to", "was", "were",
+  "will", "with", "into", "through", "when", "how", "what", "who", "where", "why"
+]);
+
+function slugify(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function formatCaption(filename) {
+  const base = path.basename(filename, path.extname(filename));
+  return base
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (ch) => ch.toUpperCase())
+    .trim();
+}
+
+function collectMediaFiles(folderRelPath) {
+  if (!folderRelPath) return [];
+  const absDir = path.resolve(ROOT_DIR, folderRelPath);
+  if (!absDir.startsWith(ROOT_DIR) || !fs.existsSync(absDir)) {
+    return [];
+  }
+
+  const results = [];
+
+  function walk(dir) {
+    const entries = fs.readdirSync(dir, { withFileTypes: true })
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    for (const entry of entries) {
+      if (entry.name.startsWith(".")) continue;
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(fullPath);
+      } else if (entry.isFile()) {
+        const ext = path.extname(entry.name).toLowerCase();
+        const type = MEDIA_TYPES.get(ext);
+        if (!type) continue;
+        const relPath = path.relative(ROOT_DIR, fullPath).split(path.sep).join("/");
+        results.push({
+          path: relPath,
+          name: entry.name,
+          type,
+          caption: formatCaption(entry.name)
+        });
+      }
+    }
+  }
+
+  walk(absDir);
+  return results;
+}
+
+function tokenize(text) {
+  const tokens = String(text || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .split(/\s+/)
+    .filter((t) => t.length > 1 && !STOP_WORDS.has(t));
+  return Array.from(new Set(tokens));
+}
+
+function parseSubSections(lines) {
+  const sections = [];
+  let current = { heading: "Details", lines: [] };
+
+  for (const line of lines) {
+    if (line.trim() === "---") continue;
+    const subMatch = line.match(/^#{2,3}\s+(.*)$/);
+    if (subMatch) {
+      if (current.lines.join("\n").trim()) {
+        sections.push({
+          heading: current.heading,
+          content: current.lines.join("\n").trim()
+        });
+      }
+      current = { heading: subMatch[1].trim(), lines: [] };
+    } else {
+      current.lines.push(line);
+    }
+  }
+
+  if (current.lines.join("\n").trim()) {
+    sections.push({
+      heading: current.heading,
+      content: current.lines.join("\n").trim()
+    });
+  }
+
+  return sections;
+}
+
+function parseTopicsFromMarkdown(filePath) {
+  const raw = fs.readFileSync(filePath, "utf8").replace(/\r\n/g, "\n");
+  const lines = raw.split("\n");
+  const source = path.relative(ROOT_DIR, filePath).split(path.sep).join("/");
+
+  const blocks = [];
+  let current = null;
+
+  for (const line of lines) {
+    const h1Match = line.match(/^#\s+(.*)$/);
+    if (h1Match) {
+      if (current) blocks.push(current);
+      current = { title: h1Match[1].trim(), lines: [] };
+    } else if (current) {
+      current.lines.push(line);
+    }
+  }
+  if (current) blocks.push(current);
+
+  return blocks.map((block) => {
+    const meta = {};
+    const bodyLines = [];
+    let inMetaHeader = true;
+
+    for (const line of block.lines) {
+      if (inMetaHeader) {
+        if (!line.trim()) continue;
+        const kv = line.match(/^(Summary|Tags|MediaFolder|HeroImage|Id)\s*:\s*(.*)$/i);
+        if (kv) {
+          meta[kv[1].toLowerCase()] = kv[2].trim();
+          continue;
+        }
+        inMetaHeader = false;
+      }
+      bodyLines.push(line);
+    }
+
+    const tags = meta.tags
+      ? meta.tags.split(",").map((t) => t.trim()).filter(Boolean)
+      : [];
+    const mediaFolder = meta.mediafolder || "";
+    const sections = parseSubSections(bodyLines);
+    const body = bodyLines.filter((l) => l.trim() !== "---").join("\n").trim();
+
+    const keywords = tokenize([
+      block.title,
+      meta.summary || "",
+      tags.join(" "),
+      sections.map((s) => `${s.heading} ${s.content}`).join(" ")
+    ].join(" "));
+
+    return {
+      id: meta.id || slugify(block.title),
+      title: block.title,
+      heroImage: meta.heroimage || "",
+      mediaFolder,
+      media: collectMediaFiles(mediaFolder),
+      tags,
+      summary: meta.summary || "",
+      sections,
+      body,
+      keywords,
+      source
+    };
+  });
+}
+
+function main() {
+  if (!fs.existsSync(KNOWLEDGE_DIR)) {
+    throw new Error(`Knowledge directory not found: ${KNOWLEDGE_DIR}`);
+  }
+
+  const files = fs.readdirSync(KNOWLEDGE_DIR)
+    .filter((name) => name.endsWith(".md"))
+    .sort((a, b) => a.localeCompare(b));
+
+  const entries = files.flatMap((file) => parseTopicsFromMarkdown(path.join(KNOWLEDGE_DIR, file)));
+
+  const kb = {
+    version: 1,
+    generatedAt: new Date().toISOString(),
+    studio: {
+      name: "Testing Waters",
+      tagline: "For Everything A Reason",
+      location: "821, 4th A Cross, 9th Main, 1st Block, Kalyan Nagar, Bangalore 560043",
+      phone: "+91 98864 02289",
+      email: "vikram@testingwaters.net"
+    },
+    entries
+  };
+
+  fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
+  fs.writeFileSync(OUTPUT_PATH, JSON.stringify(kb, null, 2) + "\n", "utf8");
+  console.log(`Generated ${OUTPUT_PATH} with ${entries.length} entries.`);
+}
+
+main();

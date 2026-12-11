@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-11T15:28:00.000Z",
+  "studio": {
+    "name": "Testing Waters",
+    "tagline": "For Everything A Reason",
+    "location": "821, 4th A Cross, 9th Main, 1st Block, Kalyan Nagar, Bangalore 560043",
+    "phone": "+91 98864 02289",
+    "email": "vikram@testingwaters.net"
+  },
+  "entries": [
+    {
+      "id": "how-do-i-start-a-project-or-contact-testing-waters",
+      "title": "How do I start a project or contact Testing Waters?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "start", "hire", "consultation", "contact", "email", "phone", "whatsapp",
+        "address", "location", "bangalore", "kalyan nagar", "vikram subbaiah",
+        "inquiry", "appointment", "meet"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Testing Waters is based in Kalyan Nagar, Bangalore (est. 2004) and led by Principal Architect **Vikram Subbaiah**.\n\n- **Phone / WhatsApp**: +91 98864 02289\n- **Email**: vikram@testingwaters.net\n- **Office**: 821, 4th A Cross, 9th Main, 1st Block, Kalyan Nagar, Bangalore 560043\n- **Scrapbook**: https://gitbook.testingwaters.in/\n\nTo get started, share your site location, approximate plot or built-up area, project type (new build, renovation, interiors, or BIM/planning), and rough target timeline so we can schedule an initial conversation.",
+      "keywords": [
+        "start", "project", "contact", "testing", "waters", "hire", "consultation",
+        "email", "phone", "whatsapp", "address", "location", "bangalore", "kalyan",
+        "nagar", "vikram", "subbaiah", "inquiry", "appointment", "meet", "2004"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "what-types-of-projects-does-testing-waters-take-on",
+      "title": "What types of projects does Testing Waters take on?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "services", "what do you do", "projects", "residential", "house", "villa",
+        "apartment", "commercial", "office", "institutional", "mixed-use", "scope"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Testing Waters works across the full lifecycle of a space—from early site feasibility and master planning to architecture, interiors, landscape, and custom detailing:\n\n- **Residential**: Independent homes, villas, multi-family apartments, and farmhouses.\n- **Commercial & Workspaces**: Offices, retail spaces, studios, hospitality, and mixed-use buildings.\n- **Renovations & Adaptive Reuse**: Upgrading or reconfiguring existing structures without unnecessary demolition.\n- **Interiors & Custom Design**: Space planning, lighting, bespoke furniture, and custom joinery.\n- **Master Planning & Landscape**: Site layout, phasing, terrain grading, stormwater, and native planting.\n- **BIM & Computational Design**: Revit/Dynamo automation, parametric geometry, and 3D coordination.",
+      "keywords": [
+        "types", "projects", "services", "residential", "house", "villa", "apartment",
+        "commercial", "office", "institutional", "mixed-use", "scope", "farmhouses",
+        "retail", "hospitality", "renovations", "interiors", "landscape", "bim"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "what-is-the-typical-design-and-construction-process-from-start-to-finish",
+      "title": "What is the typical design and construction process from start to finish?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "process", "workflow", "steps", "stages", "conceptualize", "realize",
+        "materialize", "how you work", "methodology", "phases"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Every project moves through structured, transparent stages:\n\n1. **Discovery & Feasibility**: Review your brief, budget goals, site survey, soil/topography, and local zoning/bye-laws (setbacks, FAR, height limits).\n2. **Conceptualize (Concept Design)**: Explore massing, spatial flow, solar/wind orientation, and initial 3D views until the core direction is locked.\n3. **Realize (Design Development & BIM)**: Develop coordinated 3D BIM models, material palettes, structural and MEP (electrical, plumbing, HVAC) integration, and statutory/sanction drawings.\n4. **Materialize (Tender & GFC Documentation)**: Issue Good for Construction (GFC) working drawings, Bills of Quantities (BOQ), and specifications for contractor bidding.\n5. **Site Coordination**: Periodic site visits at key structural and finishing milestones to verify execution against design intent.",
+      "keywords": [
+        "process", "workflow", "steps", "stages", "conceptualize", "realize",
+        "materialize", "methodology", "phases", "discovery", "feasibility", "bim",
+        "gfc", "boq", "tender", "bye-laws", "far", "setbacks"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "how-long-does-a-project-take-what-are-typical-timelines",
+      "title": "How long does a project take? What are typical timelines?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "timeline", "timelines", "duration", "how long", "schedule", "months",
+        "weeks", "speed", "fast", "delay"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Timelines vary by project scale, approvals, and site conditions, but typical ranges are:\n\n- **Concept & Feasibility**: 3 to 6 weeks depending on site complexity and iterations.\n- **Design Development, BIM & GFC Drawings**: 6 to 12 weeks for a typical residence; larger commercial or multi-unit projects take longer.\n- **Statutory / Plan Approvals**: Runs in parallel where possible; municipal processing times depend on the local authority.\n- **Construction**: Typically 10 to 18+ months for an independent home, and 4 to 8 months for standalone interior fit-outs.\n\nClear, timely decisions during the concept and material-selection stages are the single biggest factor in keeping a project on schedule.",
+      "keywords": [
+        "timeline", "timelines", "duration", "schedule", "months", "weeks",
+        "speed", "fast", "delay", "concept", "approvals", "construction", "fit-outs"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "how-does-your-fee-structure-and-pricing-work",
+      "title": "How does your fee structure and pricing work?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "fee", "fees", "cost", "price", "pricing", "budget", "quote", "charges",
+        "estimate", "percentage", "per sq ft", "retainer", "payment", "how much"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Studio fees are structured transparently around scope, built-up area, and deliverables—never one-size-fits-all:\n\n- **Full-Scope Architecture / Interiors**: Typically structured either as a milestone-based fee per square foot or a percentage of estimated construction cost, billed across clear stages (Concept, Design Development/BIM, Tender/GFC, and Site Coordination).\n- **Focused / Advisory Scope**: Feasibility studies, pre-purchase site evaluations, competition concepts, or Revit/Dynamo BIM automation can be scoped as fixed-fee engagements.\n- **Third-Party Consultants**: Specialized surveys (topographic/total station), geotechnical soil testing, structural engineering, MEP consultants, and statutory liaison fees are separate from architectural fees unless bundled by agreement.\n\nShare your approximate area and scope by phone/WhatsApp (+91 98864 02289) or email (vikram@testingwaters.net) for a tailored proposal.",
+      "keywords": [
+        "fee", "fees", "cost", "price", "pricing", "budget", "quote", "charges",
+        "estimate", "percentage", "sqft", "retainer", "payment", "consultants", "proposal"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "what-plot-sizes-and-site-types-do-you-work-with",
+      "title": "What plot sizes and site types do you work with?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "plot", "plot size", "site size", "dimensions", "20x30", "30x40", "40x60",
+        "50x80", "acre", "small plot", "corner plot", "irregular plot", "sloped site", "narrow site"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "We work across all plot sizes and site conditions—from compact urban plots to large multi-acre campuses:\n\n- **Compact Urban Plots** (e.g., 20×30 ft, 30×40 ft, 40×60 ft): Careful daylighting, vertical volume, ventilation shafts, and space-efficient planning make small footprints feel generous.\n- **Larger Residential & Corner Plots** (50×80 ft and up): Greater flexibility for courtyards, indoor-outdoor transitions, setbacks, and landscape integration.\n- **Irregular, Narrow, or Sloped Sites**: Treated as design opportunities—using split levels, stepped foundations, and custom orientation rather than flattening the site.\n- **Multi-Acre & Campus Sites**: Phased master planning, road/pedestrian circulation, and stormwater/terrain strategy.",
+      "keywords": [
+        "plot", "size", "sizes", "site", "dimensions", "20x30", "30x40", "40x60",
+        "50x80", "acre", "small", "corner", "irregular", "sloped", "narrow", "campus"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "how-do-site-visits-and-construction-supervision-work",
+      "title": "How do site visits and construction supervision work?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "site visit", "site visits", "supervision", "inspection", "monitoring",
+        "site coordination", "quality check", "visits", "bangalore"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Site visits happen at two distinct points:\n\n- **Pre-Design / Feasibility Visit**: We inspect the plot or existing building to assess access, neighbouring structures, sun path, breeze, vegetation, and visible constraints before designing.\n- **During Construction**: Testing Waters provides periodic milestone-based site visits (for example at foundation/plinth, slab/structural stages, masonry, MEP rough-in, and key interior finishes) to review progress and clarify drawings with the contractor.\n- **Day-to-Day Supervision**: Full-time daily site supervision is handled by your contractor's site engineer or an appointed Project Management Consultant (PMC); for projects outside Bangalore, we combine milestone visits with remote photo/video/BIM reviews.",
+      "keywords": [
+        "site", "visit", "visits", "supervision", "inspection", "monitoring",
+        "coordination", "quality", "pmc", "milestone", "contractor", "bangalore"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "can-you-inspect-a-plot-or-existing-property-before-i-buy-it",
+      "title": "Can you inspect a plot or existing property before I buy it?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "pre-purchase", "buy plot", "buying land", "inspect", "due diligence",
+        "feasibility check", "before buying", "property check"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Yes. A pre-purchase feasibility check helps you avoid costly surprises before committing to a property:\n\n- Review usable buildable area after setbacks, road-widening, and local bye-laws\n- Check orientation, natural light, drainage/flooding risk, and access\n- For existing buildings, assess structural condition and realistic renovation vs rebuild potential",
+      "keywords": [
+        "inspect", "plot", "existing", "property", "buy", "buying", "pre-purchase",
+        "due", "diligence", "feasibility", "setbacks", "drainage", "rebuild"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "can-you-help-design-and-build-a-new-house-on-a-plot-of-land",
+      "title": "Can you help design and build a new house on a plot of land?",
+      "heroImage": "Images/architecture.jpg",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "new house", "home", "residence", "villa", "build", "feasibility",
+        "zoning", "gfc", "permit", "construction", "architect"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Yes. We handle end-to-end architectural design for new homes and buildings:\n\n- Site feasibility, zoning checks, and solar/wind orientation studies\n- Concept massing, floor plans, and 3D BIM models\n- Permit, tender, and Good for Construction (GFC) drawing sets\n- Consultant and site coordination through completion",
+      "keywords": [
+        "design", "build", "new", "house", "plot", "land", "home", "residence",
+        "villa", "feasibility", "zoning", "gfc", "permit", "construction", "architect", "bim"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "do-you-renovate-or-remodel-existing-homes-and-buildings",
+      "title": "Do you renovate or remodel existing homes and buildings?",
+      "heroImage": "Images/transform.jpg",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "renovate", "renovation", "remodel", "retrofit", "restoration", "adaptive reuse",
+        "old house", "existing building", "facade upgrade", "as-built"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Yes. We specialize in adaptive reuse and structural transformation—giving existing buildings a second life without tearing them down:\n\n- Building audits and as-built 3D/BIM documentation\n- Layout reconfiguration, natural light improvements, and facade upgrades\n- Structural and MEP retrofit coordination\n- Phased renovations for occupied homes or offices",
+      "keywords": [
+        "renovate", "remodel", "existing", "homes", "buildings", "renovation",
+        "retrofit", "restoration", "adaptive", "reuse", "old", "house", "facade",
+        "upgrade", "as-built", "structural", "mep"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "do-you-offer-interior-design-and-custom-furniture-or-millwork",
+      "title": "Do you offer interior design and custom furniture or millwork?",
+      "heroImage": "Images/interiors.jpg",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "interior", "interiors", "interior design", "room", "apartment", "office",
+        "space planning", "millwork", "joinery", "lighting", "furniture", "bespoke", "custom", "turnkey"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Yes. Our interiors work treats spatial proportion, natural and artificial light, and custom joinery as an extension of the architecture:\n\n- Space planning and cohesive material palettes\n- Lighting, fixture, and custom millwork/joinery detailing\n- Bespoke furniture, custom facade details, and wayfinding\n- Turnkey contractor coordination",
+      "keywords": [
+        "interior", "interiors", "design", "custom", "furniture", "millwork",
+        "room", "apartment", "office", "space", "planning", "joinery", "lighting",
+        "bespoke", "turnkey", "wayfinding"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "do-you-design-sustainable-passive-climate-or-off-grid-homes",
+      "title": "Do you design sustainable, passive-climate, or off-grid homes?",
+      "heroImage": "Images/alternate.jpg",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "sustainable", "sustainability", "eco", "green", "passive", "passive cooling",
+        "solar", "off-grid", "rainwater", "low-carbon", "earth", "mud", "bamboo", "climate"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Yes. When conventional approaches don't fit, we design low-carbon and climate-responsive solutions:\n\n- Passive solar shading, cross-ventilation, and daylighting strategies to reduce cooling loads\n- Rainwater harvesting, recharge pits, and water-resilient site systems\n- Alternative, low-carbon, and locally sourced material assemblies",
+      "keywords": [
+        "sustainable", "passive-climate", "off-grid", "homes", "sustainability",
+        "eco", "green", "passive", "cooling", "solar", "rainwater", "low-carbon",
+        "earth", "mud", "bamboo", "climate", "ventilation", "daylighting"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "do-you-offer-revit-dynamo-or-bim-automation-services",
+      "title": "Do you offer Revit, Dynamo, or BIM automation services?",
+      "heroImage": "Images/digital.jpg",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "bim", "revit", "dynamo", "parametric", "computational", "generative",
+        "automation", "script", "3d", "fabrication", "coordination", "grasshopper", "rhino", "digital"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Yes. We provide computational design and BIM automation for complex projects and design teams:\n\n- Parametric and generative geometry modeling\n- Revit / Dynamo workflow automation and custom scripts\n- Multi-discipline 3D BIM coordination, clash detection, and fabrication-ready data",
+      "keywords": [
+        "revit", "dynamo", "bim", "automation", "services", "parametric",
+        "computational", "generative", "script", "3d", "fabrication",
+        "coordination", "grasshopper", "rhino", "digital", "clash"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "do-you-handle-master-planning-and-landscape-design",
+      "title": "Do you handle master planning and landscape design?",
+      "heroImage": "Images/landscape.jpg",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "masterplan", "master planning", "site plan", "campus", "layout", "phasing",
+        "landscape", "garden", "courtyard", "terrace", "outdoor", "planting", "native", "stormwater"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Yes. We integrate site planning, topography, water, and planting into one cohesive whole:\n\n- Site analysis, phasing, and circulation planning\n- Terrain grading and stormwater management\n- Courtyards, terraces, campus grounds, and native planting",
+      "keywords": [
+        "master", "planning", "landscape", "design", "masterplan", "site", "plan",
+        "campus", "layout", "phasing", "garden", "courtyard", "terrace", "outdoor",
+        "planting", "native", "stormwater", "topography", "circulation"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "do-you-handle-municipal-approvals-structural-engineering-and-mep-consultants",
+      "title": "Do you handle municipal approvals, structural engineering, and MEP consultants?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "approvals", "sanction", "permit", "bbmp", "bda", "structural", "mep",
+        "electrical", "plumbing", "hvac", "soil test", "survey", "consultants"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Architectural design is coordinated closely with statutory and engineering requirements:\n\n- **Sanction / Permit Drawings**: We prepare architectural drawings formatted for local municipal submission; formal filing and liaison are typically handled with a local licensed liaison/engineer.\n- **Structural & MEP**: We work alongside structural, electrical, plumbing, and HVAC consultants (either your preferred engineers or trusted specialists we recommend) and integrate their inputs into our BIM model.\n- **Surveys & Soil Testing**: A topographic land survey and geotechnical soil report are recommended early so foundation and grading decisions are grounded in real site data.",
+      "keywords": [
+        "municipal", "approvals", "sanction", "permit", "bbmp", "bda", "structural",
+        "mep", "electrical", "plumbing", "hvac", "soil", "test", "survey", "consultants"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "do-you-also-handle-construction-or-only-design-what-about-contractors-and-boqs",
+      "title": "Do you also handle construction, or only design? What about contractors and BOQs?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "contractor", "construction", "turnkey", "build", "execution", "boq",
+        "tender", "builder", "design only", "management"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Testing Waters is primarily a design and architectural practice, with structured support through execution:\n\n- **Design + Tender + Site Coordination**: We prepare detailed GFC drawings and Bills of Quantities (BOQ) so you can invite transparent, apples-to-apples quotes from contractors.\n- **Contractor Selection**: You can bring your own contractor or invite contractors we have worked with previously; we help review bids technically.\n- **Turnkey Interiors / Specialized Packages**: Select interior or custom-fabrication scopes can be coordinated with vetted execution partners on request.",
+      "keywords": [
+        "contractor", "construction", "turnkey", "build", "execution", "boq",
+        "tender", "builder", "design", "management", "gfc", "bids"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "what-deliverables-do-i-receive-drawings-3d-views-bim",
+      "title": "What deliverables do I receive (drawings, 3D views, BIM)?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "deliverables", "drawings", "3d", "renders", "visualization", "walkthrough",
+        "bim", "model", "cad", "pdf", "documents"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Depending on your project scope, deliverables typically include:\n\n- **Concept Stage**: Site analysis, 2D spatial layouts, and 3D massing/concept views to visualize form and light.\n- **Design Development**: Coordinated 3D BIM views, material/finish schedules, and elevation/section studies.\n- **Execution Stage**: Dimensioned Good for Construction (GFC) architectural drawings, door/window schedules, joinery/millwork details, and BOQs for tendering.",
+      "keywords": [
+        "deliverables", "drawings", "3d", "renders", "visualization", "walkthrough",
+        "bim", "model", "cad", "pdf", "documents", "gfc", "schedules", "boq"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "where-does-testing-waters-take-on-projects",
+      "title": "Where does Testing Waters take on projects?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "location", "locations", "city", "cities", "bangalore", "bengaluru", "india",
+        "remote", "outside bangalore", "travel", "where", "area", "region"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "Our studio is in **Kalyan Nagar, Bangalore**, where we handle full site-coordinated architecture, interiors, and landscape projects. For master planning, concept design, and Revit/BIM automation, we also collaborate remotely with clients and teams across India and internationally.",
+      "keywords": [
+        "location", "locations", "city", "cities", "bangalore", "bengaluru", "india",
+        "remote", "outside", "travel", "region", "kalyan", "nagar", "internationally"
+      ],
+      "source": "knowledge/studio.md"
+    },
+    {
+      "id": "what-does-for-everything-a-reason-mean-at-testing-waters",
+      "title": "What does \"For Everything A Reason\" mean at Testing Waters?",
+      "heroImage": "",
+      "mediaFolder": "",
+      "media": [],
+      "tags": [
+        "philosophy", "fear", "for everything a reason", "core concept", "approach", "ethos", "why"
+      ],
+      "summary": "",
+      "sections": [],
+      "body": "**For Everything A Reason (F.E.A.R.)** is our core design principle: every spatial layout, material choice, and structural detail should be grounded in site context, climate, human proportion, and construction logic rather than arbitrary ornament.",
+      "keywords": [
+        "everything", "reason", "mean", "testing", "waters", "philosophy", "fear",
+        "core", "concept", "approach", "ethos", "design", "principle"
+      ],
+      "source": "knowledge/studio.md"
+    }
+  ]
+}

@@ -272,10 +272,47 @@
     });
     replayStartAnimation(startScreen);
 
+    function openDiscipline(item) {
+      if (!item) return;
+      const panel = document.getElementById(item.panelId);
+      applyStyle(
+        document.body,
+        `transition: all 0.5s ease-in-out; background-image: url(${item.image}); background-size: 100% 100%;`
+      );
+      applyStyle(startScreen, "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;");
+      DISCIPLINES.forEach((other) => {
+        const otherPanel = document.getElementById(other.panelId);
+        if (other.panelId === item.panelId) {
+          applyStyle(otherPanel, "transition: all 0.5s ease-in; opacity: 1; pointer-events: auto; z-index: 10;");
+        } else {
+          applyStyle(otherPanel, "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;");
+        }
+      });
+      applyStyle(twaLogo, "transition: all 0.5s linear; top: 275px;");
+      applyStyle(rolloverTwa, "transition: all 0.5s linear; top: 275px;");
+      replayStartAnimation(panel);
+    }
+
+    function openStartScreen() {
+      applyStyle(
+        document.body,
+        "transition: all 0.5s ease-in-out; background-image: url(Images/cover.jpg); background-size: 100% 100%;"
+      );
+      DISCIPLINES.forEach((item) => {
+        applyStyle(
+          document.getElementById(item.panelId),
+          "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;"
+        );
+      });
+      applyStyle(startScreen, "transition: all 0.5s ease-in; opacity: 1; pointer-events: auto; z-index: 10;");
+      applyStyle(twaLogo, "transition: all 0.5s linear; top: 300px;");
+      applyStyle(rolloverTwa, "transition: all 0.5s linear; top: 300px;");
+      replayStartAnimation(startScreen);
+    }
+
     // Bind all 9 discipline buttons
     DISCIPLINES.forEach((item) => {
       const btn = document.getElementById(item.buttonId);
-      const panel = document.getElementById(item.panelId);
       const rollover = document.getElementById(item.rolloverId);
       if (!btn) return;
 
@@ -301,24 +338,7 @@
         }
       });
 
-      btn.addEventListener("click", () => {
-        applyStyle(
-          document.body,
-          `transition: all 0.5s ease-in-out; background-image: url(${item.image}); background-size: 100% 100%;`
-        );
-        applyStyle(startScreen, "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;");
-        DISCIPLINES.forEach((other) => {
-          const otherPanel = document.getElementById(other.panelId);
-          if (other.panelId === item.panelId) {
-            applyStyle(otherPanel, "transition: all 0.5s ease-in; opacity: 1; pointer-events: auto; z-index: 10;");
-          } else {
-            applyStyle(otherPanel, "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;");
-          }
-        });
-        applyStyle(twaLogo, "transition: all 0.5s linear; top: 275px;");
-        applyStyle(rolloverTwa, "transition: all 0.5s linear; top: 275px;");
-        replayStartAnimation(panel);
-      });
+      btn.addEventListener("click", () => openDiscipline(item));
     });
 
     // Bind TWA logo (return to Start Screen)
@@ -334,22 +354,7 @@
         applyStyle(rolloverTwa, "transition: all 0.5s ease-out; opacity: 0; left: 8px;");
       });
 
-      twaLogo.addEventListener("click", () => {
-        applyStyle(
-          document.body,
-          "transition: all 0.5s ease-in-out; background-image: url(Images/cover.jpg); background-size: 100% 100%;"
-        );
-        DISCIPLINES.forEach((item) => {
-          applyStyle(
-            document.getElementById(item.panelId),
-            "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;"
-          );
-        });
-        applyStyle(startScreen, "transition: all 0.5s ease-in; opacity: 1; pointer-events: auto; z-index: 10;");
-        applyStyle(twaLogo, "transition: all 0.5s linear; top: 300px;");
-        applyStyle(rolloverTwa, "transition: all 0.5s linear; top: 300px;");
-        replayStartAnimation(startScreen);
-      });
+      twaLogo.addEventListener("click", openStartScreen);
     }
 
     // Bind Start Screen FEAR hover caption
@@ -365,7 +370,7 @@
     // Allow Escape key to return to Start Screen
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && twaLogo) {
-        twaLogo.click();
+        openStartScreen();
       }
     });
   }

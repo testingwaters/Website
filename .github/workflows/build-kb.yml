@@ -1,0 +1,44 @@
+name: Build Studio Knowledge Base
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "knowledge/**"
+      - "media/**"
+      - "Images/**"
+      - "scripts/build-kb.js"
+      - ".github/workflows/build-kb.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-kb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build data/studio-kb.json
+        run: node scripts/build-kb.js
+
+      - name: Commit updated studio-kb.json
+        run: |
+          if git diff --quiet data/studio-kb.json && [ -z "$(git ls-files --others --exclude-standard data/studio-kb.json)" ]; then
+            echo "No changes to data/studio-kb.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/studio-kb.json
+          git commit -m "chore(kb): rebuild data/studio-kb.json"
+          git push
