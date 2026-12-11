@@ -137,6 +137,11 @@ function parseTopicsFromMarkdown(filePath) {
   }
   if (current) blocks.push(current);
 
+  if (blocks.length === 0) {
+    const fallbackTitle = formatCaption(path.basename(filePath, ".md"));
+    blocks.push({ title: fallbackTitle, lines });
+  }
+
   return blocks.map((block) => {
     const meta = {};
     const bodyLines = [];
@@ -185,16 +190,31 @@ function parseTopicsFromMarkdown(filePath) {
   });
 }
 
+function collectMarkdownFiles(dir) {
+  const results = [];
+  const entries = fs.readdirSync(dir, { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  for (const entry of entries) {
+    if (entry.name.startsWith(".")) continue;
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectMarkdownFiles(fullPath));
+    } else if (entry.isFile() && entry.name.endsWith(".md")) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
 function main() {
   if (!fs.existsSync(KNOWLEDGE_DIR)) {
     throw new Error(`Knowledge directory not found: ${KNOWLEDGE_DIR}`);
   }
 
-  const files = fs.readdirSync(KNOWLEDGE_DIR)
-    .filter((name) => name.endsWith(".md"))
-    .sort((a, b) => a.localeCompare(b));
+  const files = collectMarkdownFiles(KNOWLEDGE_DIR);
 
-  const entries = files.flatMap((file) => parseTopicsFromMarkdown(path.join(KNOWLEDGE_DIR, file)));
+  const entries = files.flatMap((file) => parseTopicsFromMarkdown(file));
 
   const kb = {
     version: 1,
