@@ -246,9 +246,10 @@
   }
 
   function updateViewportScale() {
-    const DESIGN_WIDTH = 720;
-    if (window.innerWidth < 960) {
-      document.body.style.zoom = Math.min(1, window.innerWidth / DESIGN_WIDTH).toFixed(4);
+    const DESIGN_WIDTH = 696;
+    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+    if (viewportWidth < 960) {
+      document.body.style.zoom = Math.min(1, viewportWidth / DESIGN_WIDTH).toFixed(4);
     } else {
       document.body.style.zoom = "";
     }
