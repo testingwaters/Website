@@ -273,6 +273,17 @@
     });
     replayStartAnimation(startScreen);
 
+    const supportsHover = !(window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches);
+
+    if (!supportsHover) {
+      DISCIPLINES.forEach((item) => {
+        const rollover = document.getElementById(item.rolloverId);
+        if (!rollover) return;
+        const clickLabel = rollover.querySelector(".div-k854");
+        if (clickLabel) clickLabel.hidden = true;
+      });
+    }
+
     function openDiscipline(item) {
       if (!item) return;
       const panel = document.getElementById(item.panelId);
@@ -283,10 +294,22 @@
       applyStyle(startScreen, "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;");
       DISCIPLINES.forEach((other) => {
         const otherPanel = document.getElementById(other.panelId);
+        const otherRollover = document.getElementById(other.rolloverId);
         if (other.panelId === item.panelId) {
           applyStyle(otherPanel, "transition: all 0.5s ease-in; opacity: 1; pointer-events: auto; z-index: 10;");
+          if (!supportsHover && otherRollover) {
+            applyStyle(
+              otherRollover,
+              other.axis === "top"
+                ? "transition: all 0.5s ease-in; opacity: 1; top: 515px; z-index: 20; pointer-events: none;"
+                : "transition: all 0.5s ease-in; opacity: 1; left: 22px; z-index: 20; pointer-events: none;"
+            );
+          }
         } else {
           applyStyle(otherPanel, "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;");
+          if (!supportsHover && otherRollover) {
+            applyStyle(otherRollover, "transition: all 0.5s ease-out; opacity: 0;");
+          }
         }
       });
       applyStyle(twaLogo, "transition: all 0.5s linear; top: 275px;");
@@ -305,6 +328,12 @@
           document.getElementById(item.panelId),
           "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;"
         );
+        if (!supportsHover) {
+          applyStyle(
+            document.getElementById(item.rolloverId),
+            "transition: all 0.5s ease-out; opacity: 0;"
+          );
+        }
       });
       applyStyle(startScreen, "transition: all 0.5s ease-in; opacity: 1; pointer-events: auto; z-index: 10;");
       applyStyle(twaLogo, "transition: all 0.5s linear; top: 300px;");
@@ -312,8 +341,6 @@
       if (photoCredit) photoCredit.hidden = false;
       replayStartAnimation(startScreen);
     }
-
-    const supportsHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     // Bind all 9 discipline buttons
     DISCIPLINES.forEach((item) => {
