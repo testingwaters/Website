@@ -275,6 +275,7 @@
     replayStartAnimation(startScreen);
 
     const supportsHover = !(window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches);
+    let activePanelId = "TestingWaters";
 
     if (!supportsHover) {
       DISCIPLINES.forEach((item) => {
@@ -285,8 +286,31 @@
       });
     }
 
+    function setButtonHoverState(item, active) {
+      const btn = document.getElementById(item.buttonId);
+      const rollover = document.getElementById(item.rolloverId);
+      if (active) {
+        if (item.axis === "top") {
+          applyStyle(btn, "transition: all 0.5s ease-in; top: 535px;");
+          applyStyle(rollover, "transition: all 0.5s ease-in; opacity: 1; top: 515px; z-index: 20; pointer-events: none;");
+        } else {
+          applyStyle(btn, "transition: all 0.5s ease-in; left: 35px;");
+          applyStyle(rollover, "transition: all 0.5s ease-in; opacity: 1; left: 22px; z-index: 20; pointer-events: none;");
+        }
+      } else {
+        if (item.axis === "top") {
+          applyStyle(btn, "transition: all 0.5s ease-out; top: 525px;");
+          applyStyle(rollover, "transition: all 0.5s ease-out; opacity: 0; top: 505px;");
+        } else {
+          applyStyle(btn, "transition: all 0.5s ease-out; left: 25px;");
+          applyStyle(rollover, "transition: all 0.5s ease-out; opacity: 0; left: 12px;");
+        }
+      }
+    }
+
     function openDiscipline(item) {
       if (!item) return;
+      activePanelId = item.panelId;
       const panel = document.getElementById(item.panelId);
       applyStyle(
         document.body,
@@ -295,22 +319,12 @@
       applyStyle(startScreen, "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;");
       DISCIPLINES.forEach((other) => {
         const otherPanel = document.getElementById(other.panelId);
-        const otherRollover = document.getElementById(other.rolloverId);
         if (other.panelId === item.panelId) {
           applyStyle(otherPanel, "transition: all 0.5s ease-in; opacity: 1; pointer-events: auto; z-index: 10;");
-          if (!supportsHover && otherRollover) {
-            applyStyle(
-              otherRollover,
-              other.axis === "top"
-                ? "transition: all 0.5s ease-in; opacity: 1; top: 515px; z-index: 20; pointer-events: none;"
-                : "transition: all 0.5s ease-in; opacity: 1; left: 22px; z-index: 20; pointer-events: none;"
-            );
-          }
+          setButtonHoverState(other, true);
         } else {
           applyStyle(otherPanel, "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;");
-          if (!supportsHover && otherRollover) {
-            applyStyle(otherRollover, "transition: all 0.5s ease-out; opacity: 0;");
-          }
+          setButtonHoverState(other, false);
         }
       });
       applyStyle(twaLogo, "transition: all 0.5s linear; top: 275px;");
@@ -320,6 +334,7 @@
     }
 
     function openStartScreen() {
+      activePanelId = "TestingWaters";
       applyStyle(
         document.body,
         "transition: all 0.5s ease-in-out; background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(Images/cover.jpg); background-size: 100% 100%;"
@@ -329,12 +344,7 @@
           document.getElementById(item.panelId),
           "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;"
         );
-        if (!supportsHover) {
-          applyStyle(
-            document.getElementById(item.rolloverId),
-            "transition: all 0.5s ease-out; opacity: 0;"
-          );
-        }
+        setButtonHoverState(item, false);
       });
       applyStyle(startScreen, "transition: all 0.5s ease-in; opacity: 1; pointer-events: auto; z-index: 10;");
       applyStyle(twaLogo, "transition: all 0.5s linear; top: 300px;");
@@ -346,30 +356,15 @@
     // Bind all 9 discipline buttons
     DISCIPLINES.forEach((item) => {
       const btn = document.getElementById(item.buttonId);
-      const rollover = document.getElementById(item.rolloverId);
       if (!btn) return;
 
       makeAccessibleButton(btn, btn.textContent.trim());
 
       if (supportsHover) {
-        btn.addEventListener("mouseover", () => {
-          if (item.axis === "top") {
-            applyStyle(btn, "transition: all 0.5s ease-in; top: 535px;");
-            applyStyle(rollover, "transition: all 0.5s ease-in; opacity: 1; top: 515px;");
-          } else {
-            applyStyle(btn, "transition: all 0.5s ease-in; left: 35px;");
-            applyStyle(rollover, "transition: all 0.5s ease-in; opacity: 1; left: 22px;");
-          }
-        });
-
+        btn.addEventListener("mouseover", () => setButtonHoverState(item, true));
         btn.addEventListener("mouseout", () => {
-          if (item.axis === "top") {
-            applyStyle(btn, "transition: all 0.5s ease-out; top: 525px;");
-            applyStyle(rollover, "transition: all 0.5s ease-out; opacity: 0; top: 505px;");
-          } else {
-            applyStyle(btn, "transition: all 0.5s ease-out; left: 25px;");
-            applyStyle(rollover, "transition: all 0.5s ease-out; opacity: 0; left: 12px;");
-          }
+          if (activePanelId === item.panelId) return;
+          setButtonHoverState(item, false);
         });
       }
 
