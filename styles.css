@@ -5,11 +5,8 @@ body {
     margin: 0px;
 }
 body {
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    perspective: 1400px;
-    transform-style: preserve-3d;
     height: 100%;
-    background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(Images/cover.jpg);
+    background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(Images/cover.webp);
     background-repeat:no-repeat;
     background-color: transparent;
     background-size: 100% 100%;
@@ -6266,4 +6263,19 @@ body {
 .step-dot.is-active {
   background: #ffffff;
   border-color: #ffffff;
+}
+
+.font-arial {
+  font-family: Arial, sans-serif;
+}
+
+.slide-title-lg {
+  font-size: 48px;
+}
+
+.nav-btn {
+  box-sizing: content-box;
+  border: 0;
+  margin: 0;
+  cursor: pointer;
 }

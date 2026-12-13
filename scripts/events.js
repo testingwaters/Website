@@ -113,11 +113,12 @@
 
   function makeAccessibleButton(el, label) {
     if (!el) return;
-    el.setAttribute("role", "button");
-    el.setAttribute("tabindex", "0");
     if (label) {
       el.setAttribute("aria-label", label);
     }
+    if (el.tagName === "BUTTON") return;
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
     el.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -293,7 +294,7 @@
       activePanelId = "TestingWaters";
       applyStyle(
         document.body,
-        "transition: all 0.5s ease-in-out; background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(Images/cover.jpg); background-size: 100% 100%;"
+        "transition: all 0.5s ease-in-out; background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(Images/cover.webp); background-size: 100% 100%;"
       );
       DISCIPLINES.forEach((item) => {
         applyStyle(

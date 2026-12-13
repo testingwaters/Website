@@ -4,7 +4,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "dataGroup":  "Architecture",
         "buttonId":  "buttonArchitecture",
         "rolloverId":  "rolloverArchitecture",
-        "image":  "Images/architecture.jpg",
+        "image":  "Images/architecture.webp",
         "axis":  "",
         "panelClass":  "div-2z0c",
         "grpClass":  "grp-bqgq",
@@ -86,7 +86,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "boxHtml":  "\u003cspan class=\"span-euo9 grp-lbg6\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-5s7h grp-lbg6\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
-                      "summary":  "End-to-end architectural design—from site feasibility and concept through BIM coordination and construction.",
+                      "summary":  "End-to-end architectural designâ€”from site feasibility and concept through BIM coordination and construction.",
                       "scope":  [
                                     "Site feasibility \u0026 zoning studies",
                                     "Concept massing \u0026 3D BIM models",
@@ -99,7 +99,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "dataGroup":  "Interiors",
         "buttonId":  "buttonInteriors",
         "rolloverId":  "rolloverInteriors",
-        "image":  "Images/interiors.jpg",
+        "image":  "Images/interiors.webp",
         "axis":  "",
         "panelClass":  "div-u89t",
         "grpClass":  "grp-f32h",
@@ -108,7 +108,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "title":  "Interiors",
         "boxClass":  "div-c1q6 div-4xsh div-2bjj div-g3go div-s0eo div-zzoz div-c1ci div-rxev grp-f32h",
         "taglineClass":  "div-kqgy grp-f32h",
-        "taglineHtml":  "\u003cfont face=\"Arial\" class=\"font-2xuo grp-f32h\"\u003e\u003cspan class=\"span-bzlh grp-f32h\"\u003eConfined frame of reference.\u003c/span\u003e\r\n      \u003c/font\u003e\r\n      \u003cdiv\u003e\r\n        \u003cfont face=\"Arial\" class=\"font-2xuo grp-f32h\"\u003e\u003cspan class=\"span-bzlh grp-f32h\"\u003eDesign relativity.\u003c/span\u003e\u003c/font\u003e\r\n      \u003c/div\u003e",
+        "taglineHtml":  "\u003cspan class=\"font-arial font-2xuo grp-f32h\"\u003e\u003cspan class=\"span-bzlh grp-f32h\"\u003eConfined frame of reference.\u003c/span\u003e\r\n      \u003c/span\u003e\r\n      \u003cdiv\u003e\r\n        \u003cspan class=\"font-arial font-2xuo grp-f32h\"\u003e\u003cspan class=\"span-bzlh grp-f32h\"\u003eDesign relativity.\u003c/span\u003e\u003c/span\u003e\r\n      \u003c/div\u003e",
         "barClass":  "div-v848 grp-f32h gen-yxougwdanimation",
         "slides":  [
                        {
@@ -129,7 +129,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                                                    "div-f0oy grp-f32h",
                                                    "div-d4fy grp-f32h"
                                                ],
-                           "labelHtml":  "\u003cfont size=\"7\"\u003eEmbellish\u003c/font\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-title-lg\"\u003eEmbellish\u003c/span\u003e"
                        },
                        {
                            "id":  "InteriorsSlide3",
@@ -181,7 +181,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "dataGroup":  "Design",
         "buttonId":  "buttonDesign",
         "rolloverId":  "rolloverDesign",
-        "image":  "Images/design.jpg",
+        "image":  "Images/design.webp",
         "axis":  "top",
         "panelClass":  "div-rlpu",
         "grpClass":  "grp-s5p9",
@@ -190,7 +190,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "title":  "Design",
         "boxClass":  "div-c1q6 div-4xsh div-2bjj div-g3go div-s0eo div-zzoz grp-s5p9",
         "taglineClass":  "div-kqgy grp-s5p9",
-        "taglineHtml":  "\u003cfont face=\"Arial\"\u003e\u003cspan class=\"span-jtz3\"\u003eThe \u003cstrong\u003e\u003cem\u003eby\u003c/em\u003e\u003c/strong\u003e, \u003cstrong\u003e\u003cem\u003eof \u003c/em\u003e\u003c/strong\u003eand\r\n          \u003cstrong\u003e\u003cem\u003efor\u003c/em\u003e\u003c/strong\u003e of anything related to architecture.\u003c/span\u003e\u003c/font\u003e",
+        "taglineHtml":  "\u003cspan class=\"font-arial\"\u003e\u003cspan class=\"span-jtz3\"\u003eThe \u003cstrong\u003e\u003cem\u003eby\u003c/em\u003e\u003c/strong\u003e, \u003cstrong\u003e\u003cem\u003eof \u003c/em\u003e\u003c/strong\u003eand\r\n          \u003cstrong\u003e\u003cem\u003efor\u003c/em\u003e\u003c/strong\u003e of anything related to architecture.\u003c/span\u003e\u003c/span\u003e",
         "barClass":  "div-v848 grp-s5p9 gen-mfnigwdanimation",
         "slides":  [
                        {
@@ -247,7 +247,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "boxHtml":  "\u003cspan class=\"span-euo9 grp-junw\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-5s7h grp-junw\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
-                      "summary":  "Cross-disciplinary design—from custom facade systems and bespoke furniture to unified spatial identity.",
+                      "summary":  "Cross-disciplinary designâ€”from custom facade systems and bespoke furniture to unified spatial identity.",
                       "scope":  [
                                     "Custom facade \u0026 architectural details",
                                     "Bespoke furniture \u0026 object prototyping",
@@ -260,7 +260,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "dataGroup":  "Planning",
         "buttonId":  "buttonPlanning",
         "rolloverId":  "rolloverPlanning",
-        "image":  "Images/planning.jpg",
+        "image":  "Images/planning.webp",
         "axis":  "",
         "panelClass":  "div-dudl",
         "grpClass":  "grp-280c",
@@ -269,7 +269,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "title":  "Planning",
         "boxClass":  "div-c1q6 div-4xsh div-2bjj grp-280c gen-sx2igwdanimation",
         "taglineClass":  "div-kqgy grp-280c",
-        "taglineHtml":  "\u003cfont face=\"Arial\" class=\"font-2xuo grp-280c\"\u003e\u003cspan class=\"span-bzlh grp-280c\"\u003eOptimum potential\r\n          facilitation.\u003c/span\u003e\u003c/font\u003e",
+        "taglineHtml":  "\u003cspan class=\"font-arial font-2xuo grp-280c\"\u003e\u003cspan class=\"span-bzlh grp-280c\"\u003eOptimum potential\r\n          facilitation.\u003c/span\u003e\u003c/span\u003e",
         "barClass":  "div-v848 grp-280c gen-43nlgwdanimation",
         "slides":  [
                        {
@@ -290,7 +290,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                                                    "div-f0oy grp-280c",
                                                    "div-d4fy grp-280c"
                                                ],
-                           "labelHtml":  "\u003cfont size=\"7\"\u003e\u003cspan class=\"span-wegj\"\u003eWhen and\u003c/span\u003e\u003cspan class=\"span-6d37\"\u003e How\u003c/span\u003e\u003c/font\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-title-lg\"\u003e\u003cspan class=\"span-wegj\"\u003eWhen and\u003c/span\u003e\u003cspan class=\"span-6d37\"\u003e How\u003c/span\u003e\u003c/span\u003e"
                        },
                        {
                            "id":  "PlanningSlide3",
@@ -339,7 +339,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "dataGroup":  "Revitalization",
         "buttonId":  "buttonRevitalization",
         "rolloverId":  "rolloverRevitalization",
-        "image":  "Images/transform.jpg",
+        "image":  "Images/transform.webp",
         "axis":  "",
         "panelClass":  "div-2h1y",
         "grpClass":  "grp-jus4",
@@ -348,7 +348,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "title":  "Revitalization",
         "boxClass":  "div-c1q6 div-4xsh div-2bjj div-g3go div-s0eo div-zzoz div-c1ci grp-jus4",
         "taglineClass":  "div-kqgy grp-jus4",
-        "taglineHtml":  "\u003cfont face=\"Arial\" class=\"font-2xuo grp-jus4\"\u003e\u003cspan class=\"span-bzlh grp-jus4\"\u003eLateral thinking in renovation,\r\n          reinvention and reuse.\u003c/span\u003e\u003c/font\u003e",
+        "taglineHtml":  "\u003cspan class=\"font-arial font-2xuo grp-jus4\"\u003e\u003cspan class=\"span-bzlh grp-jus4\"\u003eLateral thinking in renovation,\r\n          reinvention and reuse.\u003c/span\u003e\u003c/span\u003e",
         "barClass":  "div-v848 grp-jus4 gen-vcfhgwdanimation",
         "slides":  [
                        {
@@ -369,7 +369,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                                                    "div-f0oy grp-jus4",
                                                    "div-d4fy grp-jus4"
                                                ],
-                           "labelHtml":  "\u003cfont size=\"7\"\u003eCustomize\u003c/font\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-title-lg\"\u003eCustomize\u003c/span\u003e"
                        },
                        {
                            "id":  "RevitalizationSlide3",
@@ -423,7 +423,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "boxHtml":  "\u003cspan class=\"span-euo9 grp-jxjw\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-5s7h grp-jxjw\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
-                      "summary":  "Adaptive reuse and structural transformation—giving existing buildings a second life without demolition.",
+                      "summary":  "Adaptive reuse and structural transformationâ€”giving existing buildings a second life without demolition.",
                       "scope":  [
                                     "Building audits \u0026 as-built BIM",
                                     "Adaptive reuse \u0026 facade upgrades",
@@ -436,7 +436,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "dataGroup":  "Ideas",
         "buttonId":  "buttonIdeas",
         "rolloverId":  "rolloverIdeas",
-        "image":  "Images/idea.jpg",
+        "image":  "Images/idea.webp",
         "axis":  "top",
         "panelClass":  "div-uw3d",
         "grpClass":  "grp-npzx",
@@ -445,7 +445,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "title":  "Ideas",
         "boxClass":  "div-c1q6 div-4xsh div-2bjj div-g3go div-s0eo grp-npzx",
         "taglineClass":  "div-kqgy grp-npzx",
-        "taglineHtml":  "\u003cfont face=\"Arial\" class=\"grp-npzx font-2xuo\"\u003e\u003cspan class=\"grp-npzx span-bzlh\"\u003eThe protein of innovation.\u003c/span\u003e\r\n      \u003c/font\u003e",
+        "taglineHtml":  "\u003cspan class=\"font-arial grp-npzx font-2xuo\"\u003e\u003cspan class=\"grp-npzx span-bzlh\"\u003eThe protein of innovation.\u003c/span\u003e\r\n      \u003c/span\u003e",
         "barClass":  "div-v848 grp-npzx gen-abehgwdanimation",
         "slides":  [
                        {
@@ -523,7 +523,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "dataGroup":  "Alternate",
         "buttonId":  "buttonAlternate",
         "rolloverId":  "rolloverAlternate",
-        "image":  "Images/alternate.jpg",
+        "image":  "Images/alternate.webp",
         "axis":  "",
         "panelClass":  "div-6sns",
         "grpClass":  "grp-8zhm",
@@ -532,7 +532,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "title":  "Alternate",
         "boxClass":  "div-c1q6 grp-8zhm",
         "taglineClass":  "div-kqgy grp-8zhm",
-        "taglineHtml":  "\u003cfont face=\"Arial\"\u003e\u003cspan class=\"span-ityv\"\u003eOff the beaten track.\u003c/span\u003e\u003c/font\u003e",
+        "taglineHtml":  "\u003cspan class=\"font-arial\"\u003e\u003cspan class=\"span-ityv\"\u003eOff the beaten track.\u003c/span\u003e\u003c/span\u003e",
         "barClass":  "div-v848 grp-8zhm gen-kqb3gwdanimation",
         "slides":  [
                        {
@@ -581,7 +581,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "boxHtml":  "\u003cspan class=\"span-kml5 span-euo9 grp-h31r\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-tnj0\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
-                      "summary":  "Non-standard material, passive-climate, and off-grid solutions when conventional approaches don’t fit.",
+                      "summary":  "Non-standard material, passive-climate, and off-grid solutions when conventional approaches donâ€™t fit.",
                       "scope":  [
                                     "Alternative \u0026 low-carbon materials",
                                     "Passive solar, cooling \u0026 water strategies",
@@ -594,7 +594,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "dataGroup":  "Digital",
         "buttonId":  "buttonDigital",
         "rolloverId":  "rolloverDigital",
-        "image":  "Images/digital.jpg",
+        "image":  "Images/digital.webp",
         "axis":  "top",
         "panelClass":  "div-3fvu",
         "grpClass":  "grp-xc74",
@@ -603,7 +603,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "title":  "Digital",
         "boxClass":  "div-c1q6 div-4xsh div-2bjj div-g3go grp-xc74",
         "taglineClass":  "div-kqgy grp-xc74",
-        "taglineHtml":  "\u003cfont face=\"Arial\"\u003e\u003cspan class=\"span-682q\"\u003eDatum to detail\u003c/span\u003e\u003c/font\u003e",
+        "taglineHtml":  "\u003cspan class=\"font-arial\"\u003e\u003cspan class=\"span-682q\"\u003eDatum to detail\u003c/span\u003e\u003c/span\u003e",
         "barClass":  "div-v848 grp-xc74 gen-gpf9gwdanimation",
         "slides":  [
                        {
@@ -681,7 +681,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "dataGroup":  "Landscape",
         "buttonId":  "buttonLandscape",
         "rolloverId":  "rolloverLandscape",
-        "image":  "Images/landscape.jpg",
+        "image":  "Images/landscape.webp",
         "axis":  "",
         "panelClass":  "div-72fs",
         "grpClass":  "grp-ux22",
@@ -733,7 +733,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          {
                              "term":  "Prominence",
                              "url":  "https://en.wikipedia.org/wiki/Topographic_prominence",
-                             "definition":  "The height of the peak�s summit above the lowest contour line encircling it and no higher summit."
+                             "definition":  "The height of the peak’s summit above the lowest contour line encircling it and no higher summit."
                          },
                          {
                              "term":  "Prescience",

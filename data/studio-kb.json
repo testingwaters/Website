@@ -1822,68 +1822,68 @@
       "mediaFolder": "Images",
       "media": [
         {
-          "path": "Images/alternate.jpg",
-          "name": "alternate.jpg",
+          "path": "Images/alternate.webp",
+          "name": "alternate.webp",
           "type": "image",
           "caption": "Alternate"
         },
         {
-          "path": "Images/architecture.jpg",
-          "name": "architecture.jpg",
+          "path": "Images/architecture.webp",
+          "name": "architecture.webp",
           "type": "image",
           "caption": "Architecture"
         },
         {
-          "path": "Images/cover.jpg",
-          "name": "cover.jpg",
+          "path": "Images/cover.webp",
+          "name": "cover.webp",
           "type": "image",
           "caption": "Cover"
         },
         {
-          "path": "Images/design.jpg",
-          "name": "design.jpg",
+          "path": "Images/design.webp",
+          "name": "design.webp",
           "type": "image",
           "caption": "Design"
         },
         {
-          "path": "Images/digital.jpg",
-          "name": "digital.jpg",
+          "path": "Images/digital.webp",
+          "name": "digital.webp",
           "type": "image",
           "caption": "Digital"
         },
         {
-          "path": "Images/idea.jpg",
-          "name": "idea.jpg",
+          "path": "Images/idea.webp",
+          "name": "idea.webp",
           "type": "image",
           "caption": "Idea"
         },
         {
-          "path": "Images/interiors.jpg",
-          "name": "interiors.jpg",
+          "path": "Images/interiors.webp",
+          "name": "interiors.webp",
           "type": "image",
           "caption": "Interiors"
         },
         {
-          "path": "Images/landscape.jpg",
-          "name": "landscape.jpg",
+          "path": "Images/landscape.webp",
+          "name": "landscape.webp",
           "type": "image",
           "caption": "Landscape"
         },
         {
-          "path": "Images/logo.jpg",
-          "name": "logo.jpg",
+          "path": "Images/logo.webp",
+          "name": "logo.webp",
           "type": "image",
           "caption": "Logo"
         },
         {
-          "path": "Images/planning.jpg",
-          "name": "planning.jpg",
+          "path": "Images/planning.webp",
+          "name": "planning.webp",
           "type": "image",
           "caption": "Planning"
         },
         {
-          "path": "Images/transform.jpg",
-          "name": "transform.jpg",
+          "path": "Images/transform.webp",
+          "name": "transform.webp",
           "type": "image",
           "caption": "Transform"
         }
