@@ -1,0 +1,329 @@
+{
+    "Architecture":  {
+                         "title":  "Architecture",
+                         "steps":  [
+                                       "Conceptualize",
+                                       "Realize",
+                                       "Materialize"
+                                   ],
+                         "rollover":  "Aspiration Realization",
+                         "guide":  {
+                                       "summary":  "End-to-end architectural design—from site feasibility and concept through BIM coordination and construction.",
+                                       "scope":  [
+                                                     "Site feasibility \u0026 zoning studies",
+                                                     "Concept massing \u0026 3D BIM models",
+                                                     "Permit, tender \u0026 GFC drawing sets"
+                                                 ]
+                                   },
+                         "glossary":  [
+                                          {
+                                              "term":  "manifestation",
+                                              "definition":  "one of the forms in which something is revealed"
+                                          },
+                                          {
+                                              "term":  "disembodied",
+                                              "definition":  "lacking in substance or any firm relation to reality"
+                                          },
+                                          {
+                                              "term":  "passion",
+                                              "definition":  "a very strong feeling"
+                                          },
+                                          {
+                                              "term":  "aspiration",
+                                              "definition":  "a hope or ambition"
+                                          },
+                                          {
+                                              "term":  "concept",
+                                              "definition":  "an idea of something formed by mentally combining all its characteristics or particulars."
+                                          },
+                                          {
+                                              "term":  "realize",
+                                              "definition":  "to bring vividly to the mind"
+                                          },
+                                          {
+                                              "term":  "materialize",
+                                              "definition":  "to come into perceptible existence."
+                                          }
+                                      ]
+                     },
+    "Interiors":  {
+                      "title":  "Interiors",
+                      "steps":  [
+                                    "Establish",
+                                    "Embellish",
+                                    "Furnish"
+                                ],
+                      "rollover":  "Beyond, but within",
+                      "guide":  {
+                                    "summary":  "Cohesive interiors tailored to how you live or work, balancing spatial proportion, light, and bespoke millwork.",
+                                    "scope":  [
+                                                  "Space planning \u0026 material palettes",
+                                                  "Lighting, fixture \u0026 joinery detailing",
+                                                  "Turnkey contractor coordination"
+                                              ]
+                                },
+                      "glossary":  [
+                                       {
+                                           "term":  "Establish",
+                                           "url":  "https://dictionary.reference.com/browse/establish",
+                                           "definition":  "use as a basis for"
+                                       },
+                                       {
+                                           "term":  "Embellish",
+                                           "url":  "https://dictionary.reference.com/browse/embellish?s=t",
+                                           "definition":  "to improve or beautify by adding detail or ornament"
+                                       },
+                                       {
+                                           "term":  "Furnish",
+                                           "url":  "https://dictionary.reference.com/browse/furnish?s=t",
+                                           "definition":  "to equip with what is necessary"
+                                       }
+                                   ]
+                  },
+    "Design":  {
+                   "title":  "Design",
+                   "steps":  [
+                                 "Nothing",
+                                 "Something",
+                                 "Everything"
+                             ],
+                   "rollover":  "Rabbit out of a hat",
+                   "guide":  {
+                                 "summary":  "Cross-disciplinary design—from custom facade systems and bespoke furniture to unified spatial identity.",
+                                 "scope":  [
+                                               "Custom facade \u0026 architectural details",
+                                               "Bespoke furniture \u0026 object prototyping",
+                                               "Wayfinding \u0026 spatial graphics"
+                                           ]
+                             },
+                   "glossary":  [
+                                    {
+                                        "term":  "by",
+                                        "definition":  "who does something or what causes something"
+                                    },
+                                    {
+                                        "term":  "of",
+                                        "definition":  "who or what has a particular feature, aspect or quality"
+                                    },
+                                    {
+                                        "term":  "for",
+                                        "definition":  "intended to help or benefit someone/something"
+                                    }
+                                ]
+               },
+    "Planning":  {
+                     "title":  "Planning",
+                     "steps":  [
+                                   "Now and Then",
+                                   "When and How",
+                                   "Where and What"
+                               ],
+                     "rollover":  "So far, so good",
+                     "guide":  {
+                                   "summary":  "Strategic site and master planning that maximizes land potential, circulation, and climate response.",
+                                   "scope":  [
+                                                 "Site analysis \u0026 massing options",
+                                                 "Phasing \u0026 program feasibility",
+                                                 "Masterplans \u0026 development briefs"
+                                             ]
+                               },
+                     "glossary":  [
+                                      {
+                                          "term":  "optimum",
+                                          "definition":  "the greatest degree or best result obtained or obtainable under specific conditions."
+                                      },
+                                      {
+                                          "term":  "potential",
+                                          "definition":  "a latent excellence or ability that may or may not be developed."
+                                      },
+                                      {
+                                          "term":  "facilitation",
+                                          "definition":  "to make easier or less difficult"
+                                      }
+                                  ]
+                 },
+    "Revitalize":  {
+                       "title":  "Revitalization",
+                       "steps":  [
+                                     "Empathize",
+                                     "Customize",
+                                     "Realize"
+                                 ],
+                       "rollover":  "Wind of change",
+                       "guide":  {
+                                     "summary":  "Adaptive reuse and structural transformation—giving existing buildings a second life without demolition.",
+                                     "scope":  [
+                                                   "Building audits \u0026 as-built BIM",
+                                                   "Adaptive reuse \u0026 facade upgrades",
+                                                   "Structural \u0026 MEP retrofit coordination"
+                                               ]
+                                 },
+                       "glossary":  [
+                                        {
+                                            "term":  "Lateral thinking",
+                                            "url":  "https://en.wikipedia.org/wiki/Lateral_thinking",
+                                            "definition":  "solving problems through a creative approach, using reasoning that is not immediately obvious and involving ideas that may not be obtainable by using only traditional step-by-step logic."
+                                        },
+                                        {
+                                            "term":  "Renovation",
+                                            "url":  "https://en.wikipedia.org/wiki/Renovation",
+                                            "definition":  "(also called remodeling) is the process of improving a structure"
+                                        },
+                                        {
+                                            "term":  "Revitalization",
+                                            "url":  "https://dictionary.reference.com/browse/revitalization?s=t",
+                                            "definition":  "to give new life to"
+                                        },
+                                        {
+                                            "term":  "Empathize",
+                                            "url":  "https://dictionary.reference.com/browse/empathize",
+                                            "definition":  "to understand another\u0027s perspective"
+                                        },
+                                        {
+                                            "term":  "Customize",
+                                            "url":  "https://dictionary.reference.com/browse/customize?s=t",
+                                            "definition":  "to make or alter to individual or personal specifications"
+                                        },
+                                        {
+                                            "term":  "Realize",
+                                            "url":  "https://dictionary.reference.com/browse/realize?s=t",
+                                            "definition":  "to make real or concrete"
+                                        }
+                                    ]
+                   },
+    "Ideas":  {
+                  "title":  "Ideas",
+                  "steps":  [
+                                "Carte blanche",
+                                "Modus operandi",
+                                "Avant garde"
+                            ],
+                  "rollover":  "Thought behind the dot",
+                  "guide":  {
+                                "summary":  "Early-stage design research, competitions, and prototypes for clients exploring unconventional briefs.",
+                                "scope":  [
+                                              "Design charrettes \u0026 concept studies",
+                                              "Experimental spatial typologies",
+                                              "Competition \u0026 pitch visualization"
+                                          ]
+                            },
+                  "glossary":  [
+                                   {
+                                       "term":  "Protein",
+                                       "definition":  "The building blocks of life"
+                                   },
+                                   {
+                                       "term":  "Innovation",
+                                       "definition":  "The application of new requirements, inarticulate needs or existing market needs"
+                                   },
+                                   {
+                                       "term":  "Carte blanche",
+                                       "definition":  "Unrestricted power to act at one\u0027s own discretion"
+                                   },
+                                   {
+                                       "term":  "Modus operandi",
+                                       "definition":  "Procedure, method of operating"
+                                   },
+                                   {
+                                       "term":  "Avant garde",
+                                       "definition":  "Unorthodox or daring; radical."
+                                   }
+                               ]
+              },
+    "Alternate":  {
+                      "title":  "Alternate",
+                      "steps":  [
+                                    "Question",
+                                    "Quest",
+                                    "Quality"
+                                ],
+                      "rollover":  "Buck the trend",
+                      "guide":  {
+                                    "summary":  "Non-standard material, passive-climate, and off-grid solutions when conventional approaches don’t fit.",
+                                    "scope":  [
+                                                  "Alternative \u0026 low-carbon materials",
+                                                  "Passive solar, cooling \u0026 water strategies",
+                                                  "Custom structural assemblies"
+                                              ]
+                                },
+                      "glossary":  [
+                                       {
+                                           "term":  "quest",
+                                           "definition":  "a journey towards a goal"
+                                       }
+                                   ]
+                  },
+    "Digital":  {
+                    "title":  "Digital",
+                    "steps":  [
+                                  "Compilation",
+                                  "Rationalization",
+                                  "Generation"
+                              ],
+                    "rollover":  "Forfeit intelligence",
+                    "guide":  {
+                                  "summary":  "Design computation, parametric modeling, and Revit/BIM automation to streamline complex project delivery.",
+                                  "scope":  [
+                                                "Parametric \u0026 generative geometry",
+                                                "Revit / Dynamo BIM automation",
+                                                "3D coordination \u0026 fabrication data"
+                                            ]
+                              },
+                    "glossary":  [
+                                     {
+                                         "term":  "Datum",
+                                         "url":  "https://dictionary.reference.com/browse/datum?s=t",
+                                         "definition":  "a single piece of information"
+                                     },
+                                     {
+                                         "term":  "Compilation",
+                                         "url":  "https://dictionary.reference.com/browse/compile",
+                                         "definition":  "to put together"
+                                     },
+                                     {
+                                         "term":  "Rationalization",
+                                         "url":  "https://dictionary.reference.com/browse/rationalization?s=t",
+                                         "definition":  "systematic organization; the act of organizing something according to a system or a rationale"
+                                     },
+                                     {
+                                         "term":  "Generation",
+                                         "url":  "https://en.wikipedia.org/wiki/Generation",
+                                         "definition":  "The formation of a line or geometric figure by the movement of a point or line."
+                                     }
+                                 ]
+                },
+    "Landscape":  {
+                      "title":  "Landscape",
+                      "steps":  [
+                                    "Prominence",
+                                    "Prescience",
+                                    "Patience"
+                                ],
+                      "rollover":  "Curb flora freedom",
+                      "guide":  {
+                                    "summary":  "Context-driven outdoor spaces integrating topography, native planting, and microclimate into one whole.",
+                                    "scope":  [
+                                                  "Terrain grading \u0026 stormwater strategy",
+                                                  "Native planting \u0026 hardscape detailing",
+                                                  "Courtyards, terraces \u0026 campus grounds"
+                                              ]
+                                },
+                      "glossary":  [
+                                       {
+                                           "term":  "Gestaltism",
+                                           "url":  "https://en.wikipedia.org/wiki/Gestalt",
+                                           "definition":  "The principle maintains that the human eye sees objects in their entirety before perceiving their individual parts, suggesting the whole is greater than the sum of its parts. Gestalt is a German word for form or shape, used in English to refer to a concept of \u0027wholeness\u0027."
+                                       },
+                                       {
+                                           "term":  "Prominence",
+                                           "url":  "https://en.wikipedia.org/wiki/Topographic_prominence",
+                                           "definition":  "The height of the peak’s summit above the lowest contour line encircling it and no higher summit."
+                                       },
+                                       {
+                                           "term":  "Prescience",
+                                           "url":  "https://www.merriam-webster.com/dictionary/prescience",
+                                           "definition":  "anticipation of the course of events"
+                                       }
+                                   ]
+                  }
+}

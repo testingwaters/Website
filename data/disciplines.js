@@ -47,36 +47,6 @@ window.TESTING_WATERS_DISCIPLINES = [
                            "labelHtml":  "\u003cspan class=\"slide-word--3 grp-arch\"\u003eMaterialize\u003c/span\u003e"
                        }
                    ],
-        "glossary":  [
-                         {
-                             "term":  "manifestation",
-                             "definition":  "one of the forms in which something is revealed"
-                         },
-                         {
-                             "term":  "disembodied",
-                             "definition":  "lacking in substance or any firm relation to reality"
-                         },
-                         {
-                             "term":  "passion",
-                             "definition":  "a very strong feeling"
-                         },
-                         {
-                             "term":  "aspiration",
-                             "definition":  "a hope or ambition"
-                         },
-                         {
-                             "term":  "concept",
-                             "definition":  "an idea of something formed by mentally combining all its characteristics or particulars."
-                         },
-                         {
-                             "term":  "realize",
-                             "definition":  "to bring vividly to the mind"
-                         },
-                         {
-                             "term":  "materialize",
-                             "definition":  "to come into perceptible existence."
-                         }
-                     ],
         "rollover":  {
                          "id":  "rolloverArchitecture",
                          "className":  "rollover--arch",
@@ -84,15 +54,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Aspiration Realization",
                          "boxClass":  "rollover-box rollover-grp--arch",
                          "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--arch\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-box-label rollover-grp--arch\"\u003e\u003c/span\u003e\u003c/span\u003e"
-                     },
-        "guide":  {
-                      "summary":  "End-to-end architectural design\u2014from site feasibility and concept through BIM coordination and construction.",
-                      "scope":  [
-                                    "Site feasibility \u0026 zoning studies",
-                                    "Concept massing \u0026 3D BIM models",
-                                    "Permit, tender \u0026 GFC drawing sets"
-                                ]
-                  }
+                     }
     },
     {
         "panelId":  "Interiors",
@@ -142,23 +104,6 @@ window.TESTING_WATERS_DISCIPLINES = [
                            "labelHtml":  "\u003cspan class=\"slide-word--3 grp-interiors\"\u003eFurnish\u003c/span\u003e"
                        }
                    ],
-        "glossary":  [
-                         {
-                             "term":  "Establish",
-                             "url":  "https://dictionary.reference.com/browse/establish",
-                             "definition":  "use as a basis for"
-                         },
-                         {
-                             "term":  "Embellish",
-                             "url":  "https://dictionary.reference.com/browse/embellish?s=t",
-                             "definition":  "to improve or beautify by adding detail or ornament"
-                         },
-                         {
-                             "term":  "Furnish",
-                             "url":  "https://dictionary.reference.com/browse/furnish?s=t",
-                             "definition":  "to equip with what is necessary"
-                         }
-                     ],
         "rollover":  {
                          "id":  "rolloverInteriors",
                          "className":  "rollover--interiors",
@@ -166,15 +111,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Beyond, but within",
                          "boxClass":  "rollover-box rollover-grp--interiors",
                          "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--interiors\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-box-label rollover-grp--interiors\"\u003e\u003c/span\u003e\u003c/span\u003e"
-                     },
-        "guide":  {
-                      "summary":  "Cohesive interiors tailored to how you live or work, balancing spatial proportion, light, and bespoke millwork.",
-                      "scope":  [
-                                    "Space planning \u0026 material palettes",
-                                    "Lighting, fixture \u0026 joinery detailing",
-                                    "Turnkey contractor coordination"
-                                ]
-                  }
+                     }
     },
     {
         "panelId":  "Design",
@@ -224,20 +161,6 @@ window.TESTING_WATERS_DISCIPLINES = [
                            "labelHtml":  "\u003cspan class=\"slide-word--3 grp-design\"\u003eEverything\u003c/span\u003e"
                        }
                    ],
-        "glossary":  [
-                         {
-                             "term":  "by",
-                             "definition":  "who does something or what causes something"
-                         },
-                         {
-                             "term":  "of",
-                             "definition":  "who or what has a particular feature, aspect or quality"
-                         },
-                         {
-                             "term":  "for",
-                             "definition":  "intended to help or benefit someone/something"
-                         }
-                     ],
         "rollover":  {
                          "id":  "rolloverDesign",
                          "className":  "rollover--design",
@@ -245,15 +168,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Rabbit out of a hat",
                          "boxClass":  "rollover-box rollover-grp--design",
                          "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--design\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-box-label rollover-grp--design\"\u003e\u003c/span\u003e\u003c/span\u003e"
-                     },
-        "guide":  {
-                      "summary":  "Cross-disciplinary design\u2014from custom facade systems and bespoke furniture to unified spatial identity.",
-                      "scope":  [
-                                    "Custom facade \u0026 architectural details",
-                                    "Bespoke furniture \u0026 object prototyping",
-                                    "Wayfinding \u0026 spatial graphics"
-                                ]
-                  }
+                     }
     },
     {
         "panelId":  "Planning",
@@ -303,20 +218,6 @@ window.TESTING_WATERS_DISCIPLINES = [
                            "labelHtml":  "\u003cspan class=\"slide-word--planning-3\"\u003eWhere and What\u003c/span\u003e"
                        }
                    ],
-        "glossary":  [
-                         {
-                             "term":  "optimum",
-                             "definition":  "the greatest degree or best result obtained or obtainable under specific conditions."
-                         },
-                         {
-                             "term":  "potential",
-                             "definition":  "a latent excellence or ability that may or may not be developed."
-                         },
-                         {
-                             "term":  "facilitation",
-                             "definition":  "to make easier or less difficult"
-                         }
-                     ],
         "rollover":  {
                          "id":  "rolloverPlanning",
                          "className":  "rollover--planning",
@@ -324,15 +225,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;So far, so good",
                          "boxClass":  "rollover-box rollover-grp--planning",
                          "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--planning\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-grp--planning rollover-box-label\"\u003e\u003c/span\u003e\u003c/span\u003e"
-                     },
-        "guide":  {
-                      "summary":  "Strategic site and master planning that maximizes land potential, circulation, and climate response.",
-                      "scope":  [
-                                    "Site analysis \u0026 massing options",
-                                    "Phasing \u0026 program feasibility",
-                                    "Masterplans \u0026 development briefs"
-                                ]
-                  }
+                     }
     },
     {
         "panelId":  "Revitalize",
@@ -382,38 +275,6 @@ window.TESTING_WATERS_DISCIPLINES = [
                            "labelHtml":  "\u003cspan class=\"slide-word--3 grp-revitalization\"\u003eRealize\u003c/span\u003e"
                        }
                    ],
-        "glossary":  [
-                         {
-                             "term":  "Lateral thinking",
-                             "url":  "https://en.wikipedia.org/wiki/Lateral_thinking",
-                             "definition":  "solving problems through a creative approach, using reasoning that is not immediately obvious and involving ideas that may not be obtainable by using only traditional step-by-step logic."
-                         },
-                         {
-                             "term":  "Renovation",
-                             "url":  "https://en.wikipedia.org/wiki/Renovation",
-                             "definition":  "(also called remodeling) is the process of improving a structure"
-                         },
-                         {
-                             "term":  "Revitalization",
-                             "url":  "https://dictionary.reference.com/browse/revitalization?s=t",
-                             "definition":  "to give new life to"
-                         },
-                         {
-                             "term":  "Empathize",
-                             "url":  "https://dictionary.reference.com/browse/empathize",
-                             "definition":  "to understand another\u0027s perspective"
-                         },
-                         {
-                             "term":  "Customize",
-                             "url":  "https://dictionary.reference.com/browse/customize?s=t",
-                             "definition":  "to make or alter to individual or personal specifications"
-                         },
-                         {
-                             "term":  "Realize",
-                             "url":  "https://dictionary.reference.com/browse/realize?s=t",
-                             "definition":  "to make real or concrete"
-                         }
-                     ],
         "rollover":  {
                          "id":  "rolloverRevitalization",
                          "className":  "rollover--revitalization",
@@ -421,15 +282,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Wind of change",
                          "boxClass":  "rollover-box rollover-grp--revitalization",
                          "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--revitalization\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-box-label rollover-grp--revitalization\"\u003e\u003c/span\u003e\u003c/span\u003e"
-                     },
-        "guide":  {
-                      "summary":  "Adaptive reuse and structural transformation\u2014giving existing buildings a second life without demolition.",
-                      "scope":  [
-                                    "Building audits \u0026 as-built BIM",
-                                    "Adaptive reuse \u0026 facade upgrades",
-                                    "Structural \u0026 MEP retrofit coordination"
-                                ]
-                  }
+                     }
     },
     {
         "panelId":  "Ideas",
@@ -479,28 +332,6 @@ window.TESTING_WATERS_DISCIPLINES = [
                            "labelHtml":  "\u003cspan class=\"slide-word--3 grp-ideas\"\u003eAvant garde\u003c/span\u003e"
                        }
                    ],
-        "glossary":  [
-                         {
-                             "term":  "Protein",
-                             "definition":  "The building blocks of life"
-                         },
-                         {
-                             "term":  "Innovation",
-                             "definition":  "The application of new requirements, inarticulate needs or existing market needs"
-                         },
-                         {
-                             "term":  "Carte blanche",
-                             "definition":  "Unrestricted power to act at one\u0027s own discretion"
-                         },
-                         {
-                             "term":  "Modus operandi",
-                             "definition":  "Procedure, method of operating"
-                         },
-                         {
-                             "term":  "Avant garde",
-                             "definition":  "Unorthodox or daring; radical."
-                         }
-                     ],
         "rollover":  {
                          "id":  "rolloverIdeas",
                          "className":  "rollover--ideas",
@@ -508,15 +339,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "phraseHtml":  "\u0026nbsp;\u003cspan class=\"rollover-phrase-text--ideas\"\u003eThought behind the dot\u003c/span\u003e",
                          "boxClass":  "rollover-box rollover-grp--ideas",
                          "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--ideas\"\u003e\u0026nbsp;\u003cspan class=\"rollover-box-label rollover-grp--ideas\"\u003e\u003c/span\u003e\u003c/span\u003e"
-                     },
-        "guide":  {
-                      "summary":  "Early-stage design research, competitions, and prototypes for clients exploring unconventional briefs.",
-                      "scope":  [
-                                    "Design charrettes \u0026 concept studies",
-                                    "Experimental spatial typologies",
-                                    "Competition \u0026 pitch visualization"
-                                ]
-                  }
+                     }
     },
     {
         "panelId":  "Alternate",
@@ -566,12 +389,6 @@ window.TESTING_WATERS_DISCIPLINES = [
                            "labelHtml":  "\u003cspan class=\"slide-word--3 grp-alternate\"\u003eQuality\u003c/span\u003e"
                        }
                    ],
-        "glossary":  [
-                         {
-                             "term":  "quest",
-                             "definition":  "a journey towards a goal"
-                         }
-                     ],
         "rollover":  {
                          "id":  "rolloverAlternate",
                          "className":  "rollover--alternate",
@@ -579,15 +396,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Buck the trend",
                          "boxClass":  "rollover-box--alt rollover-box rollover-grp--alternate",
                          "boxHtml":  "\u003cspan class=\"rollover-box-inner--alt rollover-box-inner rollover-grp--alternate\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-box-label--alt\"\u003e\u003c/span\u003e\u003c/span\u003e"
-                     },
-        "guide":  {
-                      "summary":  "Non-standard material, passive-climate, and off-grid solutions when conventional approaches don\u2019t fit.",
-                      "scope":  [
-                                    "Alternative \u0026 low-carbon materials",
-                                    "Passive solar, cooling \u0026 water strategies",
-                                    "Custom structural assemblies"
-                                ]
-                  }
+                     }
     },
     {
         "panelId":  "Digital",
@@ -637,28 +446,6 @@ window.TESTING_WATERS_DISCIPLINES = [
                            "labelHtml":  "\u003cspan class=\"slide-word--3 grp-digital\"\u003eGeneration\u003c/span\u003e"
                        }
                    ],
-        "glossary":  [
-                         {
-                             "term":  "Datum",
-                             "url":  "https://dictionary.reference.com/browse/datum?s=t",
-                             "definition":  "a single piece of information"
-                         },
-                         {
-                             "term":  "Compilation",
-                             "url":  "https://dictionary.reference.com/browse/compile",
-                             "definition":  "to put together"
-                         },
-                         {
-                             "term":  "Rationalization",
-                             "url":  "https://dictionary.reference.com/browse/rationalization?s=t",
-                             "definition":  "systematic organization; the act of organizing something according to a system or a rationale"
-                         },
-                         {
-                             "term":  "Generation",
-                             "url":  "https://en.wikipedia.org/wiki/Generation",
-                             "definition":  "The formation of a line or geometric figure by the movement of a point or line."
-                         }
-                     ],
         "rollover":  {
                          "id":  "rolloverDigital",
                          "className":  "rollover--digital",
@@ -666,15 +453,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Forfeit intelligence",
                          "boxClass":  "rollover-box rollover-grp--digital",
                          "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--digital\"\u003e\u0026nbsp;\u003cspan class=\"rollover-box-label rollover-grp--digital\"\u003e\u003c/span\u003e\u003c/span\u003e"
-                     },
-        "guide":  {
-                      "summary":  "Design computation, parametric modeling, and Revit/BIM automation to streamline complex project delivery.",
-                      "scope":  [
-                                    "Parametric \u0026 generative geometry",
-                                    "Revit / Dynamo BIM automation",
-                                    "3D coordination \u0026 fabrication data"
-                                ]
-                  }
+                     }
     },
     {
         "panelId":  "Landscape",
@@ -724,23 +503,6 @@ window.TESTING_WATERS_DISCIPLINES = [
                            "labelHtml":  "\u003cspan class=\"grp-landscape slide-word--3\"\u003ePatience\u003c/span\u003e"
                        }
                    ],
-        "glossary":  [
-                         {
-                             "term":  "Gestaltism",
-                             "url":  "https://en.wikipedia.org/wiki/Gestalt",
-                             "definition":  "The principle maintains that the human eye sees objects in their entirety before perceiving their individual parts, suggesting the whole is greater than the sum of its parts. Gestalt is a German word for form or shape, used in English to refer to a concept of \u0027wholeness\u0027."
-                         },
-                         {
-                             "term":  "Prominence",
-                             "url":  "https://en.wikipedia.org/wiki/Topographic_prominence",
-                             "definition":  "The height of the peak\u2019s summit above the lowest contour line encircling it and no higher summit."
-                         },
-                         {
-                             "term":  "Prescience",
-                             "url":  "https://www.merriam-webster.com/dictionary/prescience",
-                             "definition":  "anticipation of the course of events"
-                         }
-                     ],
         "rollover":  {
                          "id":  "rolloverLandscape",
                          "className":  "rollover--landscape",
@@ -748,14 +510,6 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Curb flora freedom",
                          "boxClass":  "rollover-box rollover-grp--landscape",
                          "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--landscape\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-box-label rollover-grp--landscape\"\u003e\u003c/span\u003e\u003c/span\u003e"
-                     },
-        "guide":  {
-                      "summary":  "Context-driven outdoor spaces integrating topography, native planting, and microclimate into one whole.",
-                      "scope":  [
-                                    "Terrain grading \u0026 stormwater strategy",
-                                    "Native planting \u0026 hardscape detailing",
-                                    "Courtyards, terraces \u0026 campus grounds"
-                                ]
-                  }
+                     }
     }
 ];

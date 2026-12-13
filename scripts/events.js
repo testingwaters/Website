@@ -1,9 +1,61 @@
 (function () {
   "use strict";
 
+  const CONTENT_URL = "data/disciplines-content.json";
+
   const DISCIPLINES = Array.isArray(window.TESTING_WATERS_DISCIPLINES)
     ? window.TESTING_WATERS_DISCIPLINES
     : [];
+
+  function stripTags(html) {
+    return String(html || "")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function mergeContent(contentMap) {
+    if (!contentMap || typeof contentMap !== "object") return;
+    DISCIPLINES.forEach((d) => {
+      const c = contentMap[d.panelId];
+      if (!c) return;
+      if (typeof c.title === "string" && c.title.trim()) {
+        d.title = c.title.trim();
+        const btn = document.getElementById(d.buttonId);
+        const lbl = btn && btn.querySelector("span:first-child");
+        if (lbl) lbl.textContent = d.title;
+      }
+      if (c.guide) d.guide = c.guide;
+      if (Array.isArray(c.glossary)) d.glossary = c.glossary;
+      if (Array.isArray(c.steps) && Array.isArray(d.slides)) {
+        d.slides.forEach((slide, idx) => {
+          const nextText = c.steps[idx];
+          if (typeof nextText !== "string") return;
+          if (stripTags(slide.labelHtml) !== nextText.trim()) {
+            const m = String(slide.labelHtml || "").match(/^(<span[^>]*>).*(<\/span>)$/i);
+            slide.labelHtml = m ? `${m[1]}${nextText}${m[2]}` : `<span>${nextText}</span>`;
+          }
+        });
+      }
+      if (typeof c.rollover === "string" && d.rollover) {
+        if (stripTags(d.rollover.phraseHtml) !== c.rollover.trim()) {
+          d.rollover.phraseHtml = d.panelId === "Ideas"
+            ? `&nbsp;<span class="rollover-phrase-text--ideas">${c.rollover}</span>`
+            : `&nbsp; &nbsp;${c.rollover}`;
+        }
+      }
+    });
+  }
+
+  function loadDisciplineContent() {
+    return fetch(CONTENT_URL)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data) mergeContent(data);
+      })
+      .catch(() => {});
+  }
 
   function buildStepDotsHtml(stepIndex, totalSteps) {
     const dots = Array.from({ length: totalSteps }, (_, i) =>
@@ -161,7 +213,7 @@
         <button type="button" class="panel-tab-btn" role="tab" aria-selected="false" data-tab="glossary">Glossary</button>
       `;
 
-      const sectionName = panelId === "Revitalize" ? "Revitalization" : panelId;
+      const sectionName = item.title || (panelId === "Revitalize" ? "Revitalization" : panelId);
       const article = /^[AEIOU]/i.test(sectionName) ? "an" : "a";
       const mailSubject = encodeURIComponent("Testing Waters — " + sectionName + " Inquiry");
 
@@ -220,7 +272,8 @@
     }
   }
 
-  function initEvents() {
+  async function initEvents() {
+    await loadDisciplineContent();
     renderDisciplines();
     updateViewportScale();
     window.addEventListener("resize", updateViewportScale);
