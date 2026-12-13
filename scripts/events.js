@@ -99,9 +99,9 @@
     }
   }
 
-  function applyStyle(el, cssText) {
+  function setStyles(el, styles) {
     if (!el) return;
-    el.style.cssText += ";" + cssText;
+    Object.assign(el.style, styles);
   }
 
   function replayStartAnimation(el) {
@@ -233,34 +233,41 @@
       ? startScreen.querySelector('[data-grp-id="ForEverythingAReason"]')
       : null;
 
-    // Initial start animation on load; disable pointer-events on hidden panels
-    applyStyle(startScreen, "pointer-events: auto; z-index: 10;");
+    const BG_SCRIM = "linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35))";
+
+    // Cache DOM references once
     DISCIPLINES.forEach((item) => {
-      applyStyle(document.getElementById(item.panelId), "pointer-events: none; z-index: 1;");
+      item._btn = document.getElementById(item.buttonId);
+      item._panel = document.getElementById(item.panelId);
+      item._rollover = document.getElementById(item.rolloverId);
+      setStyles(item._panel, { pointerEvents: "none", zIndex: "1" });
     });
+
+    // Initial start animation on load; disable pointer-events on hidden panels
+    setStyles(startScreen, { pointerEvents: "auto", zIndex: "10" });
     replayStartAnimation(startScreen);
 
     const supportsHover = !(window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches);
     let activePanelId = "TestingWaters";
 
     function setButtonHoverState(item, active) {
-      const btn = document.getElementById(item.buttonId);
-      const rollover = document.getElementById(item.rolloverId);
+      const btn = item._btn;
+      const rollover = item._rollover;
       if (active) {
         if (item.axis === "top") {
-          applyStyle(btn, "transition: all 0.5s ease-in; top: 535px;");
-          applyStyle(rollover, "transition: all 0.5s ease-in; opacity: 1; top: 515px; z-index: 20; pointer-events: none;");
+          setStyles(btn, { transition: "all 0.5s ease-in", top: "535px" });
+          setStyles(rollover, { transition: "all 0.5s ease-in", opacity: "1", top: "515px", zIndex: "20", pointerEvents: "none" });
         } else {
-          applyStyle(btn, "transition: all 0.5s ease-in; left: 35px;");
-          applyStyle(rollover, "transition: all 0.5s ease-in; opacity: 1; left: 22px; z-index: 20; pointer-events: none;");
+          setStyles(btn, { transition: "all 0.5s ease-in", left: "35px" });
+          setStyles(rollover, { transition: "all 0.5s ease-in", opacity: "1", left: "22px", zIndex: "20", pointerEvents: "none" });
         }
       } else {
         if (item.axis === "top") {
-          applyStyle(btn, "transition: all 0.5s ease-out; top: 525px;");
-          applyStyle(rollover, "transition: all 0.5s ease-out; opacity: 0; top: 505px;");
+          setStyles(btn, { transition: "all 0.5s ease-out", top: "525px" });
+          setStyles(rollover, { transition: "all 0.5s ease-out", opacity: "0", top: "505px" });
         } else {
-          applyStyle(btn, "transition: all 0.5s ease-out; left: 25px;");
-          applyStyle(rollover, "transition: all 0.5s ease-out; opacity: 0; left: 12px;");
+          setStyles(btn, { transition: "all 0.5s ease-out", left: "25px" });
+          setStyles(rollover, { transition: "all 0.5s ease-out", opacity: "0", left: "12px" });
         }
       }
     }
@@ -268,51 +275,49 @@
     function openDiscipline(item) {
       if (!item) return;
       activePanelId = item.panelId;
-      const panel = document.getElementById(item.panelId);
-      applyStyle(
-        document.body,
-        `transition: all 0.5s ease-in-out; background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(${item.image}); background-size: 100% 100%;`
-      );
-      applyStyle(startScreen, "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;");
-      DISCIPLINES.forEach((other) => {
-        const otherPanel = document.getElementById(other.panelId);
-        if (other.panelId === item.panelId) {
-          applyStyle(otherPanel, "transition: all 0.5s ease-in; opacity: 1; pointer-events: auto; z-index: 10;");
-          setButtonHoverState(other, true);
-        } else {
-          applyStyle(otherPanel, "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;");
-          setButtonHoverState(other, false);
-        }
+      setStyles(document.body, {
+        transition: "all 0.5s ease-in-out",
+        backgroundImage: `${BG_SCRIM}, url(${item.image})`,
+        backgroundSize: "100% 100%"
       });
-      applyStyle(twaLogo, "transition: all 0.5s linear; top: 275px;");
-      applyStyle(rolloverTwa, "transition: all 0.5s linear; top: 275px;");
+      setStyles(startScreen, { transition: "all 0.5s ease-out", opacity: "0", pointerEvents: "none", zIndex: "1" });
+      DISCIPLINES.forEach((other) => {
+        const isTarget = other.panelId === item.panelId;
+        setStyles(other._panel, {
+          transition: isTarget ? "all 0.5s ease-in" : "all 0.5s ease-out",
+          opacity: isTarget ? "1" : "0",
+          pointerEvents: isTarget ? "auto" : "none",
+          zIndex: isTarget ? "10" : "1"
+        });
+        setButtonHoverState(other, isTarget);
+      });
+      setStyles(twaLogo, { transition: "all 0.5s linear", top: "275px" });
+      setStyles(rolloverTwa, { transition: "all 0.5s linear", top: "275px" });
       if (photoCredit) photoCredit.hidden = true;
-      replayStartAnimation(panel);
+      replayStartAnimation(item._panel);
     }
 
     function openStartScreen() {
       activePanelId = "TestingWaters";
-      applyStyle(
-        document.body,
-        "transition: all 0.5s ease-in-out; background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(Images/cover.webp); background-size: 100% 100%;"
-      );
+      setStyles(document.body, {
+        transition: "all 0.5s ease-in-out",
+        backgroundImage: `${BG_SCRIM}, url(Images/cover.webp)`,
+        backgroundSize: "100% 100%"
+      });
       DISCIPLINES.forEach((item) => {
-        applyStyle(
-          document.getElementById(item.panelId),
-          "transition: all 0.5s ease-out; opacity: 0; pointer-events: none; z-index: 1;"
-        );
+        setStyles(item._panel, { transition: "all 0.5s ease-out", opacity: "0", pointerEvents: "none", zIndex: "1" });
         setButtonHoverState(item, false);
       });
-      applyStyle(startScreen, "transition: all 0.5s ease-in; opacity: 1; pointer-events: auto; z-index: 10;");
-      applyStyle(twaLogo, "transition: all 0.5s linear; top: 300px;");
-      applyStyle(rolloverTwa, "transition: all 0.5s linear; top: 300px;");
+      setStyles(startScreen, { transition: "all 0.5s ease-in", opacity: "1", pointerEvents: "auto", zIndex: "10" });
+      setStyles(twaLogo, { transition: "all 0.5s linear", top: "300px" });
+      setStyles(rolloverTwa, { transition: "all 0.5s linear", top: "300px" });
       if (photoCredit) photoCredit.hidden = false;
       replayStartAnimation(startScreen);
     }
 
     // Bind all 9 discipline buttons
     DISCIPLINES.forEach((item) => {
-      const btn = document.getElementById(item.buttonId);
+      const btn = item._btn;
       if (!btn) return;
 
       makeAccessibleButton(btn, btn.textContent.trim());
@@ -337,13 +342,13 @@
       makeAccessibleButton(twaLogo, "Click for Start Screen");
       if (supportsHover) {
         twaLogo.addEventListener("mouseover", () => {
-          applyStyle(twaLogo, "transition: all 0.5s linear; left: 41px;");
-          applyStyle(rolloverTwa, "transition: all 0.5s ease-in; opacity: 1; left: 22px;");
+          setStyles(twaLogo, { transition: "all 0.5s linear", left: "41px" });
+          setStyles(rolloverTwa, { transition: "all 0.5s ease-in", opacity: "1", left: "22px" });
         });
 
         twaLogo.addEventListener("mouseout", () => {
-          applyStyle(twaLogo, "transition: all 0.5s linear; left: 27px;");
-          applyStyle(rolloverTwa, "transition: all 0.5s ease-out; opacity: 0; left: 8px;");
+          setStyles(twaLogo, { transition: "all 0.5s linear", left: "27px" });
+          setStyles(rolloverTwa, { transition: "all 0.5s ease-out", opacity: "0", left: "8px" });
         });
       }
 
@@ -354,13 +359,13 @@
     if (startScreen && fearCaption) {
       if (supportsHover) {
         startScreen.addEventListener("mouseover", () => {
-          applyStyle(fearCaption, "transition: all 0.5s ease-in; opacity: 1;");
+          setStyles(fearCaption, { transition: "all 0.5s ease-in", opacity: "1" });
         });
         startScreen.addEventListener("mouseout", () => {
-          applyStyle(fearCaption, "transition: all 0.5s ease-out; opacity: 0;");
+          setStyles(fearCaption, { transition: "all 0.5s ease-out", opacity: "0" });
         });
       } else {
-        applyStyle(fearCaption, "opacity: 1;");
+        setStyles(fearCaption, { opacity: "1" });
       }
     }
 
@@ -371,9 +376,9 @@
       window.addEventListener("load", scheduleIdlePreloads, { once: true });
     }
 
-    // Allow Escape key to return to Start Screen
+    // Allow Escape key to return to Start Screen when viewing a discipline
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && twaLogo) {
+      if (e.key === "Escape" && activePanelId !== "TestingWaters") {
         openStartScreen();
       }
     });

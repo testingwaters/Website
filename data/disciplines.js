@@ -86,7 +86,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "boxHtml":  "\u003cspan class=\"span-euo9 grp-lbg6\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-5s7h grp-lbg6\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
-                      "summary":  "End-to-end architectural designâ€”from site feasibility and concept through BIM coordination and construction.",
+                      "summary":  "End-to-end architectural design\u2014from site feasibility and concept through BIM coordination and construction.",
                       "scope":  [
                                     "Site feasibility \u0026 zoning studies",
                                     "Concept massing \u0026 3D BIM models",
@@ -247,7 +247,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "boxHtml":  "\u003cspan class=\"span-euo9 grp-junw\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-5s7h grp-junw\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
-                      "summary":  "Cross-disciplinary designâ€”from custom facade systems and bespoke furniture to unified spatial identity.",
+                      "summary":  "Cross-disciplinary design\u2014from custom facade systems and bespoke furniture to unified spatial identity.",
                       "scope":  [
                                     "Custom facade \u0026 architectural details",
                                     "Bespoke furniture \u0026 object prototyping",
@@ -423,7 +423,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "boxHtml":  "\u003cspan class=\"span-euo9 grp-jxjw\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-5s7h grp-jxjw\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
-                      "summary":  "Adaptive reuse and structural transformationâ€”giving existing buildings a second life without demolition.",
+                      "summary":  "Adaptive reuse and structural transformation\u2014giving existing buildings a second life without demolition.",
                       "scope":  [
                                     "Building audits \u0026 as-built BIM",
                                     "Adaptive reuse \u0026 facade upgrades",
@@ -581,7 +581,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          "boxHtml":  "\u003cspan class=\"span-kml5 span-euo9 grp-h31r\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-tnj0\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
-                      "summary":  "Non-standard material, passive-climate, and off-grid solutions when conventional approaches donâ€™t fit.",
+                      "summary":  "Non-standard material, passive-climate, and off-grid solutions when conventional approaches don\u2019t fit.",
                       "scope":  [
                                     "Alternative \u0026 low-carbon materials",
                                     "Passive solar, cooling \u0026 water strategies",
@@ -733,7 +733,7 @@ window.TESTING_WATERS_DISCIPLINES = [
                          {
                              "term":  "Prominence",
                              "url":  "https://en.wikipedia.org/wiki/Topographic_prominence",
-                             "definition":  "The height of the peak’s summit above the lowest contour line encircling it and no higher summit."
+                             "definition":  "The height of the peak\u2019s summit above the lowest contour line encircling it and no higher summit."
                          },
                          {
                              "term":  "Prescience",

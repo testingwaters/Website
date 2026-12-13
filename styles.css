@@ -19,7 +19,6 @@ body {
     font-family: monospace;
     padding: 5px;
     border: 0px solid rgb(0, 0, 0);
-    border-image-source: none;
     border-top-left-radius: 0px;
     border-bottom-left-radius: 0px;
     height: 25px;
@@ -29,7 +28,6 @@ body {
     color: rgb(0, 0, 0);
     left: 25px;
     top: 50px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.498039);
 }
 .span-x1xj {
@@ -52,7 +50,6 @@ body {
     left: 25px;
     top: 125px;
     border-width: 0px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.498039);
 }
 .div-08pc {
@@ -70,7 +67,6 @@ body {
     left: 25px;
     top: 525px;
     border-width: 0px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.498039);
 }
 .div-rr4r {
@@ -89,7 +85,6 @@ body {
     border-width: 0px;
     left: 25px;
     top: 700px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.498039);
 }
 .span-o9od {
@@ -117,7 +112,6 @@ body {
     text-align: left;
     border: 0px solid rgb(0, 0, 0);
     padding: 5px;
-    border-image-source: none;
     height: 25px;
     border-top-right-radius: 0px;
     border-bottom-right-radius: 0px;
@@ -125,7 +119,6 @@ body {
     color: rgb(255, 255, 255);
     left: 25px;
     top: 200px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.498039);
 }
 .span-qkhm {
@@ -143,7 +136,6 @@ body {
     padding: 5px;
     font-family: monospace;
     color: rgb(255, 255, 255);
-    border-image-source: none;
     font-size: 20px;
     top: 350px;
 }
@@ -158,17 +150,11 @@ body {
     border-width: 0px;
     left: 25px;
     top: 775px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.498039);
 }
 .span-kmq6 {
     border-color: rgb(255, 255, 255);
     color: rgb(255, 255, 255);
-    outline-color: rgb(255, 255, 255);
-    column-rule-color: rgb(255, 255, 255);
-    text-emphasis-color: rgb(255, 255, 255);
-    text-fill-color: rgb(255, 255, 255);
-    text-stroke-color: rgb(255, 255, 255);
     width: auto;
     font-family: Verdana;
     font-weight: normal;
@@ -180,11 +166,6 @@ body {
 .span-0pmt {
     border-color: rgb(255, 255, 255);
     color: rgb(255, 255, 255);
-    outline-color: rgb(255, 255, 255);
-    column-rule-color: rgb(255, 255, 255);
-    text-emphasis-color: rgb(255, 255, 255);
-    text-fill-color: rgb(255, 255, 255);
-    text-stroke-color: rgb(255, 255, 255);
     width: auto;
 }
 .div-wud6 {
@@ -195,7 +176,6 @@ body {
     border-width: 0px;
     left: 250px;
     top: 525px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.498039);
 }
 .span-3v4n {
@@ -211,7 +191,6 @@ body {
     left: 25px;
     top: 625px;
     border-width: 0px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.498039);
 }
 .div-7llr {
@@ -222,7 +201,6 @@ body {
     border-width: 0px;
     left: 500px;
     top: 525px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.498039);
 }
 .canvas-1dcv {
@@ -354,7 +332,6 @@ body {
 }
 [data-group="Architecture"] .grp-bqgq.div-2ob8 {
     left: 0.0500000000001819px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.901961);
 }
 .div-2z0c {
@@ -377,7 +354,6 @@ body {
     left: 0px;
     top: 575px;
     width: 400px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 .div-u89t {
@@ -400,7 +376,6 @@ body {
     width: 431px;
     left: 0px;
     top: 575px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 .div-2h1y {
@@ -423,7 +398,6 @@ body {
     left: 0px;
     top: 575px;
     width: 400px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.901961);
 }
 .div-rlpu {
@@ -446,7 +420,6 @@ body {
     left: 0px;
     top: 575px;
     width: 400px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 .div-uw3d {
@@ -469,7 +442,6 @@ body {
     width: 431px;
     left: 0px;
     top: 575px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 .div-3fvu {
@@ -492,7 +464,6 @@ body {
     left: 0px;
     top: 575px;
     width: 431px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 .div-dudl {
@@ -518,7 +489,6 @@ body {
 }
 [data-group="Landscape"] .grp-ux22.div-fvm2 {
     left: 0px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.74902);
 }
 .div-72fs {
@@ -537,7 +507,6 @@ body {
     width: 400px;
     color: rgb(0, 0, 0);
     font-size: 14px;
-    background-image: none;
     background-color: rgba(51, 51, 51, 0.901961);
 }
 .div-6sns {
@@ -662,7 +631,7 @@ body {
 .div-18mg {
     line-height: 21px;
 }
-.a-fxhx {} .div-aqf8 {
+ .div-aqf8 {
     line-height: 21px;
 }
 .span-79ph {
@@ -682,7 +651,6 @@ body {
     border-top-right-radius: 5px;
     border-top-left-radius: 5px;
     width: 191px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 .div-7t3h {
@@ -703,7 +671,6 @@ body {
     text-align: left;
     top: 0px;
     width: 175px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 .div-7b4l {
@@ -718,7 +685,6 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -20.7061111395, -22.5);
     transform: matrix(0, -1, 1, 0, -20.7061111395, -22.5);
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 .div-yvc7 {
@@ -740,7 +706,6 @@ body {
     text-align: left;
     top: 0px;
     width: 185px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="rolloverRevitalization"] .grp-jxjw.div-smax {
@@ -751,7 +716,6 @@ body {
     width: 175px;
     left: 0px;
     top: 0px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="rolloverRevitalization"] .grp-jxjw.div-knml {
@@ -773,7 +737,6 @@ body {
     width: 175px;
     left: 0px;
     top: 0px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="rolloverDesign"] .grp-junw.div-o303 {
@@ -795,7 +758,6 @@ body {
     width: 175px;
     left: 0px;
     top: 0px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="rolloverIdeas"] .grp-m07d.div-2z0d {
@@ -818,7 +780,6 @@ body {
     width: 175px;
     left: 0px;
     top: 0px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="rolloverDigital"] .grp-shci.div-7n7i {
@@ -843,7 +804,6 @@ body {
     width: 175px;
     left: 0px;
     top: 0px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="rolloverAlternate"] .grp-h31r.div-7b4l {
@@ -858,7 +818,6 @@ body {
     transform: matrix(0, -1, 1, 0, -20.7061111395, -22.5);
     left: 9px;
     top: 54px;
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 [data-group="rolloverAlternate"] .grp-h31r.div-5ew0 {
@@ -890,7 +849,6 @@ body {
     width: 175px;
     left: 0px;
     top: 0px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="rolloverPlanning"] .grp-14yy.div-53wk {
@@ -912,7 +870,6 @@ body {
     width: 175px;
     left: 0px;
     top: 0px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="rolloverLandscape"] .grp-jtlm.div-lo4c {
@@ -949,7 +906,6 @@ body {
     transform: matrix3d(0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, -125, 25, 0, 1);
     border-bottom-left-radius: 5px;
     border-bottom-right-radius: 5px;
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 .div-ft4w {
@@ -1464,28 +1420,17 @@ body {
     left: 10px;
     top: 54px;
     transform: matrix3d(0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, -21.75, -22.5, 0, 1);
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 [data-group="rolloverPlanning"] .grp-14yy.span-euo9 {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverPlanning"] .grp-14yy.span-5s7h {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
     font-size: 10px;
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverLandscape"] .grp-jtlm.div-k854 {
@@ -1501,28 +1446,17 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 [data-group="rolloverLandscape"] .grp-jtlm.span-euo9 {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverLandscape"] .grp-jtlm.span-5s7h {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
     font-size: 10px;
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverDesign"] .grp-junw.div-k854 {
@@ -1538,28 +1472,17 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 [data-group="rolloverDesign"] .grp-junw.span-euo9 {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverDesign"] .grp-junw.span-5s7h {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
     font-size: 10px;
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverDigital"] .grp-shci.div-k854 {
@@ -1575,28 +1498,17 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 [data-group="rolloverDigital"] .grp-shci.span-euo9 {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverDigital"] .grp-shci.span-5s7h {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
     font-size: 10px;
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverIdeas"] .grp-m07d.div-k854 {
@@ -1612,28 +1524,17 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 [data-group="rolloverIdeas"] .grp-m07d.span-euo9 {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverIdeas"] .grp-m07d.span-5s7h {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
     font-size: 10px;
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverRevitalization"] .grp-jxjw.div-k854 {
@@ -1649,28 +1550,17 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 [data-group="rolloverRevitalization"] .grp-jxjw.span-euo9 {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverRevitalization"] .grp-jxjw.span-5s7h {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
     font-size: 10px;
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverInteriors"] .grp-vthc.div-k854 {
@@ -1686,28 +1576,17 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 [data-group="rolloverInteriors"] .grp-vthc.span-euo9 {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverInteriors"] .grp-vthc.span-5s7h {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
     font-size: 10px;
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverArchitecture"] .grp-lbg6.div-k854 {
@@ -1723,28 +1602,17 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 [data-group="rolloverArchitecture"] .grp-lbg6.span-euo9 {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 [data-group="rolloverArchitecture"] .grp-lbg6.span-5s7h {
     border-color: rgb(204, 204, 204);
     color: rgb(204, 204, 204);
     font-size: 10px;
-    outline-color: rgb(204, 204, 204);
-    column-rule-color: rgb(204, 204, 204);
-    text-emphasis-color: rgb(204, 204, 204);
-    text-fill-color: rgb(204, 204, 204);
-    text-stroke-color: rgb(204, 204, 204);
     width: auto;
 }
 .span-9538 {
@@ -2111,7 +1979,6 @@ body {
     width: 415px;
     left: 10px;
     top: 0.0249999999999773px;
-    background-image: none;
     background-color: rgba(255, 255, 255, 0.498039);
 }
 [data-group="ForEverythingAReason"] .grp-6sfa.span-1e5k {
@@ -2214,7 +2081,6 @@ body {
     width: 380px;
     top: 0px;
     left: 0px;
-    background-image: none;
     background-color: rgba(204, 204, 204, 0.74902);
 }
 [data-group="Landscape"] .grp-ux22.div-shmv {
@@ -2227,7 +2093,6 @@ body {
     padding: 20px;
     height: 150px;
     width: 360px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 .span-coco {
@@ -2247,7 +2112,6 @@ body {
     padding: 10px;
     top: 79px;
     left: 0px;
-    background-image: none;
     background-color: rgba(153, 153, 153, 0.74902);
 }
 .span-9lhc {
@@ -2349,7 +2213,6 @@ body {
     top: 0px;
     width: 380px;
     left: 0px;
-    background-image: none;
     background-color: rgba(204, 204, 204, 0.901961);
 }
 [data-group="Architecture"] .grp-bqgq.div-shmv {
@@ -2361,7 +2224,6 @@ body {
     text-align: center;
     top: 190px;
     width: 360px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="Architecture"] .grp-bqgq.div-0fo9 {
@@ -2404,7 +2266,6 @@ body {
     left: 0px;
     opacity: 0;
     top: 220px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.901961);
 }
 [data-group="Architecture"] .grp-bqgq.div-rii7 {
@@ -2447,7 +2308,6 @@ body {
     left: 0px;
     opacity: 0;
     top: 220px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.901961);
 }
 [data-group="Architecture"] .grp-bqgq.div-ire7 {
@@ -2494,7 +2354,6 @@ body {
     top: 79px;
     width: 380px;
     left: 0px;
-    background-image: none;
     background-color: rgba(153, 153, 153, 0.901961);
 }
 [data-group="Architecture"] .grp-bqgq.span-sadd {
@@ -2506,7 +2365,6 @@ body {
     left: 0px;
     opacity: 1;
     top: 220px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.901961);
 }
 .span-qpcu {
@@ -2520,7 +2378,6 @@ body {
     height: 10px;
     top: 410.25px;
     left: 0px;
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 [data-group="Alternate"] .grp-8zhm.div-jge8 {
@@ -2533,7 +2390,6 @@ body {
     text-align: left;
     top: 0px;
     width: 380px;
-    background-image: none;
     background-color: rgba(204, 204, 204, 0.901961);
 }
 [data-group="Alternate"] .grp-8zhm.div-shmv {
@@ -2545,7 +2401,6 @@ body {
     text-align: center;
     top: 220px;
     width: 360px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="Alternate"] .grp-8zhm.div-0fo9 {
@@ -2587,7 +2442,6 @@ body {
     width: 360px;
     left: 0px;
     opacity: 0;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.901961);
 }
 [data-group="Alternate"] .grp-8zhm.div-rii7 {
@@ -2630,7 +2484,6 @@ body {
     top: 220px;
     left: 0px;
     opacity: 0;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.901961);
 }
 [data-group="Alternate"] .grp-8zhm.div-ire7 {
@@ -2677,7 +2530,6 @@ body {
     text-align: left;
     top: 79px;
     width: 380px;
-    background-image: none;
     background-color: rgba(153, 153, 153, 0.901961);
 }
 [data-group="Alternate"] .grp-8zhm.div-v848 {
@@ -2688,7 +2540,6 @@ body {
     top: 410.25px;
     width: 100px;
     left: 0px;
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 .span-ityv {
@@ -2696,7 +2547,6 @@ body {
 }
 [data-group="Alternate"] .grp-8zhm.div-wiew {
     opacity: 1;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.901961);
 }
 [data-group="Design"] .grp-s5p9.div-jge8 {
@@ -2709,7 +2559,6 @@ body {
     text-align: left;
     top: 0px;
     width: 380px;
-    background-image: none;
     background-color: rgba(204, 204, 204, 0.901961);
 }
 [data-group="Design"] .grp-s5p9.div-shmv {
@@ -2721,7 +2570,6 @@ body {
     text-align: center;
     top: 220px;
     width: 360px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="Design"] .grp-s5p9.div-0fo9 {
@@ -2763,7 +2611,6 @@ body {
     width: 360px;
     left: 0px;
     opacity: 0;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.901961);
 }
 [data-group="Design"] .grp-s5p9.div-rii7 {
@@ -2805,7 +2652,6 @@ body {
     width: 360px;
     left: 0px;
     opacity: 0;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.901961);
 }
 [data-group="Design"] .grp-s5p9.div-ire7 {
@@ -2852,7 +2698,6 @@ body {
     text-align: left;
     top: 79px;
     width: 380px;
-    background-image: none;
     background-color: rgba(153, 153, 153, 0.901961);
 }
 [data-group="Design"] .grp-s5p9.div-v848 {
@@ -2863,7 +2708,6 @@ body {
     top: 410.25px;
     width: 100px;
     left: 0px;
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 .span-jtz3 {
@@ -2879,7 +2723,6 @@ body {
     text-align: left;
     top: 0px;
     width: 380px;
-    background-image: none;
     background-color: rgba(204, 204, 204, 0.74902);
 }
 [data-group="Digital"] .grp-xc74.div-shmv {
@@ -2891,7 +2734,6 @@ body {
     text-align: center;
     top: 220px;
     width: 360px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="Digital"] .grp-xc74.div-0fo9 {
@@ -3018,7 +2860,6 @@ body {
     text-align: left;
     top: 79px;
     width: 380px;
-    background-image: none;
     background-color: rgba(153, 153, 153, 0.74902);
 }
 [data-group="Digital"] .grp-xc74.div-v848 {
@@ -3029,7 +2870,6 @@ body {
     top: 410.25px;
     left: 0px;
     width: 100px;
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 .span-682q {
@@ -3041,7 +2881,6 @@ body {
 [data-group="Design"] .grp-s5p9.div-100j {
     left: 0px;
     opacity: 1;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.901961);
 }
 
@@ -3459,7 +3298,6 @@ body {
     top: 0px;
     width: 380px;
     color: rgb(0, 0, 0);
-    background-image: none;
     background-color: rgba(204, 204, 204, 0.74902);
 }
 [data-group="Ideas"] .grp-npzx.div-shmv {
@@ -3471,7 +3309,6 @@ body {
     text-align: center;
     top: 220px;
     width: 360px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="Ideas"] .grp-npzx.div-0fo9 {
@@ -3598,7 +3435,6 @@ body {
     text-align: left;
     top: 79px;
     width: 380px;
-    background-image: none;
     background-color: rgba(153, 153, 153, 0.74902);
 }
 [data-group="Ideas"] .grp-npzx.font-2xuo {
@@ -3616,7 +3452,6 @@ body {
     top: 410.25px;
     width: 100px;
     left: 0px;
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 [data-group="Ideas"] .grp-npzx.div-wd44 {
@@ -3726,7 +3561,6 @@ body {
     top: 0px;
     width: 380px;
     color: rgb(0, 0, 0);
-    background-image: none;
     background-color: rgba(204, 204, 204, 0.74902);
 }
 [data-group="Interiors"] .grp-f32h.div-shmv {
@@ -3738,7 +3572,6 @@ body {
     text-align: center;
     top: 220px;
     width: 360px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="Interiors"] .grp-f32h.div-0fo9 {
@@ -3861,7 +3694,6 @@ body {
     text-align: left;
     top: 79px;
     width: 380px;
-    background-image: none;
     background-color: rgba(153, 153, 153, 0.74902);
 }
 [data-group="Interiors"] .grp-f32h.font-2xuo {
@@ -3879,7 +3711,6 @@ body {
     top: 410.25px;
     width: 100px;
     left: 0px;
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 
@@ -3980,7 +3811,6 @@ body {
     text-align: left;
     top: 0px;
     width: 380px;
-    background-image: none;
     background-color: rgba(204, 204, 204, 0.74902);
 }
 [data-group="Revitalization"] .grp-jus4.div-shmv {
@@ -3992,7 +3822,6 @@ body {
     text-align: center;
     top: 220px;
     width: 360px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="Revitalization"] .grp-jus4.div-0fo9 {
@@ -4115,7 +3944,6 @@ body {
     text-align: left;
     top: 79px;
     width: 380px;
-    background-image: none;
     background-color: rgba(153, 153, 153, 0.74902);
 }
 [data-group="Revitalization"] .grp-jus4.font-2xuo {
@@ -4133,7 +3961,6 @@ body {
     top: 410.25px;
     width: 100px;
     left: 0px;
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 
@@ -4268,7 +4095,6 @@ body {
     top: 410.25px;
     width: 100px;
     left: 0px;
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 [data-group="Landscape"] .grp-ux22.div-2fes {
@@ -4295,7 +4121,6 @@ body {
     top: 0px;
     width: 380px;
     color: rgb(0, 0, 0);
-    background-image: none;
     background-color: rgba(204, 204, 204, 0.74902);
 }
 [data-group="Planning"] .grp-280c.div-shmv {
@@ -4307,7 +4132,6 @@ body {
     text-align: center;
     top: 220px;
     width: 360px;
-    background-image: none;
     background-color: rgba(102, 102, 102, 0.74902);
 }
 [data-group="Planning"] .grp-280c.div-0fo9 {
@@ -4426,7 +4250,6 @@ body {
     text-align: left;
     top: 79px;
     width: 380px;
-    background-image: none;
     background-color: rgba(153, 153, 153, 0.74902);
 }
 [data-group="Planning"] .grp-280c.font-2xuo {
@@ -4444,7 +4267,6 @@ body {
     top: 410.25px;
     width: 100px;
     left: 0px;
-    background-image: none;
     background-color: rgb(0, 0, 0);
 }
 .span-wegj {
