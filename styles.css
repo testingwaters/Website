@@ -5683,41 +5683,29 @@ body {
 .client-guide-contact {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
-.client-guide-cta-label {
+.client-guide-discuss-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
   color: #ffffff !important;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
   font-weight: bold !important;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(208, 88, 42, 0.75);
+  text-underline-offset: 3px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
 }
 
-.client-guide-icons {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.client-guide-icons a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  color: #e6e6e6 !important;
-  text-decoration: none !important;
-  transition: color 160ms ease, transform 160ms ease;
-}
-
-.client-guide-icons a:hover {
-  color: #d0582a !important;
-  transform: translateY(-1px);
-}
-
-.client-guide-icons svg {
-  width: 18px;
-  height: 18px;
-  display: block;
+.client-guide-discuss-btn:hover,
+.client-guide-discuss-btn:focus-visible {
+  color: #f3a688 !important;
+  text-decoration-color: #d0582a;
+  outline: none;
 }
 /* Common Studio Links & Contact Bar */
 .studio-bar {

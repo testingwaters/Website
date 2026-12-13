@@ -265,6 +265,23 @@
           </div>
           <button type="button" class="tw-chat-close" id="tw-chat-close" aria-label="Close Studio Guide">&times;</button>
         </header>
+        <div class="tw-chat-contact-bar">
+          <span class="tw-chat-contact-note">Reach us directly by phone, email, WhatsApp, or visit — or ask below.</span>
+          <span class="tw-chat-contact-icons">
+            <a href="tel:+919886402289" title="Call +91 98864 02289" aria-label="Call +91 98864 02289">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2.2 1.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="mailto:vikram@testingwaters.net?subject=Testing%20Waters%20%E2%80%94%20Project%20Inquiry" title="Email vikram@testingwaters.net" aria-label="Email">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="https://api.whatsapp.com/send/?phone=919886402289" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.8 20.5l4.3-.9A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.3 9.2c.2-.4.4-.4.6-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .5-.1.6l-.4.5c-.1.1-.1.3 0 .5.4.7 1.1 1.4 1.8 1.8.2.1.4.1.5 0l.5-.4c.2-.2.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.5c0 .3-.2.6-.5.8-.5.3-1.4.4-2.5 0-1.6-.6-3.3-2.3-3.9-3.9-.4-1.1-.3-2 0-2.5z" fill="currentColor"/></svg>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=821%2C+4th+A+Cross%2C+9th+Main%2C+1st+Block%2C+Kalyan+Nagar%2C+Bangalore%2C+560043" target="_blank" rel="noopener noreferrer" title="Testing Waters — Kalyan Nagar, Bangalore" aria-label="Google Maps Location">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 4.6 6.5 12.5 6.5 12.5S18.5 13.6 18.5 9A6.5 6.5 0 0 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.3" fill="currentColor"/></svg>
+            </a>
+          </span>
+        </div>
         <div class="tw-chat-messages" id="tw-chat-messages" role="log" aria-live="polite"></div>
         <div class="tw-chat-chips" id="tw-chat-chips">
           ${QUICK_PROMPTS.map((q) => `<button type="button" class="tw-chip">${escapeHtml(q)}</button>`).join("")}
