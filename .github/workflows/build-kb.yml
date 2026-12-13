@@ -28,17 +28,17 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Build data/studio-kb.json
+      - name: Build generated/studio-kb.json
         run: node scripts/build-kb.js
 
       - name: Commit updated studio-kb.json
         run: |
-          if git diff --quiet data/studio-kb.json && [ -z "$(git ls-files --others --exclude-standard data/studio-kb.json)" ]; then
-            echo "No changes to data/studio-kb.json"
+          if git diff --quiet generated/studio-kb.json && [ -z "$(git ls-files --others --exclude-standard generated/studio-kb.json)" ]; then
+            echo "No changes to generated/studio-kb.json"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/studio-kb.json
-          git commit -m "chore(kb): rebuild data/studio-kb.json"
+          git add generated/studio-kb.json
+          git commit -m "chore(kb): rebuild generated/studio-kb.json"
           git push

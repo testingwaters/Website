@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const KB_URL = "data/studio-kb.json";
+  const KB_URL = "generated/studio-kb.json";
   const STOP_WORDS = new Set([
     "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "for", "from",
     "how", "i", "in", "is", "it", "me", "my", "of", "on", "or", "tell", "that",

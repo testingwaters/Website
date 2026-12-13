@@ -6,7 +6,7 @@ const path = require("path");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const KNOWLEDGE_DIR = path.join(ROOT_DIR, "knowledge");
-const OUTPUT_PATH = path.join(ROOT_DIR, "data", "studio-kb.json");
+const OUTPUT_PATH = path.join(ROOT_DIR, "generated", "studio-kb.json");
 
 const MEDIA_TYPES = new Map([
   [".jpg", "image"],
