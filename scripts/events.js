@@ -233,7 +233,7 @@
       if (discussBtn) {
         discussBtn.addEventListener("click", () => {
           if (window.TestingWatersChat && typeof window.TestingWatersChat.open === "function") {
-            window.TestingWatersChat.open();
+            window.TestingWatersChat.open({ discipline: sectionName });
           }
         });
       }

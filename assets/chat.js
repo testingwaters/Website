@@ -19,6 +19,18 @@
     "How to start & contact"
   ];
 
+  const DISCIPLINE_PROMPTS = {
+    Architecture: ["Build a home or building", "Process & timelines", "Fee structure", "How to start & contact"],
+    Interiors: ["Interiors & custom work", "Turnkey & contractors", "Fee structure", "How to start & contact"],
+    Design: ["Interiors & custom work", "Deliverables & 3D views", "Fee structure", "How to start & contact"],
+    Planning: ["Master planning & landscape", "Plot sizes & feasibility", "Pre-purchase check", "How to start & contact"],
+    Revitalization: ["Renovate an existing space", "Site visits & supervision", "Fee structure", "How to start & contact"],
+    Ideas: ["Process & timelines", "Projects & photos", "Pre-purchase check", "How to start & contact"],
+    Alternate: ["Sustainable & off-grid homes", "Plot sizes & feasibility", "Process & timelines", "How to start & contact"],
+    Digital: ["Revit & BIM automation", "Deliverables & 3D views", "Fee structure", "How to start & contact"],
+    Landscape: ["Master planning & landscape", "Sustainable & off-grid homes", "Site visits & supervision", "How to start & contact"]
+  };
+
   const SYNONYMS = {
     price: ["fee", "cost", "pricing"],
     prices: ["fee", "cost", "pricing"],
@@ -271,7 +283,7 @@
             <a href="tel:+919886402289" title="Call +91 98864 02289" aria-label="Call +91 98864 02289">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2.2 1.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
             </a>
-            <a href="mailto:vikram@testingwaters.net?subject=Testing%20Waters%20%E2%80%94%20Project%20Inquiry" title="Email vikram@testingwaters.net" aria-label="Email">
+            <a id="tw-chat-mailto" href="mailto:vikram@testingwaters.net?subject=Testing%20Waters%20%E2%80%94%20Project%20Inquiry" title="Email vikram@testingwaters.net" aria-label="Email">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
             </a>
             <a href="https://api.whatsapp.com/send/?phone=919886402289" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp">
@@ -329,6 +341,7 @@
       backdrop: root.querySelector("#tw-chat-backdrop"),
       panel: root.querySelector("#tw-chat-panel"),
       closeBtn: root.querySelector("#tw-chat-close"),
+      mailtoLink: root.querySelector("#tw-chat-mailto"),
       messages: root.querySelector("#tw-chat-messages"),
       chips: root.querySelector("#tw-chat-chips"),
       form: root.querySelector("#tw-chat-form"),
@@ -628,7 +641,46 @@
 
     initVoiceInput();
 
-    function setOpen(open) {
+    function renderChips(prompts) {
+      ui.chips.innerHTML = prompts
+        .map((q) => `<button type="button" class="tw-chip">${escapeHtml(q)}</button>`)
+        .join("");
+    }
+
+    function applyContext(discipline) {
+      const clean = discipline ? String(discipline).trim() : "";
+      if (ui.mailtoLink) {
+        const subject = clean
+          ? `Testing Waters — ${clean} Inquiry`
+          : "Testing Waters — Project Inquiry";
+        ui.mailtoLink.href = `mailto:vikram@testingwaters.net?subject=${encodeURIComponent(subject)}`;
+      }
+
+      const prompts = (clean && DISCIPLINE_PROMPTS[clean]) || QUICK_PROMPTS;
+      renderChips(prompts);
+
+      const hasUserMessages = Boolean(ui.messages.querySelector(".tw-msg--user"));
+      if (!hasUserMessages) {
+        ui.messages.innerHTML = "";
+        const welcome = document.createElement("div");
+        welcome.className = "tw-msg tw-msg--bot";
+        if (clean) {
+          const article = /^[AEIOU]/i.test(clean) ? "an" : "a";
+          welcome.innerHTML = `
+            <div class="tw-msg-title">Testing Waters — ${escapeHtml(clean)}</div>
+            <p class="tw-msg-summary">Looking to discuss ${article} <strong>${escapeHtml(clean)}</strong> project? Reach us directly above, or ask about our process, timelines, or fees below.</p>
+          `;
+        } else {
+          welcome.innerHTML = `
+            <div class="tw-msg-title">Testing Waters — Studio Guide</div>
+            <p class="tw-msg-summary">Ask about our services, process, or how to start a project—or pick a question below.</p>
+          `;
+        }
+        ui.messages.appendChild(welcome);
+      }
+    }
+
+    function setOpen(open, opts) {
       state.isOpen = open;
       ui.backdrop.hidden = !open;
       ui.launcher.setAttribute("aria-expanded", String(open));
@@ -638,19 +690,9 @@
         return;
       }
 
-      if (open) {
-        loadKB().catch(() => {});
-        if (ui.messages.children.length === 0) {
-          const welcome = document.createElement("div");
-          welcome.className = "tw-msg tw-msg--bot";
-          welcome.innerHTML = `
-            <div class="tw-msg-title">Testing Waters — Studio Guide</div>
-            <p class="tw-msg-summary">Ask about our services, process, or how to start a project—or pick a question below.</p>
-          `;
-          ui.messages.appendChild(welcome);
-        }
-        ui.input.focus();
-      }
+      loadKB().catch(() => {});
+      applyContext(opts && opts.discipline);
+      ui.input.focus();
     }
 
     ui.launcher.addEventListener("click", () => setOpen(true));
@@ -699,7 +741,7 @@
     }, true);
 
     window.TestingWatersChat = {
-      open: () => setOpen(true),
+      open: (opts) => setOpen(true, opts),
       close: () => setOpen(false),
       setTier2Endpoint: (url) => {
         state.tier2Endpoint = String(url || "").trim();
