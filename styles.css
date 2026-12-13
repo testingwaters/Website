@@ -18,8 +18,6 @@ body {
     font-size: 18px;
     font-family: monospace;
     padding: 5px;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     border: 0px solid rgb(0, 0, 0);
     border-image-source: none;
     border-top-left-radius: 0px;
@@ -46,8 +44,6 @@ body {
     text-align: left;
     font-size: 18px;
     padding: 5px;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     border-style: solid;
     height: 25px;
     border-top-right-radius: 0px;
@@ -63,8 +59,6 @@ body {
     position: absolute;
     text-align: left;
     padding: 5px;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     border-style: solid;
     height: 25px;
     border-top-right-radius: 0px;
@@ -86,8 +80,6 @@ body {
     font-family: monospace;
     font-size: 18px;
     padding: 5px;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     border-style: solid;
     opacity: 1;
     height: 25px;
@@ -561,8 +553,6 @@ body {
 }
 [data-group="logoTWA"] .grp-yhwd.canvas-s06y {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 12.0833333333px;
     height: 11.25px;
     left: 71.92px;
@@ -570,8 +560,6 @@ body {
 }
 [data-group="logoTWA"] .grp-yhwd.canvas-qowz {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 18.9583333333px;
     height: 38.25px;
     left: 79.52px;
@@ -579,8 +567,6 @@ body {
 }
 [data-group="logoTWA"] .grp-yhwd.canvas-liw2 {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 19.0416666667px;
     height: 39.25px;
     left: 57.48px;
@@ -588,8 +574,6 @@ body {
 }
 [data-group="logoTWA"] .grp-yhwd.canvas-6kml {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 33.9166666667px;
     height: 68.8645833333px;
     left: 79.54px;
@@ -597,8 +581,6 @@ body {
 }
 [data-group="logoTWA"] .grp-yhwd.canvas-peop {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 33.125px;
     height: 68.625px;
     left: 43.44px;
@@ -606,8 +588,6 @@ body {
 }
 [data-group="logoTWA"] .grp-yhwd.canvas-bf4y {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 47.5416666667px;
     height: 96.125px;
     left: 79.73px;
@@ -615,8 +595,6 @@ body {
 }
 [data-group="logoTWA"] .grp-yhwd.canvas-9uqy {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 47.7083333333px;
     height: 96.125px;
     left: 29.29px;
@@ -624,8 +602,6 @@ body {
 }
 [data-group="logoTWA"] .grp-yhwd.canvas-zc2z {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 61.8333333333px;
     height: 125.2083333333px;
     left: 79.58px;
@@ -633,8 +609,6 @@ body {
 }
 [data-group="logoTWA"] .grp-yhwd.canvas-9y5p {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 61.6666666667px;
     height: 125.7083333334px;
     left: 14.67px;
@@ -642,8 +616,6 @@ body {
 }
 [data-group="logoTWA"] .grp-yhwd.canvas-wfvg {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     color: rgb(0, 0, 0);
     width: 77.0416666666px;
     height: 154.375px;
@@ -652,8 +624,6 @@ body {
 }
 [data-group="logoTWA"] .grp-yhwd.canvas-cr9j {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 76px;
     height: 155.7916666667px;
     left: 80.48px;
@@ -661,8 +631,6 @@ body {
 }
 [data-group="logoTWA"] .grp-yhwd.canvas-iuur {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 143px;
     height: 72.5833333333px;
     left: 6.5px;
@@ -750,8 +718,6 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -20.7061111395, -22.5);
     transform: matrix(0, -1, 1, 0, -20.7061111395, -22.5);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     background-image: none;
     background-color: rgb(0, 0, 0);
 }
@@ -890,10 +856,8 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -20.7061111395, -22.5);
     transform: matrix(0, -1, 1, 0, -20.7061111395, -22.5);
-    transform-style: preserve-3d;
     left: 9px;
     top: 54px;
-    transform-style: preserve-3d;
     background-image: none;
     background-color: rgb(0, 0, 0);
 }
@@ -983,7 +947,6 @@ body {
     border-top-left-radius: 5px;
     border-top-right-radius: 5px;
     transform: matrix3d(0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, -125, 25, 0, 1);
-    transform-style: preserve-3d;
     border-bottom-left-radius: 5px;
     border-bottom-right-radius: 5px;
     background-image: none;
@@ -997,8 +960,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-sbv7 {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 53.0599999984px;
     height: 10.7349999989px;
     left: 310.4700000008px;
@@ -1006,8 +967,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-5hea {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 51.8456000002px;
     height: 10.4248000015px;
     left: 310.5771999999px;
@@ -1015,8 +974,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-30a4 {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 52.1048000002px;
     height: 10.3938000015px;
     left: 310.9475999999px;
@@ -1024,8 +981,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-tege {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 51.9936000002px;
     height: 9.5314000015px;
     left: 311.0031999999px;
@@ -1033,8 +988,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-ung2 {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 31.472px;
     height: 6.0715564981px;
     left: 319.237599762498px;
@@ -1042,8 +995,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-s1h8 {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 46.1453324795px;
     height: 5.8246458848px;
     left: 316.9273337603px;
@@ -1051,8 +1002,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-s5k8 {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 16.3961653764px;
     height: 38.8129436127px;
     left: 343.3019173118px;
@@ -1060,8 +1009,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-glg8 {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 14.8316229116px;
     height: 41.4579161566px;
     left: 318.5841885442px;
@@ -1069,8 +1016,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-bno1 {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 17.4085875196px;
     height: 18.5171473886px;
     left: 328.7957062402px;
@@ -1078,8 +1023,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-t73j {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 30.0888468479px;
     height: 5.7713664px;
     left: 322.9555765761px;
@@ -1087,8 +1030,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-yt6p {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 9.0621568px;
     height: 19.7042037759px;
     left: 325.9821766401px;
@@ -1096,8 +1037,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-sgld {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 10.8133496324px;
     height: 20.4253749726px;
     left: 340.5933251838px;
@@ -1105,8 +1044,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-eq7d {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 2.289945088px;
     height: 10.67458816px;
     left: 337.855027456px;
@@ -1114,8 +1051,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-myb3 {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 1.3224862719984px;
     height: 11.319560704px;
     left: 334.838756864px;
@@ -1127,8 +1062,6 @@ body {
     z-index: 0;
     transform: matrix(1, 0, 0, 1, 0, 0);
     transform: matrix(1, 0, 0, 1, 0, 0);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     width: 115.203125px;
     height: 131.171875px;
     left: 280.311965021594px;
@@ -1159,8 +1092,6 @@ body {
     z-index: 0;
     transform: matrix(1, 0, 0, 1, 0, 0);
     transform: matrix(1, 0, 0, 1, 0, 0);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     width: 113.203125px;
 }
 [data-group="lightBulbGlow"] .grp-v7u1.canvas-8zcm {
@@ -1172,8 +1103,6 @@ body {
     z-index: 0;
     transform: matrix(1, 0, 0, 1, 0, 0);
     transform: matrix(1, 0, 0, 1, 0, 0);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     width: 26.53125px;
 }
 [data-group="lightBulbGlow"] .grp-v7u1.canvas-ajls {
@@ -1185,8 +1114,6 @@ body {
     z-index: 0;
     transform: matrix(1, 0, 0, 1, 0, 0);
     transform: matrix(1, 0, 0, 1, 0, 0);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     width: 35.234375px;
 }
 [data-group="lightBulbGlow"] .grp-v7u1.canvas-qdpd {
@@ -1198,8 +1125,6 @@ body {
     z-index: 0;
     transform: matrix(1, 0, 0, 1, 0, 0);
     transform: matrix(1, 0, 0, 1, 0, 0);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     width: 12.34375px;
 }
 [data-group="lightBulbGlow"] .grp-v7u1.canvas-cth3 {
@@ -1211,8 +1136,6 @@ body {
     z-index: 0;
     transform: matrix(1, 0, 0, 1, 0, 0);
     transform: matrix(1, 0, 0, 1, 0, 0);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     width: 38.140625px;
 }
 [data-group="lightBulbGlow"] .grp-v7u1.canvas-jmnh {
@@ -1224,8 +1147,6 @@ body {
     z-index: 0;
     transform: matrix(1, 0, 0, 1, 0, 0);
     transform: matrix(1, 0, 0, 1, 0, 0);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     width: 12.671875px;
 }
 [data-group="lightBulbGlow"] .grp-v7u1.canvas-9n4t {
@@ -1237,8 +1158,6 @@ body {
     z-index: 0;
     transform: matrix(1, 0, 0, 1, 0, 0);
     transform: matrix(1, 0, 0, 1, 0, 0);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     width: 27.828125px;
 }
 [data-group="lightBulbGlow"] .grp-v7u1.canvas-tvrp {
@@ -1250,8 +1169,6 @@ body {
     z-index: 0;
     transform: matrix(1, 0, 0, 1, 0, 0);
     transform: matrix(1, 0, 0, 1, 0, 0);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     width: 35.5625px;
 }
 [data-group="lightBulbGlow"] .grp-v7u1.canvas-lwsy {
@@ -1263,8 +1180,6 @@ body {
     z-index: 0;
     transform: matrix(1, 0, 0, 1, 0, 0);
     transform: matrix(1, 0, 0, 1, 0, 0);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     width: 35.234375px;
 }
 [data-group="TestingWaters"] .grp-lsb0.div-g6kn {
@@ -1545,12 +1460,10 @@ body {
     text-align: left;
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -20, -23);
-    transform-style: preserve-3d;
     width: 36px;
     left: 10px;
     top: 54px;
     transform: matrix3d(0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, -21.75, -22.5, 0, 1);
-    transform-style: preserve-3d;
     background-image: none;
     background-color: rgb(0, 0, 0);
 }
@@ -1588,8 +1501,6 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     background-image: none;
     background-color: rgb(0, 0, 0);
 }
@@ -1627,8 +1538,6 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     background-image: none;
     background-color: rgb(0, 0, 0);
 }
@@ -1666,8 +1575,6 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     background-image: none;
     background-color: rgb(0, 0, 0);
 }
@@ -1705,8 +1612,6 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     background-image: none;
     background-color: rgb(0, 0, 0);
 }
@@ -1744,8 +1649,6 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     background-image: none;
     background-color: rgb(0, 0, 0);
 }
@@ -1783,8 +1686,6 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     background-image: none;
     background-color: rgb(0, 0, 0);
 }
@@ -1822,8 +1723,6 @@ body {
     z-index: 0;
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
     transform: matrix(0, -1, 1, 0, -21.75, -22.5);
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     background-image: none;
     background-color: rgb(0, 0, 0);
 }
@@ -2054,8 +1953,6 @@ body {
     top: 408px;
 }
 [data-group="TestingWaters"] .grp-lsb0.div-9cml {
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     left: 91px;
     top: 408px;
 }
@@ -2065,8 +1962,6 @@ body {
 }
 [data-group="TestingWaters"] .grp-lsb0.canvas-byw2 {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 28.1479492188px;
     height: 29.7063268963px;
     opacity: 1;
@@ -2093,8 +1988,6 @@ body {
 }
 [data-group="FEAR"] .grp-o944.canvas-9b55 {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 42.5px;
     height: 57.5599999999px;
     left: -0.25px;
@@ -2102,8 +1995,6 @@ body {
 }
 [data-group="FEAR"] .grp-o944.canvas-akay {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 41.1328125px;
     height: 58.75px;
     left: 76.93359375px;
@@ -2111,8 +2002,6 @@ body {
 }
 [data-group="FEAR"] .grp-o944.canvas-twjs {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 57.75px;
     height: 58.125px;
     left: 151px;
@@ -2120,8 +2009,6 @@ body {
 }
 [data-group="FEAR"] .grp-o944.canvas-iy1s {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 15.8200000009px;
     height: 23.9479999998px;
     left: 171.0899999996px;
@@ -2129,8 +2016,6 @@ body {
 }
 [data-group="FEAR"] .grp-o944.canvas-27iq {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 54px;
     height: 58.75px;
     left: 241px;
@@ -2138,8 +2023,6 @@ body {
 }
 [data-group="FEAR"] .grp-o944.canvas-nnpf {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 22.5px;
     height: 18.3046875px;
     left: 253.75px;
@@ -2152,8 +2035,6 @@ body {
 }
 [data-group="WITH"] .grp-gqyn.canvas-xp8j {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 24.25px;
     height: 21px;
     left: -0.125px;
@@ -2161,8 +2042,6 @@ body {
 }
 [data-group="WITH"] .grp-gqyn.canvas-kl2f {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 3px;
     height: 20px;
     left: 34px;
@@ -2170,8 +2049,6 @@ body {
 }
 [data-group="WITH"] .grp-gqyn.canvas-kpo8 {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 20px;
     height: 2.25px;
     left: 45.25px;
@@ -2179,8 +2056,6 @@ body {
 }
 [data-group="WITH"] .grp-gqyn.canvas-ld7v {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 2.25px;
     height: 19.75px;
     left: 54px;
@@ -2188,8 +2063,6 @@ body {
 }
 [data-group="WITH"] .grp-gqyn.canvas-rkro {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 2px;
     height: 21px;
     left: 72.5px;
@@ -2197,8 +2070,6 @@ body {
 }
 [data-group="WITH"] .grp-gqyn.canvas-80ry {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 2.49999999999999px;
     height: 21.25px;
     left: 86.625px;
@@ -2206,8 +2077,6 @@ body {
 }
 [data-group="WITH"] .grp-gqyn.canvas-kxpb {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 15.25px;
     height: 2.25px;
     left: 74px;
@@ -2262,8 +2131,6 @@ body {
 }
 [data-group="ForEverythingAReason"] .grp-6sfa.canvas-850y {
     position: absolute;
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-    transform-style: preserve-3d;
     width: 433px;
     height: 6px;
     left: 0px;
@@ -2279,7 +2146,6 @@ body {
     position: absolute;
     width: 128px;
     height: 1px;
-    transform-style: preserve-3d;
     left: -20px;
     top: 11px;
 }
@@ -2287,7 +2153,6 @@ body {
     position: absolute;
     width: 128px;
     height: 1px;
-    transform-style: preserve-3d;
     left: -20px;
     top: 0px;
 }
@@ -2295,7 +2160,6 @@ body {
     position: absolute;
     width: 128px;
     height: 1px;
-    transform-style: preserve-3d;
     left: -20px;
     top: 19px;
 }
@@ -2303,7 +2167,6 @@ body {
     position: absolute;
     width: 343px;
     height: 1px;
-    transform-style: preserve-3d;
     left: -25px;
     top: -1px;
 }
@@ -2311,7 +2174,6 @@ body {
     position: absolute;
     width: 343px;
     height: 1px;
-    transform-style: preserve-3d;
     left: -25px;
     top: 57px;
 }
@@ -2319,7 +2181,6 @@ body {
     position: absolute;
     width: 343px;
     height: 1px;
-    transform-style: preserve-3d;
     left: -25px;
     top: 36.6875px;
 }
