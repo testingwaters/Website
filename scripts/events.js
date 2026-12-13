@@ -18,9 +18,9 @@
     if (!panelsMount || !rolloversMount || !DISCIPLINES.length) return;
 
     const dotSpanClasses = [
-      (grp) => `span-3fra ${grp}`,
-      (grp) => `span-1ven ${grp}`,
-      (grp) => `span-v4ww ${grp}`
+      (grp) => `slide-dots--1 ${grp}`,
+      (grp) => `slide-dots--2 ${grp}`,
+      (grp) => `slide-dots--3 ${grp}`
     ];
 
     panelsMount.innerHTML = DISCIPLINES.map((d) => {
@@ -29,12 +29,12 @@
         const divs = slide.innerDivClasses || ["", "", ""];
         const dotsHtml = buildStepDotsHtml(idx, d.slides.length);
         const dotSpanCls = d.panelId === "Landscape" && idx === 0
-          ? "span-coco"
+          ? "slide-dots--landscape-1"
           : dotSpanClasses[idx](d.grpClass);
         const brCls1 = idx === 0 ? `br-zlxe ${d.grpClass}` : idx === 1 ? `br-reza ${d.grpClass}` : `br-u97a ${d.grpClass}`;
         const brCls2 = idx === 0 ? `br-ddua ${d.grpClass}` : idx === 1 ? `br-olyn ${d.grpClass}` : `br-t4qu ${d.grpClass}`;
-        const spCls1 = idx === 0 ? `span-viei ${d.grpClass}` : idx === 1 ? `span-v9rd ${d.grpClass}` : `span-lboo ${d.grpClass}`;
-        const spCls2 = idx === 0 ? `span-cj09 ${d.grpClass}` : idx === 1 ? `span-4kj7 ${d.grpClass}` : `span-88h9 ${d.grpClass}`;
+        const spCls1 = idx === 0 ? `slide-sp-1a ${d.grpClass}` : idx === 1 ? `slide-sp-2a ${d.grpClass}` : `slide-sp-3a ${d.grpClass}`;
+        const spCls2 = idx === 0 ? `slide-sp-1b ${d.grpClass}` : idx === 1 ? `slide-sp-2b ${d.grpClass}` : `slide-sp-3b ${d.grpClass}`;
 
         return `
           <div class="${slide.className}" data-grp-id="${slide.id}">
@@ -58,7 +58,7 @@
       return `
         <div class="${d.panelClass}" data-group="${d.dataGroup}" id="${d.panelId}">
           <div class="${d.boxClass}">${glossaryHtml}</div>
-          <div class="div-f7jk ${d.grpClass}">T E S T I N G
+          <div class="panel-brand ${d.grpClass}">T E S T I N G
             <div${watersAttr}>W A T E R S</div>
           </div>
           <div class="${d.titleClass}">${d.title}</div>
@@ -134,7 +134,7 @@
       if (!guide) return;
       const panel = document.getElementById(panelId);
       if (!panel) return;
-      const box = panel.querySelector(".div-4ih3, .div-c1q6");
+      const box = panel.querySelector(".panel-guide-box--arch, .panel-guide-box");
       if (!box) return;
       const glossaryBody = document.createElement("div");
       glossaryBody.className = "glossary-body";

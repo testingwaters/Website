@@ -6,45 +6,45 @@ window.TESTING_WATERS_DISCIPLINES = [
         "rolloverId":  "rolloverArchitecture",
         "image":  "Images/architecture.webp",
         "axis":  "",
-        "panelClass":  "div-2z0c",
-        "grpClass":  "grp-bqgq",
-        "watersClass":  "grp-bqgq div-3014",
-        "titleClass":  "div-jge8 grp-bqgq",
+        "panelClass":  "panel--arch",
+        "grpClass":  "grp-arch",
+        "watersClass":  "grp-arch panel-brand-waters--arch",
+        "titleClass":  "panel-title grp-arch",
         "title":  "Architecture",
-        "boxClass":  "div-4ih3 div-2ob8 grp-bqgq",
-        "taglineClass":  "div-kqgy grp-bqgq",
-        "taglineHtml":  "\u003cspan class=\"grp-bqgq span-sadd\"\u003e\u003cspan class=\"span-qpcu\"\u003eThe physical manifestation\r\n          of disembodied passion and aspiration\u003c/span\u003e.\u003c/span\u003e",
-        "barClass":  "grp-bqgq div-v848 gen-nningwdanimation",
+        "boxClass":  "panel-guide-box--arch panel-guide-box--arch-pos grp-arch",
+        "taglineClass":  "panel-tagline grp-arch",
+        "taglineHtml":  "\u003cspan class=\"grp-arch tagline-text--arch\"\u003e\u003cspan class=\"tagline-span--arch\"\u003eThe physical manifestation\r\n          of disembodied passion and aspiration\u003c/span\u003e.\u003c/span\u003e",
+        "barClass":  "grp-arch panel-accent-bar anim-arch-bar",
         "slides":  [
                        {
                            "id":  "ArchitectureSlide1",
-                           "className":  "div-shmv div-zjkt grp-bqgq div-nozm gen-xs01gwdanimation",
+                           "className":  "panel-slide panel-slide--1 grp-arch panel-slide--offset-1 anim-arch-slide-1",
                            "innerDivClasses":  [
-                                                   "grp-bqgq div-0fo9",
-                                                   "grp-bqgq div-whz3",
-                                                   "grp-bqgq div-44f7"
+                                                   "grp-arch slide-dots-wrap--1",
+                                                   "grp-arch slide-spacer-1a",
+                                                   "grp-arch slide-spacer-1b"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"grp-bqgq span-px4z\"\u003eConceptualize\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"grp-arch slide-word--1\"\u003eConceptualize\u003c/span\u003e"
                        },
                        {
                            "id":  "ArchitectureSlide2",
-                           "className":  "div-shmv div-i5c5 grp-bqgq gen-izcwgwdanimation",
+                           "className":  "panel-slide panel-slide--2 grp-arch anim-arch-slide-2",
                            "innerDivClasses":  [
-                                                   "div-rii7 grp-bqgq",
-                                                   "div-f0oy grp-bqgq",
-                                                   "div-d4fy grp-bqgq"
+                                                   "slide-dots-wrap--2 grp-arch",
+                                                   "slide-spacer-2a grp-arch",
+                                                   "slide-spacer-2b grp-arch"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-csqr grp-bqgq\"\u003eRealize\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--2 grp-arch\"\u003eRealize\u003c/span\u003e"
                        },
                        {
                            "id":  "ArchitectureSlide3",
-                           "className":  "div-shmv div-ri8d grp-bqgq gen-vfmogwdanimation",
+                           "className":  "panel-slide panel-slide--3 grp-arch anim-arch-slide-3",
                            "innerDivClasses":  [
-                                                   "div-ire7 grp-bqgq",
-                                                   "div-z65z grp-bqgq",
-                                                   "div-wzaa grp-bqgq"
+                                                   "slide-dots-wrap--3 grp-arch",
+                                                   "slide-spacer-3a grp-arch",
+                                                   "slide-spacer-3b grp-arch"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-mwyn grp-bqgq\"\u003eMaterialize\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--3 grp-arch\"\u003eMaterialize\u003c/span\u003e"
                        }
                    ],
         "glossary":  [
@@ -79,11 +79,11 @@ window.TESTING_WATERS_DISCIPLINES = [
                      ],
         "rollover":  {
                          "id":  "rolloverArchitecture",
-                         "className":  "div-7t3h",
-                         "phraseClass":  "div-smax grp-lbg6",
+                         "className":  "rollover--arch",
+                         "phraseClass":  "rollover-phrase rollover-grp--arch",
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Aspiration Realization",
-                         "boxClass":  "div-k854 grp-lbg6",
-                         "boxHtml":  "\u003cspan class=\"span-euo9 grp-lbg6\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-5s7h grp-lbg6\"\u003e\u003c/span\u003e\u003c/span\u003e"
+                         "boxClass":  "rollover-box rollover-grp--arch",
+                         "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--arch\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-box-label rollover-grp--arch\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
                       "summary":  "End-to-end architectural design\u2014from site feasibility and concept through BIM coordination and construction.",
@@ -101,45 +101,45 @@ window.TESTING_WATERS_DISCIPLINES = [
         "rolloverId":  "rolloverInteriors",
         "image":  "Images/interiors.webp",
         "axis":  "",
-        "panelClass":  "div-u89t",
-        "grpClass":  "grp-f32h",
-        "watersClass":  "grp-f32h div-j890",
-        "titleClass":  "div-jge8 grp-f32h",
+        "panelClass":  "panel--interiors",
+        "grpClass":  "grp-interiors",
+        "watersClass":  "grp-interiors panel-brand-waters--interiors",
+        "titleClass":  "panel-title grp-interiors",
         "title":  "Interiors",
-        "boxClass":  "div-c1q6 div-4xsh div-2bjj div-g3go div-s0eo div-zzoz div-c1ci div-rxev grp-f32h",
-        "taglineClass":  "div-kqgy grp-f32h",
-        "taglineHtml":  "\u003cspan class=\"font-arial font-2xuo grp-f32h\"\u003e\u003cspan class=\"span-bzlh grp-f32h\"\u003eConfined frame of reference.\u003c/span\u003e\r\n      \u003c/span\u003e\r\n      \u003cdiv\u003e\r\n        \u003cspan class=\"font-arial font-2xuo grp-f32h\"\u003e\u003cspan class=\"span-bzlh grp-f32h\"\u003eDesign relativity.\u003c/span\u003e\u003c/span\u003e\r\n      \u003c/div\u003e",
-        "barClass":  "div-v848 grp-f32h gen-yxougwdanimation",
+        "boxClass":  "panel-guide-box panel-guide-box--shared-1 panel-guide-box--planning panel-guide-box--digital panel-guide-box--ideas panel-guide-box--design panel-guide-box--revitalization panel-guide-box--interiors grp-interiors",
+        "taglineClass":  "panel-tagline grp-interiors",
+        "taglineHtml":  "\u003cspan class=\"font-arial tagline-font grp-interiors\"\u003e\u003cspan class=\"tagline-text grp-interiors\"\u003eConfined frame of reference.\u003c/span\u003e\r\n      \u003c/span\u003e\r\n      \u003cdiv\u003e\r\n        \u003cspan class=\"font-arial tagline-font grp-interiors\"\u003e\u003cspan class=\"tagline-text grp-interiors\"\u003eDesign relativity.\u003c/span\u003e\u003c/span\u003e\r\n      \u003c/div\u003e",
+        "barClass":  "panel-accent-bar grp-interiors anim-interiors-bar",
         "slides":  [
                        {
                            "id":  "InteriorsSlide1",
-                           "className":  "div-shmv div-zjkt div-nozm div-gz07 div-wd44 grp-f32h gen-4r64gwdanimation div-zgf3",
+                           "className":  "panel-slide panel-slide--1 panel-slide--offset-1 panel-slide--offset-2 panel-slide--offset-3 grp-interiors anim-interiors-slide-1 panel-slide--interiors-1",
                            "innerDivClasses":  [
-                                                   "div-0fo9 grp-f32h",
-                                                   "div-whz3 grp-f32h",
-                                                   "div-44f7 grp-f32h"
+                                                   "slide-dots-wrap--1 grp-interiors",
+                                                   "slide-spacer-1a grp-interiors",
+                                                   "slide-spacer-1b grp-interiors"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-px4z grp-f32h\"\u003eEstablish\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--1 grp-interiors\"\u003eEstablish\u003c/span\u003e"
                        },
                        {
                            "id":  "InteriorsSlide2",
-                           "className":  "div-shmv div-i5c5 grp-f32h gen-8uffgwdanimation",
+                           "className":  "panel-slide panel-slide--2 grp-interiors anim-interiors-slide-2",
                            "innerDivClasses":  [
-                                                   "div-rii7 grp-f32h",
-                                                   "div-f0oy grp-f32h",
-                                                   "div-d4fy grp-f32h"
+                                                   "slide-dots-wrap--2 grp-interiors",
+                                                   "slide-spacer-2a grp-interiors",
+                                                   "slide-spacer-2b grp-interiors"
                                                ],
                            "labelHtml":  "\u003cspan class=\"slide-title-lg\"\u003eEmbellish\u003c/span\u003e"
                        },
                        {
                            "id":  "InteriorsSlide3",
-                           "className":  "div-shmv div-ri8d grp-f32h gen-sousgwdanimation",
+                           "className":  "panel-slide panel-slide--3 grp-interiors anim-interiors-slide-3",
                            "innerDivClasses":  [
-                                                   "div-ire7 grp-f32h",
-                                                   "div-z65z grp-f32h",
-                                                   "div-wzaa grp-f32h"
+                                                   "slide-dots-wrap--3 grp-interiors",
+                                                   "slide-spacer-3a grp-interiors",
+                                                   "slide-spacer-3b grp-interiors"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-mwyn grp-f32h\"\u003eFurnish\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--3 grp-interiors\"\u003eFurnish\u003c/span\u003e"
                        }
                    ],
         "glossary":  [
@@ -161,11 +161,11 @@ window.TESTING_WATERS_DISCIPLINES = [
                      ],
         "rollover":  {
                          "id":  "rolloverInteriors",
-                         "className":  "div-yvc7",
-                         "phraseClass":  "grp-vthc div-g59d",
+                         "className":  "rollover--interiors",
+                         "phraseClass":  "rollover-grp--interiors rollover-phrase--interiors",
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Beyond, but within",
-                         "boxClass":  "div-k854 grp-vthc",
-                         "boxHtml":  "\u003cspan class=\"span-euo9 grp-vthc\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-5s7h grp-vthc\"\u003e\u003c/span\u003e\u003c/span\u003e"
+                         "boxClass":  "rollover-box rollover-grp--interiors",
+                         "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--interiors\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-box-label rollover-grp--interiors\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
                       "summary":  "Cohesive interiors tailored to how you live or work, balancing spatial proportion, light, and bespoke millwork.",
@@ -183,45 +183,45 @@ window.TESTING_WATERS_DISCIPLINES = [
         "rolloverId":  "rolloverDesign",
         "image":  "Images/design.webp",
         "axis":  "top",
-        "panelClass":  "div-rlpu",
-        "grpClass":  "grp-s5p9",
-        "watersClass":  "grp-s5p9 div-g3kq",
-        "titleClass":  "div-jge8 grp-s5p9",
+        "panelClass":  "panel--design",
+        "grpClass":  "grp-design",
+        "watersClass":  "grp-design slide-spacer-2d",
+        "titleClass":  "panel-title grp-design",
         "title":  "Design",
-        "boxClass":  "div-c1q6 div-4xsh div-2bjj div-g3go div-s0eo div-zzoz grp-s5p9",
-        "taglineClass":  "div-kqgy grp-s5p9",
-        "taglineHtml":  "\u003cspan class=\"font-arial\"\u003e\u003cspan class=\"span-jtz3\"\u003eThe \u003cstrong\u003e\u003cem\u003eby\u003c/em\u003e\u003c/strong\u003e, \u003cstrong\u003e\u003cem\u003eof \u003c/em\u003e\u003c/strong\u003eand\r\n          \u003cstrong\u003e\u003cem\u003efor\u003c/em\u003e\u003c/strong\u003e of anything related to architecture.\u003c/span\u003e\u003c/span\u003e",
-        "barClass":  "div-v848 grp-s5p9 gen-mfnigwdanimation",
+        "boxClass":  "panel-guide-box panel-guide-box--shared-1 panel-guide-box--planning panel-guide-box--digital panel-guide-box--ideas panel-guide-box--design grp-design",
+        "taglineClass":  "panel-tagline grp-design",
+        "taglineHtml":  "\u003cspan class=\"font-arial\"\u003e\u003cspan class=\"tagline-text--design\"\u003eThe \u003cstrong\u003e\u003cem\u003eby\u003c/em\u003e\u003c/strong\u003e, \u003cstrong\u003e\u003cem\u003eof \u003c/em\u003e\u003c/strong\u003eand\r\n          \u003cstrong\u003e\u003cem\u003efor\u003c/em\u003e\u003c/strong\u003e of anything related to architecture.\u003c/span\u003e\u003c/span\u003e",
+        "barClass":  "panel-accent-bar grp-design anim-design-bar",
         "slides":  [
                        {
                            "id":  "DesignSlide1",
-                           "className":  "div-shmv div-zjkt div-nozm grp-s5p9 gen-ndzwgwdanimation div-100j",
+                           "className":  "panel-slide panel-slide--1 panel-slide--offset-1 grp-design anim-design-slide-1 panel-slide--design-1",
                            "innerDivClasses":  [
-                                                   "div-0fo9 grp-s5p9",
-                                                   "div-whz3 grp-s5p9",
-                                                   "div-44f7 grp-s5p9"
+                                                   "slide-dots-wrap--1 grp-design",
+                                                   "slide-spacer-1a grp-design",
+                                                   "slide-spacer-1b grp-design"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-px4z grp-s5p9\"\u003eNothing\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--1 grp-design\"\u003eNothing\u003c/span\u003e"
                        },
                        {
                            "id":  "DesignSlide2",
-                           "className":  "div-shmv div-i5c5 grp-s5p9 gen-pjzogwdanimation",
+                           "className":  "panel-slide panel-slide--2 grp-design anim-design-slide-2",
                            "innerDivClasses":  [
-                                                   "div-rii7 grp-s5p9",
-                                                   "div-f0oy grp-s5p9",
-                                                   "div-d4fy grp-s5p9"
+                                                   "slide-dots-wrap--2 grp-design",
+                                                   "slide-spacer-2a grp-design",
+                                                   "slide-spacer-2b grp-design"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-csqr grp-s5p9\"\u003eSomething\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--2 grp-design\"\u003eSomething\u003c/span\u003e"
                        },
                        {
                            "id":  "DesignSlide3",
-                           "className":  "div-shmv div-ri8d grp-s5p9 gen-qfb3gwdanimation",
+                           "className":  "panel-slide panel-slide--3 grp-design anim-design-slide-3",
                            "innerDivClasses":  [
-                                                   "div-ire7 grp-s5p9",
-                                                   "div-z65z grp-s5p9",
-                                                   "div-wzaa grp-s5p9"
+                                                   "slide-dots-wrap--3 grp-design",
+                                                   "slide-spacer-3a grp-design",
+                                                   "slide-spacer-3b grp-design"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-mwyn grp-s5p9\"\u003eEverything\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--3 grp-design\"\u003eEverything\u003c/span\u003e"
                        }
                    ],
         "glossary":  [
@@ -240,11 +240,11 @@ window.TESTING_WATERS_DISCIPLINES = [
                      ],
         "rollover":  {
                          "id":  "rolloverDesign",
-                         "className":  "div-x02u",
-                         "phraseClass":  "div-smax div-o303 grp-junw",
+                         "className":  "rollover--design",
+                         "phraseClass":  "rollover-phrase rollover-phrase--design rollover-grp--design",
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Rabbit out of a hat",
-                         "boxClass":  "div-k854 grp-junw",
-                         "boxHtml":  "\u003cspan class=\"span-euo9 grp-junw\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-5s7h grp-junw\"\u003e\u003c/span\u003e\u003c/span\u003e"
+                         "boxClass":  "rollover-box rollover-grp--design",
+                         "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--design\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-box-label rollover-grp--design\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
                       "summary":  "Cross-disciplinary design\u2014from custom facade systems and bespoke furniture to unified spatial identity.",
@@ -262,45 +262,45 @@ window.TESTING_WATERS_DISCIPLINES = [
         "rolloverId":  "rolloverPlanning",
         "image":  "Images/planning.webp",
         "axis":  "",
-        "panelClass":  "div-dudl",
-        "grpClass":  "grp-280c",
-        "watersClass":  "grp-280c div-o21y",
-        "titleClass":  "div-jge8 grp-280c",
+        "panelClass":  "panel--planning",
+        "grpClass":  "grp-planning",
+        "watersClass":  "grp-planning slide-spacer-2c",
+        "titleClass":  "panel-title grp-planning",
         "title":  "Planning",
-        "boxClass":  "div-c1q6 div-4xsh div-2bjj grp-280c gen-sx2igwdanimation",
-        "taglineClass":  "div-kqgy grp-280c",
-        "taglineHtml":  "\u003cspan class=\"font-arial font-2xuo grp-280c\"\u003e\u003cspan class=\"span-bzlh grp-280c\"\u003eOptimum potential\r\n          facilitation.\u003c/span\u003e\u003c/span\u003e",
-        "barClass":  "div-v848 grp-280c gen-43nlgwdanimation",
+        "boxClass":  "panel-guide-box panel-guide-box--shared-1 panel-guide-box--planning grp-planning anim-planning-box",
+        "taglineClass":  "panel-tagline grp-planning",
+        "taglineHtml":  "\u003cspan class=\"font-arial tagline-font grp-planning\"\u003e\u003cspan class=\"tagline-text grp-planning\"\u003eOptimum potential\r\n          facilitation.\u003c/span\u003e\u003c/span\u003e",
+        "barClass":  "panel-accent-bar grp-planning anim-planning-bar",
         "slides":  [
                        {
                            "id":  "PlanningSlide1",
-                           "className":  "div-shmv div-zjkt div-nozm div-gz07 div-wd44 grp-280c gen-h6i5gwdanimation div-myjs",
+                           "className":  "panel-slide panel-slide--1 panel-slide--offset-1 panel-slide--offset-2 panel-slide--offset-3 grp-planning anim-planning-slide-1 panel-slide--planning-1",
                            "innerDivClasses":  [
-                                                   "div-0fo9 grp-280c",
-                                                   "div-whz3 grp-280c",
-                                                   "div-44f7 grp-280c"
+                                                   "slide-dots-wrap--1 grp-planning",
+                                                   "slide-spacer-1a grp-planning",
+                                                   "slide-spacer-1b grp-planning"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-px4z grp-280c\"\u003eNow and Then\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--1 grp-planning\"\u003eNow and Then\u003c/span\u003e"
                        },
                        {
                            "id":  "PlanningSlide2",
-                           "className":  "div-shmv div-i5c5 grp-280c gen-e3asgwdanimation",
+                           "className":  "panel-slide panel-slide--2 grp-planning anim-planning-slide-2",
                            "innerDivClasses":  [
-                                                   "div-rii7 grp-280c",
-                                                   "div-f0oy grp-280c",
-                                                   "div-d4fy grp-280c"
+                                                   "slide-dots-wrap--2 grp-planning",
+                                                   "slide-spacer-2a grp-planning",
+                                                   "slide-spacer-2b grp-planning"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"slide-title-lg\"\u003e\u003cspan class=\"span-wegj\"\u003eWhen and\u003c/span\u003e\u003cspan class=\"span-6d37\"\u003e How\u003c/span\u003e\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-title-lg\"\u003e\u003cspan class=\"slide-word--planning-2a\"\u003eWhen and\u003c/span\u003e\u003cspan class=\"slide-word--planning-2b\"\u003e How\u003c/span\u003e\u003c/span\u003e"
                        },
                        {
                            "id":  "PlanningSlide3",
-                           "className":  "div-shmv div-ri8d grp-280c gen-7kr2gwdanimation",
+                           "className":  "panel-slide panel-slide--3 grp-planning anim-planning-slide-3",
                            "innerDivClasses":  [
-                                                   "div-ire7 grp-280c",
-                                                   "div-z65z grp-280c",
-                                                   "div-wzaa grp-280c"
+                                                   "slide-dots-wrap--3 grp-planning",
+                                                   "slide-spacer-3a grp-planning",
+                                                   "slide-spacer-3b grp-planning"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-5wks\"\u003eWhere and What\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--planning-3\"\u003eWhere and What\u003c/span\u003e"
                        }
                    ],
         "glossary":  [
@@ -319,11 +319,11 @@ window.TESTING_WATERS_DISCIPLINES = [
                      ],
         "rollover":  {
                          "id":  "rolloverPlanning",
-                         "className":  "div-0x16",
-                         "phraseClass":  "div-smax div-53wk grp-14yy",
+                         "className":  "rollover--planning",
+                         "phraseClass":  "rollover-phrase rollover-phrase--planning rollover-grp--planning",
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;So far, so good",
-                         "boxClass":  "div-k854 grp-14yy",
-                         "boxHtml":  "\u003cspan class=\"span-euo9 grp-14yy\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"grp-14yy span-5s7h\"\u003e\u003c/span\u003e\u003c/span\u003e"
+                         "boxClass":  "rollover-box rollover-grp--planning",
+                         "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--planning\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-grp--planning rollover-box-label\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
                       "summary":  "Strategic site and master planning that maximizes land potential, circulation, and climate response.",
@@ -341,45 +341,45 @@ window.TESTING_WATERS_DISCIPLINES = [
         "rolloverId":  "rolloverRevitalization",
         "image":  "Images/transform.webp",
         "axis":  "",
-        "panelClass":  "div-2h1y",
-        "grpClass":  "grp-jus4",
-        "watersClass":  "grp-jus4 div-s5ko",
-        "titleClass":  "div-jge8 grp-jus4",
+        "panelClass":  "panel--revitalization",
+        "grpClass":  "grp-revitalization",
+        "watersClass":  "grp-revitalization slide-spacer-2e",
+        "titleClass":  "panel-title grp-revitalization",
         "title":  "Revitalization",
-        "boxClass":  "div-c1q6 div-4xsh div-2bjj div-g3go div-s0eo div-zzoz div-c1ci grp-jus4",
-        "taglineClass":  "div-kqgy grp-jus4",
-        "taglineHtml":  "\u003cspan class=\"font-arial font-2xuo grp-jus4\"\u003e\u003cspan class=\"span-bzlh grp-jus4\"\u003eLateral thinking in renovation,\r\n          reinvention and reuse.\u003c/span\u003e\u003c/span\u003e",
-        "barClass":  "div-v848 grp-jus4 gen-vcfhgwdanimation",
+        "boxClass":  "panel-guide-box panel-guide-box--shared-1 panel-guide-box--planning panel-guide-box--digital panel-guide-box--ideas panel-guide-box--design panel-guide-box--revitalization grp-revitalization",
+        "taglineClass":  "panel-tagline grp-revitalization",
+        "taglineHtml":  "\u003cspan class=\"font-arial tagline-font grp-revitalization\"\u003e\u003cspan class=\"tagline-text grp-revitalization\"\u003eLateral thinking in renovation,\r\n          reinvention and reuse.\u003c/span\u003e\u003c/span\u003e",
+        "barClass":  "panel-accent-bar grp-revitalization anim-revitalization-bar",
         "slides":  [
                        {
                            "id":  "RevitalizationSlide1",
-                           "className":  "div-shmv div-zjkt div-nozm div-gz07 div-wd44 grp-jus4 gen-p1argwdanimation div-0udb",
+                           "className":  "panel-slide panel-slide--1 panel-slide--offset-1 panel-slide--offset-2 panel-slide--offset-3 grp-revitalization anim-revitalization-slide-1 panel-slide--revitalization-1",
                            "innerDivClasses":  [
-                                                   "div-0fo9 grp-jus4",
-                                                   "div-whz3 grp-jus4",
-                                                   "div-44f7 grp-jus4"
+                                                   "slide-dots-wrap--1 grp-revitalization",
+                                                   "slide-spacer-1a grp-revitalization",
+                                                   "slide-spacer-1b grp-revitalization"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-px4z grp-jus4\"\u003eEmpathize\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--1 grp-revitalization\"\u003eEmpathize\u003c/span\u003e"
                        },
                        {
                            "id":  "RevitalizationSlide2",
-                           "className":  "div-shmv div-i5c5 grp-jus4 gen-pm5igwdanimation",
+                           "className":  "panel-slide panel-slide--2 grp-revitalization anim-revitalization-slide-2",
                            "innerDivClasses":  [
-                                                   "div-rii7 grp-jus4",
-                                                   "div-f0oy grp-jus4",
-                                                   "div-d4fy grp-jus4"
+                                                   "slide-dots-wrap--2 grp-revitalization",
+                                                   "slide-spacer-2a grp-revitalization",
+                                                   "slide-spacer-2b grp-revitalization"
                                                ],
                            "labelHtml":  "\u003cspan class=\"slide-title-lg\"\u003eCustomize\u003c/span\u003e"
                        },
                        {
                            "id":  "RevitalizationSlide3",
-                           "className":  "div-shmv div-ri8d grp-jus4 gen-ziswgwdanimation",
+                           "className":  "panel-slide panel-slide--3 grp-revitalization anim-revitalization-slide-3",
                            "innerDivClasses":  [
-                                                   "div-ire7 grp-jus4",
-                                                   "div-z65z grp-jus4",
-                                                   "div-wzaa grp-jus4"
+                                                   "slide-dots-wrap--3 grp-revitalization",
+                                                   "slide-spacer-3a grp-revitalization",
+                                                   "slide-spacer-3b grp-revitalization"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-mwyn grp-jus4\"\u003eRealize\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--3 grp-revitalization\"\u003eRealize\u003c/span\u003e"
                        }
                    ],
         "glossary":  [
@@ -416,11 +416,11 @@ window.TESTING_WATERS_DISCIPLINES = [
                      ],
         "rollover":  {
                          "id":  "rolloverRevitalization",
-                         "className":  "div-gl3h",
-                         "phraseClass":  "div-smax div-knml grp-jxjw",
+                         "className":  "rollover--revitalization",
+                         "phraseClass":  "rollover-phrase rollover-phrase--revitalization rollover-grp--revitalization",
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Wind of change",
-                         "boxClass":  "div-k854 grp-jxjw",
-                         "boxHtml":  "\u003cspan class=\"span-euo9 grp-jxjw\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-5s7h grp-jxjw\"\u003e\u003c/span\u003e\u003c/span\u003e"
+                         "boxClass":  "rollover-box rollover-grp--revitalization",
+                         "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--revitalization\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-box-label rollover-grp--revitalization\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
                       "summary":  "Adaptive reuse and structural transformation\u2014giving existing buildings a second life without demolition.",
@@ -438,45 +438,45 @@ window.TESTING_WATERS_DISCIPLINES = [
         "rolloverId":  "rolloverIdeas",
         "image":  "Images/idea.webp",
         "axis":  "top",
-        "panelClass":  "div-uw3d",
-        "grpClass":  "grp-npzx",
-        "watersClass":  "grp-npzx div-68cl",
-        "titleClass":  "div-jge8 grp-npzx",
+        "panelClass":  "panel--ideas",
+        "grpClass":  "grp-ideas",
+        "watersClass":  "grp-ideas slide-spacer-3c",
+        "titleClass":  "panel-title grp-ideas",
         "title":  "Ideas",
-        "boxClass":  "div-c1q6 div-4xsh div-2bjj div-g3go div-s0eo grp-npzx",
-        "taglineClass":  "div-kqgy grp-npzx",
-        "taglineHtml":  "\u003cspan class=\"font-arial grp-npzx font-2xuo\"\u003e\u003cspan class=\"grp-npzx span-bzlh\"\u003eThe protein of innovation.\u003c/span\u003e\r\n      \u003c/span\u003e",
-        "barClass":  "div-v848 grp-npzx gen-abehgwdanimation",
+        "boxClass":  "panel-guide-box panel-guide-box--shared-1 panel-guide-box--planning panel-guide-box--digital panel-guide-box--ideas grp-ideas",
+        "taglineClass":  "panel-tagline grp-ideas",
+        "taglineHtml":  "\u003cspan class=\"font-arial grp-ideas tagline-font\"\u003e\u003cspan class=\"grp-ideas tagline-text\"\u003eThe protein of innovation.\u003c/span\u003e\r\n      \u003c/span\u003e",
+        "barClass":  "panel-accent-bar grp-ideas anim-ideas-bar",
         "slides":  [
                        {
                            "id":  "IdeasSlide1",
-                           "className":  "div-shmv div-zjkt div-nozm div-gz07 grp-npzx div-wd44 gen-3rjogwdanimation",
+                           "className":  "panel-slide panel-slide--1 panel-slide--offset-1 panel-slide--offset-2 grp-ideas panel-slide--offset-3 anim-ideas-slide-1",
                            "innerDivClasses":  [
-                                                   "div-0fo9 grp-npzx",
-                                                   "div-whz3 grp-npzx",
-                                                   "div-44f7 grp-npzx"
+                                                   "slide-dots-wrap--1 grp-ideas",
+                                                   "slide-spacer-1a grp-ideas",
+                                                   "slide-spacer-1b grp-ideas"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-px4z grp-npzx\"\u003eCarte blanche\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--1 grp-ideas\"\u003eCarte blanche\u003c/span\u003e"
                        },
                        {
                            "id":  "IdeasSlide2",
-                           "className":  "div-shmv div-i5c5 grp-npzx gen-u7rfgwdanimation",
+                           "className":  "panel-slide panel-slide--2 grp-ideas anim-ideas-slide-2",
                            "innerDivClasses":  [
-                                                   "div-rii7 grp-npzx",
-                                                   "div-f0oy grp-npzx",
-                                                   "div-d4fy grp-npzx"
+                                                   "slide-dots-wrap--2 grp-ideas",
+                                                   "slide-spacer-2a grp-ideas",
+                                                   "slide-spacer-2b grp-ideas"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-csqr grp-npzx\"\u003eModus\u003c/span\u003e \u003cspan class=\"span-7bi4\"\u003eoperandi\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--2 grp-ideas\"\u003eModus\u003c/span\u003e \u003cspan class=\"slide-word--ideas-2b\"\u003eoperandi\u003c/span\u003e"
                        },
                        {
                            "id":  "IdeasSlide3",
-                           "className":  "div-shmv div-ri8d grp-npzx gen-soyigwdanimation",
+                           "className":  "panel-slide panel-slide--3 grp-ideas anim-ideas-slide-3",
                            "innerDivClasses":  [
-                                                   "div-ire7 grp-npzx",
-                                                   "div-z65z grp-npzx",
-                                                   "div-wzaa grp-npzx"
+                                                   "slide-dots-wrap--3 grp-ideas",
+                                                   "slide-spacer-3a grp-ideas",
+                                                   "slide-spacer-3b grp-ideas"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-mwyn grp-npzx\"\u003eAvant garde\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--3 grp-ideas\"\u003eAvant garde\u003c/span\u003e"
                        }
                    ],
         "glossary":  [
@@ -503,11 +503,11 @@ window.TESTING_WATERS_DISCIPLINES = [
                      ],
         "rollover":  {
                          "id":  "rolloverIdeas",
-                         "className":  "div-n0vh",
-                         "phraseClass":  "div-smax div-2z0d grp-m07d",
-                         "phraseHtml":  "\u0026nbsp;\u003cspan class=\"span-xr4i\"\u003eThought behind the dot\u003c/span\u003e",
-                         "boxClass":  "div-k854 grp-m07d",
-                         "boxHtml":  "\u003cspan class=\"span-euo9 grp-m07d\"\u003e\u0026nbsp;\u003cspan class=\"span-5s7h grp-m07d\"\u003e\u003c/span\u003e\u003c/span\u003e"
+                         "className":  "rollover--ideas",
+                         "phraseClass":  "rollover-phrase rollover-phrase--ideas rollover-grp--ideas",
+                         "phraseHtml":  "\u0026nbsp;\u003cspan class=\"rollover-phrase-text--ideas\"\u003eThought behind the dot\u003c/span\u003e",
+                         "boxClass":  "rollover-box rollover-grp--ideas",
+                         "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--ideas\"\u003e\u0026nbsp;\u003cspan class=\"rollover-box-label rollover-grp--ideas\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
                       "summary":  "Early-stage design research, competitions, and prototypes for clients exploring unconventional briefs.",
@@ -525,45 +525,45 @@ window.TESTING_WATERS_DISCIPLINES = [
         "rolloverId":  "rolloverAlternate",
         "image":  "Images/alternate.webp",
         "axis":  "",
-        "panelClass":  "div-6sns",
-        "grpClass":  "grp-8zhm",
+        "panelClass":  "panel--alternate",
+        "grpClass":  "grp-alternate",
         "watersClass":  "",
-        "titleClass":  "div-jge8 grp-8zhm",
+        "titleClass":  "panel-title grp-alternate",
         "title":  "Alternate",
-        "boxClass":  "div-c1q6 grp-8zhm",
-        "taglineClass":  "div-kqgy grp-8zhm",
-        "taglineHtml":  "\u003cspan class=\"font-arial\"\u003e\u003cspan class=\"span-ityv\"\u003eOff the beaten track.\u003c/span\u003e\u003c/span\u003e",
-        "barClass":  "div-v848 grp-8zhm gen-kqb3gwdanimation",
+        "boxClass":  "panel-guide-box grp-alternate",
+        "taglineClass":  "panel-tagline grp-alternate",
+        "taglineHtml":  "\u003cspan class=\"font-arial\"\u003e\u003cspan class=\"tagline-text--alternate\"\u003eOff the beaten track.\u003c/span\u003e\u003c/span\u003e",
+        "barClass":  "panel-accent-bar grp-alternate anim-alternate-bar",
         "slides":  [
                        {
                            "id":  "AlternateSlide1",
-                           "className":  "div-shmv div-zjkt div-nozm grp-8zhm gen-guwogwdanimation div-wiew",
+                           "className":  "panel-slide panel-slide--1 panel-slide--offset-1 grp-alternate anim-alternate-slide-1 panel-slide--alt-1",
                            "innerDivClasses":  [
-                                                   "div-0fo9 grp-8zhm",
-                                                   "div-whz3 grp-8zhm",
-                                                   "div-44f7 grp-8zhm"
+                                                   "slide-dots-wrap--1 grp-alternate",
+                                                   "slide-spacer-1a grp-alternate",
+                                                   "slide-spacer-1b grp-alternate"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-px4z grp-8zhm\"\u003eQuestion\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--1 grp-alternate\"\u003eQuestion\u003c/span\u003e"
                        },
                        {
                            "id":  "AlternateSlide2",
-                           "className":  "div-shmv div-i5c5 grp-8zhm gen-ske7gwdanimation",
+                           "className":  "panel-slide panel-slide--2 grp-alternate anim-alternate-slide-2",
                            "innerDivClasses":  [
-                                                   "div-rii7 grp-8zhm",
-                                                   "div-f0oy grp-8zhm",
-                                                   "div-d4fy grp-8zhm"
+                                                   "slide-dots-wrap--2 grp-alternate",
+                                                   "slide-spacer-2a grp-alternate",
+                                                   "slide-spacer-2b grp-alternate"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-csqr grp-8zhm\"\u003eQuest\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--2 grp-alternate\"\u003eQuest\u003c/span\u003e"
                        },
                        {
                            "id":  "AlternateSlide3",
-                           "className":  "div-shmv div-ri8d grp-8zhm gen-occwgwdanimation",
+                           "className":  "panel-slide panel-slide--3 grp-alternate anim-alternate-slide-3",
                            "innerDivClasses":  [
-                                                   "div-ire7 grp-8zhm",
-                                                   "div-z65z grp-8zhm",
-                                                   "div-wzaa grp-8zhm"
+                                                   "slide-dots-wrap--3 grp-alternate",
+                                                   "slide-spacer-3a grp-alternate",
+                                                   "slide-spacer-3b grp-alternate"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-mwyn grp-8zhm\"\u003eQuality\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--3 grp-alternate\"\u003eQuality\u003c/span\u003e"
                        }
                    ],
         "glossary":  [
@@ -574,11 +574,11 @@ window.TESTING_WATERS_DISCIPLINES = [
                      ],
         "rollover":  {
                          "id":  "rolloverAlternate",
-                         "className":  "div-1g5p",
-                         "phraseClass":  "div-smax div-5ew0 grp-h31r",
+                         "className":  "rollover--alternate",
+                         "phraseClass":  "rollover-phrase rollover-phrase--alternate rollover-grp--alternate",
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Buck the trend",
-                         "boxClass":  "div-7b4l div-k854 grp-h31r",
-                         "boxHtml":  "\u003cspan class=\"span-kml5 span-euo9 grp-h31r\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-tnj0\"\u003e\u003c/span\u003e\u003c/span\u003e"
+                         "boxClass":  "rollover-box--alt rollover-box rollover-grp--alternate",
+                         "boxHtml":  "\u003cspan class=\"rollover-box-inner--alt rollover-box-inner rollover-grp--alternate\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-box-label--alt\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
                       "summary":  "Non-standard material, passive-climate, and off-grid solutions when conventional approaches don\u2019t fit.",
@@ -596,45 +596,45 @@ window.TESTING_WATERS_DISCIPLINES = [
         "rolloverId":  "rolloverDigital",
         "image":  "Images/digital.webp",
         "axis":  "top",
-        "panelClass":  "div-3fvu",
-        "grpClass":  "grp-xc74",
-        "watersClass":  "grp-xc74 div-hr6n",
-        "titleClass":  "div-jge8 grp-xc74",
+        "panelClass":  "panel--digital",
+        "grpClass":  "grp-digital",
+        "watersClass":  "grp-digital slide-spacer-3d",
+        "titleClass":  "panel-title grp-digital",
         "title":  "Digital",
-        "boxClass":  "div-c1q6 div-4xsh div-2bjj div-g3go grp-xc74",
-        "taglineClass":  "div-kqgy grp-xc74",
-        "taglineHtml":  "\u003cspan class=\"font-arial\"\u003e\u003cspan class=\"span-682q\"\u003eDatum to detail\u003c/span\u003e\u003c/span\u003e",
-        "barClass":  "div-v848 grp-xc74 gen-gpf9gwdanimation",
+        "boxClass":  "panel-guide-box panel-guide-box--shared-1 panel-guide-box--planning panel-guide-box--digital grp-digital",
+        "taglineClass":  "panel-tagline grp-digital",
+        "taglineHtml":  "\u003cspan class=\"font-arial\"\u003e\u003cspan class=\"tagline-text--digital\"\u003eDatum to detail\u003c/span\u003e\u003c/span\u003e",
+        "barClass":  "panel-accent-bar grp-digital anim-digital-bar",
         "slides":  [
                        {
                            "id":  "DigitalSlide1",
-                           "className":  "div-shmv div-zjkt div-nozm grp-xc74 gen-r7x4gwdanimation div-gz07",
+                           "className":  "panel-slide panel-slide--1 panel-slide--offset-1 grp-digital anim-digital-slide-1 panel-slide--offset-2",
                            "innerDivClasses":  [
-                                                   "div-0fo9 grp-xc74",
-                                                   "div-whz3 grp-xc74",
-                                                   "div-44f7 grp-xc74"
+                                                   "slide-dots-wrap--1 grp-digital",
+                                                   "slide-spacer-1a grp-digital",
+                                                   "slide-spacer-1b grp-digital"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-px4z grp-xc74\"\u003eCompilation\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--1 grp-digital\"\u003eCompilation\u003c/span\u003e"
                        },
                        {
                            "id":  "DigitalSlide2",
-                           "className":  "div-shmv div-i5c5 grp-xc74 gen-ov21gwdanimation",
+                           "className":  "panel-slide panel-slide--2 grp-digital anim-digital-slide-2",
                            "innerDivClasses":  [
-                                                   "div-rii7 grp-xc74",
-                                                   "div-f0oy grp-xc74",
-                                                   "div-d4fy grp-xc74"
+                                                   "slide-dots-wrap--2 grp-digital",
+                                                   "slide-spacer-2a grp-digital",
+                                                   "slide-spacer-2b grp-digital"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-csqr grp-xc74\"\u003eRationalization\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--2 grp-digital\"\u003eRationalization\u003c/span\u003e"
                        },
                        {
                            "id":  "DigitalSlide3",
-                           "className":  "div-shmv div-ri8d grp-xc74 gen-ejw2gwdanimation",
+                           "className":  "panel-slide panel-slide--3 grp-digital anim-digital-slide-3",
                            "innerDivClasses":  [
-                                                   "div-ire7 grp-xc74",
-                                                   "div-z65z grp-xc74",
-                                                   "div-wzaa grp-xc74"
+                                                   "slide-dots-wrap--3 grp-digital",
+                                                   "slide-spacer-3a grp-digital",
+                                                   "slide-spacer-3b grp-digital"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-mwyn grp-xc74\"\u003eGeneration\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--3 grp-digital\"\u003eGeneration\u003c/span\u003e"
                        }
                    ],
         "glossary":  [
@@ -661,11 +661,11 @@ window.TESTING_WATERS_DISCIPLINES = [
                      ],
         "rollover":  {
                          "id":  "rolloverDigital",
-                         "className":  "div-b6sa",
-                         "phraseClass":  "div-smax div-7n7i grp-shci",
+                         "className":  "rollover--digital",
+                         "phraseClass":  "rollover-phrase rollover-phrase--digital rollover-grp--digital",
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Forfeit intelligence",
-                         "boxClass":  "div-k854 grp-shci",
-                         "boxHtml":  "\u003cspan class=\"span-euo9 grp-shci\"\u003e\u0026nbsp;\u003cspan class=\"span-5s7h grp-shci\"\u003e\u003c/span\u003e\u003c/span\u003e"
+                         "boxClass":  "rollover-box rollover-grp--digital",
+                         "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--digital\"\u003e\u0026nbsp;\u003cspan class=\"rollover-box-label rollover-grp--digital\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
                       "summary":  "Design computation, parametric modeling, and Revit/BIM automation to streamline complex project delivery.",
@@ -683,45 +683,45 @@ window.TESTING_WATERS_DISCIPLINES = [
         "rolloverId":  "rolloverLandscape",
         "image":  "Images/landscape.webp",
         "axis":  "",
-        "panelClass":  "div-72fs",
-        "grpClass":  "grp-ux22",
-        "watersClass":  "grp-ux22 div-3hmf",
-        "titleClass":  "grp-ux22 div-jge8",
+        "panelClass":  "panel--landscape",
+        "grpClass":  "grp-landscape",
+        "watersClass":  "grp-landscape panel-brand-waters--landscape",
+        "titleClass":  "grp-landscape panel-title",
         "title":  "Landscape",
-        "boxClass":  "div-c1q6 div-4xsh div-fvm2 grp-ux22",
-        "taglineClass":  "grp-ux22 div-kqgy",
-        "taglineHtml":  "\u003cspan class=\"span-9lhc\"\u003eGestaltism in planning and design.\u003c/span\u003e",
-        "barClass":  "div-v848 grp-ux22 gen-qfa5gwdanimation",
+        "boxClass":  "panel-guide-box panel-guide-box--shared-1 panel-guide-box--landscape grp-landscape",
+        "taglineClass":  "grp-landscape panel-tagline",
+        "taglineHtml":  "\u003cspan class=\"tagline-text--landscape\"\u003eGestaltism in planning and design.\u003c/span\u003e",
+        "barClass":  "panel-accent-bar grp-landscape anim-landscape-bar",
         "slides":  [
                        {
                            "id":  "LandscapeSlide1",
-                           "className":  "grp-ux22 div-shmv div-zjkt gen-q8yhgwdanimation div-5p67",
+                           "className":  "grp-landscape panel-slide panel-slide--1 anim-landscape-slide-1 panel-slide--landscape-1",
                            "innerDivClasses":  [
                                                    "",
                                                    "",
                                                    ""
                                                ],
-                           "labelHtml":  "\u003cspan class=\"span-abn4\"\u003eProminence\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"slide-word--landscape-1\"\u003eProminence\u003c/span\u003e"
                        },
                        {
                            "id":  "LandscapeSlide2",
-                           "className":  "div-shmv grp-ux22 div-i5c5 gen-pqa5gwdanimation div-zmr5",
+                           "className":  "panel-slide grp-landscape panel-slide--2 anim-landscape-slide-2 panel-slide--landscape-2",
                            "innerDivClasses":  [
-                                                   "grp-ux22 div-rii7",
-                                                   "grp-ux22 div-f0oy",
-                                                   "grp-ux22 div-d4fy"
+                                                   "grp-landscape slide-dots-wrap--2",
+                                                   "grp-landscape slide-spacer-2a",
+                                                   "grp-landscape slide-spacer-2b"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"grp-ux22 span-csqr\"\u003ePrescience\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"grp-landscape slide-word--2\"\u003ePrescience\u003c/span\u003e"
                        },
                        {
                            "id":  "LandscapeSlide3",
-                           "className":  "div-shmv grp-ux22 div-ri8d gen-ydk2gwdanimation div-2fes",
+                           "className":  "panel-slide grp-landscape panel-slide--3 anim-landscape-slide-3 panel-slide--landscape-3",
                            "innerDivClasses":  [
-                                                   "grp-ux22 div-ire7",
-                                                   "grp-ux22 div-z65z",
-                                                   "grp-ux22 div-wzaa"
+                                                   "grp-landscape slide-dots-wrap--3",
+                                                   "grp-landscape slide-spacer-3a",
+                                                   "grp-landscape slide-spacer-3b"
                                                ],
-                           "labelHtml":  "\u003cspan class=\"grp-ux22 span-mwyn\"\u003ePatience\u003c/span\u003e"
+                           "labelHtml":  "\u003cspan class=\"grp-landscape slide-word--3\"\u003ePatience\u003c/span\u003e"
                        }
                    ],
         "glossary":  [
@@ -743,11 +743,11 @@ window.TESTING_WATERS_DISCIPLINES = [
                      ],
         "rollover":  {
                          "id":  "rolloverLandscape",
-                         "className":  "div-1tn1",
-                         "phraseClass":  "div-smax div-lo4c grp-jtlm",
+                         "className":  "rollover--landscape",
+                         "phraseClass":  "rollover-phrase rollover-phrase--landscape rollover-grp--landscape",
                          "phraseHtml":  "\u0026nbsp; \u0026nbsp;Curb flora freedom",
-                         "boxClass":  "div-k854 grp-jtlm",
-                         "boxHtml":  "\u003cspan class=\"span-euo9 grp-jtlm\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"span-5s7h grp-jtlm\"\u003e\u003c/span\u003e\u003c/span\u003e"
+                         "boxClass":  "rollover-box rollover-grp--landscape",
+                         "boxHtml":  "\u003cspan class=\"rollover-box-inner rollover-grp--landscape\"\u003e\u0026nbsp;\u003cspan\r\n          class=\"rollover-box-label rollover-grp--landscape\"\u003e\u003c/span\u003e\u003c/span\u003e"
                      },
         "guide":  {
                       "summary":  "Context-driven outdoor spaces integrating topography, native planting, and microclimate into one whole.",
