@@ -277,15 +277,6 @@
     const supportsHover = !(window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches);
     let activePanelId = "TestingWaters";
 
-    if (!supportsHover) {
-      DISCIPLINES.forEach((item) => {
-        const rollover = document.getElementById(item.rolloverId);
-        if (!rollover) return;
-        const clickLabel = rollover.querySelector(".div-k854");
-        if (clickLabel) clickLabel.hidden = true;
-      });
-    }
-
     function setButtonHoverState(item, active) {
       const btn = document.getElementById(item.buttonId);
       const rollover = document.getElementById(item.rolloverId);
