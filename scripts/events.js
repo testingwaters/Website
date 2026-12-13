@@ -1,65 +1,103 @@
 (function () {
   "use strict";
 
-  const DISCIPLINES = [
-    {
-      buttonId: "buttonArchitecture",
-      panelId: "Architecture",
-      rolloverId: "rolloverArchitecture",
-      image: "Images/architecture.jpg"
-    },
-    {
-      buttonId: "buttonInteriors",
-      panelId: "Interiors",
-      rolloverId: "rolloverInteriors",
-      image: "Images/interiors.jpg"
-    },
-    {
-      buttonId: "buttonDesign",
-      panelId: "Design",
-      rolloverId: "rolloverDesign",
-      image: "Images/design.jpg",
-      axis: "top"
-    },
-    {
-      buttonId: "buttonPlanning",
-      panelId: "Planning",
-      rolloverId: "rolloverPlanning",
-      image: "Images/planning.jpg"
-    },
-    {
-      buttonId: "buttonRevitalization",
-      panelId: "Revitalize",
-      rolloverId: "rolloverRevitalization",
-      image: "Images/transform.jpg"
-    },
-    {
-      buttonId: "buttonIdeas",
-      panelId: "Ideas",
-      rolloverId: "rolloverIdeas",
-      image: "Images/idea.jpg",
-      axis: "top"
-    },
-    {
-      buttonId: "buttonAlternate",
-      panelId: "Alternate",
-      rolloverId: "rolloverAlternate",
-      image: "Images/alternate.jpg"
-    },
-    {
-      buttonId: "buttonDigital",
-      panelId: "Digital",
-      rolloverId: "rolloverDigital",
-      image: "Images/digital.jpg",
-      axis: "top"
-    },
-    {
-      buttonId: "buttonLandscape",
-      panelId: "Landscape",
-      rolloverId: "rolloverLandscape",
-      image: "Images/landscape.jpg"
+  const DISCIPLINES = Array.isArray(window.TESTING_WATERS_DISCIPLINES)
+    ? window.TESTING_WATERS_DISCIPLINES
+    : [];
+
+  function buildStepDotsHtml(stepIndex, totalSteps) {
+    const dots = Array.from({ length: totalSteps }, (_, i) =>
+      `<span class="step-dot${i <= stepIndex ? " is-active" : ""}"></span>`
+    ).join("");
+    return `<span class="step-dots" aria-label="Step ${stepIndex + 1} of ${totalSteps}">${dots}</span>`;
+  }
+
+  function renderDisciplines() {
+    const panelsMount = document.getElementById("discipline-panels");
+    const rolloversMount = document.getElementById("discipline-rollovers");
+    if (!panelsMount || !rolloversMount || !DISCIPLINES.length) return;
+
+    const dotSpanClasses = [
+      (grp) => `span-3fra ${grp}`,
+      (grp) => `span-1ven ${grp}`,
+      (grp) => `span-v4ww ${grp}`
+    ];
+
+    panelsMount.innerHTML = DISCIPLINES.map((d) => {
+      const watersAttr = d.watersClass ? ` class="${d.watersClass}"` : "";
+      const slidesHtml = (d.slides || []).map((slide, idx) => {
+        const divs = slide.innerDivClasses || ["", "", ""];
+        const dotsHtml = buildStepDotsHtml(idx, d.slides.length);
+        const dotSpanCls = d.panelId === "Landscape" && idx === 0
+          ? "span-coco"
+          : dotSpanClasses[idx](d.grpClass);
+        const brCls1 = idx === 0 ? `br-zlxe ${d.grpClass}` : idx === 1 ? `br-reza ${d.grpClass}` : `br-u97a ${d.grpClass}`;
+        const brCls2 = idx === 0 ? `br-ddua ${d.grpClass}` : idx === 1 ? `br-olyn ${d.grpClass}` : `br-t4qu ${d.grpClass}`;
+        const spCls1 = idx === 0 ? `span-viei ${d.grpClass}` : idx === 1 ? `span-v9rd ${d.grpClass}` : `span-lboo ${d.grpClass}`;
+        const spCls2 = idx === 0 ? `span-cj09 ${d.grpClass}` : idx === 1 ? `span-4kj7 ${d.grpClass}` : `span-88h9 ${d.grpClass}`;
+
+        return `
+          <div class="${slide.className}" data-grp-id="${slide.id}">
+            <div${divs[0] ? ` class="${divs[0]}"` : ""}><span class="${dotSpanCls}">${dotsHtml}</span></div>
+            <div${divs[1] ? ` class="${divs[1]}"` : ""}><span class="${spCls1}"><br class="${brCls1}"></span></div>
+            <div${divs[2] ? ` class="${divs[2]}"` : ""}><span class="${spCls2}"><br class="${brCls2}"></span></div>
+            ${slide.labelHtml}
+          </div>
+        `;
+      }).join("");
+
+      const glossaryHtml = Array.isArray(d.glossary)
+        ? d.glossary.map((entry) => {
+            const termHtml = entry.url
+              ? `<strong><a href="${entry.url}" target="_blank" rel="noopener noreferrer">${entry.term}</a></strong>`
+              : `<strong>${entry.term}</strong>`;
+            return `<div class="glossary-item">${termHtml}: ${entry.definition}</div>`;
+          }).join("")
+        : (d.glossaryHtml || "");
+
+      return `
+        <div class="${d.panelClass}" data-group="${d.dataGroup}" id="${d.panelId}">
+          <div class="${d.boxClass}">${glossaryHtml}</div>
+          <div class="div-f7jk ${d.grpClass}">T E S T I N G
+            <div${watersAttr}>W A T E R S</div>
+          </div>
+          <div class="${d.titleClass}">${d.title}</div>
+          ${slidesHtml}
+          <div class="${d.taglineClass}">${d.taglineHtml}</div>
+          <div class="${d.barClass}"></div>
+        </div>
+      `;
+    }).join("");
+
+    rolloversMount.innerHTML = DISCIPLINES.map((d) => {
+      const r = d.rollover;
+      if (!r) return "";
+      return `
+        <div class="${r.className}" data-group="${r.id}" id="${r.id}">
+          <div class="${r.phraseClass}">${r.phraseHtml}</div>
+          <div class="${r.boxClass}">${r.boxHtml}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const preloadedImages = new Set();
+
+  function preloadImage(src) {
+    if (!src || preloadedImages.has(src)) return;
+    preloadedImages.add(src);
+    const img = new Image();
+    img.src = src;
+  }
+
+  function scheduleIdlePreloads() {
+    const queue = () => DISCIPLINES.forEach((d) => preloadImage(d.image));
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(queue, { timeout: 2500 });
+    } else {
+      window.setTimeout(queue, 1200);
     }
-  ];
+  }
 
   function applyStyle(el, cssText) {
     if (!el) return;
@@ -88,89 +126,15 @@
     });
   }
 
-  const CLIENT_GUIDES = {
-    Architecture: {
-      summary: "End-to-end architectural design—from site feasibility and concept through BIM coordination and construction.",
-      scope: [
-        "Site feasibility & zoning studies",
-        "Concept massing & 3D BIM models",
-        "Permit, tender & GFC drawing sets"
-      ]
-    },
-    Interiors: {
-      summary: "Cohesive interiors tailored to how you live or work, balancing spatial proportion, light, and bespoke millwork.",
-      scope: [
-        "Space planning & material palettes",
-        "Lighting, fixture & joinery detailing",
-        "Turnkey contractor coordination"
-      ]
-    },
-    Design: {
-      summary: "Cross-disciplinary design—from custom facade systems and bespoke furniture to unified spatial identity.",
-      scope: [
-        "Custom facade & architectural details",
-        "Bespoke furniture & object prototyping",
-        "Wayfinding & spatial graphics"
-      ]
-    },
-    Planning: {
-      summary: "Strategic site and master planning that maximizes land potential, circulation, and climate response.",
-      scope: [
-        "Site analysis & massing options",
-        "Phasing & program feasibility",
-        "Masterplans & development briefs"
-      ]
-    },
-    Revitalize: {
-      summary: "Adaptive reuse and structural transformation—giving existing buildings a second life without demolition.",
-      scope: [
-        "Building audits & as-built BIM",
-        "Adaptive reuse & facade upgrades",
-        "Structural & MEP retrofit coordination"
-      ]
-    },
-    Ideas: {
-      summary: "Early-stage design research, competitions, and prototypes for clients exploring unconventional briefs.",
-      scope: [
-        "Design charrettes & concept studies",
-        "Experimental spatial typologies",
-        "Competition & pitch visualization"
-      ]
-    },
-    Alternate: {
-      summary: "Non-standard material, passive-climate, and off-grid solutions when conventional approaches don’t fit.",
-      scope: [
-        "Alternative & low-carbon materials",
-        "Passive solar, cooling & water strategies",
-        "Custom structural assemblies"
-      ]
-    },
-    Digital: {
-      summary: "Design computation, parametric modeling, and Revit/BIM automation to streamline complex project delivery.",
-      scope: [
-        "Parametric & generative geometry",
-        "Revit / Dynamo BIM automation",
-        "3D coordination & fabrication data"
-      ]
-    },
-    Landscape: {
-      summary: "Context-driven outdoor spaces integrating topography, native planting, and microclimate into one whole.",
-      scope: [
-        "Terrain grading & stormwater strategy",
-        "Native planting & hardscape detailing",
-        "Courtyards, terraces & campus grounds"
-      ]
-    }
-  };
-
   function initClientGuides() {
-    Object.keys(CLIENT_GUIDES).forEach((panelId) => {
+    DISCIPLINES.forEach((item) => {
+      const panelId = item.panelId;
+      const guide = item.guide;
+      if (!guide) return;
       const panel = document.getElementById(panelId);
       if (!panel) return;
       const box = panel.querySelector(".div-4ih3, .div-c1q6");
       if (!box) return;
-
-      const guide = CLIENT_GUIDES[panelId];
       const glossaryBody = document.createElement("div");
       glossaryBody.className = "glossary-body";
       glossaryBody.hidden = true;
@@ -256,6 +220,7 @@
   }
 
   function initEvents() {
+    renderDisciplines();
     updateViewportScale();
     window.addEventListener("resize", updateViewportScale);
     initClientGuides();
@@ -352,12 +317,16 @@
       makeAccessibleButton(btn, btn.textContent.trim());
 
       if (supportsHover) {
-        btn.addEventListener("mouseover", () => setButtonHoverState(item, true));
+        btn.addEventListener("mouseover", () => {
+          preloadImage(item.image);
+          setButtonHoverState(item, true);
+        });
         btn.addEventListener("mouseout", () => {
           if (activePanelId === item.panelId) return;
           setButtonHoverState(item, false);
         });
       }
+      btn.addEventListener("focus", () => preloadImage(item.image));
 
       btn.addEventListener("click", () => openDiscipline(item));
     });
@@ -392,6 +361,13 @@
       } else {
         applyStyle(fearCaption, "opacity: 1;");
       }
+    }
+
+    // Preload discipline backgrounds during browser idle time
+    if (document.readyState === "complete") {
+      scheduleIdlePreloads();
+    } else {
+      window.addEventListener("load", scheduleIdlePreloads, { once: true });
     }
 
     // Allow Escape key to return to Start Screen

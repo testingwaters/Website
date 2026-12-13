@@ -23,67 +23,34 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ProfessionalService",
-        "name": "Testing Waters",
-        "url": "https://www.testingwaters.net/",
-        "image": "https://www.testingwaters.net/Images/cover.jpg",
-        "description": "Architecture, interiors, adaptive reuse, master planning, landscape and design computation studio in Bangalore founded on the principle: For Everything A Reason.",
-        "foundingDate": "2004",
-        "founder": {
-          "@type": "Person",
-          "name": "Vikram Subbaiah",
-          "jobTitle": "Principal Architect"
-        },
-        "telephone": "+91-98864-02289",
-        "email": "vikram@testingwaters.net",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "821, 4th A Cross, 9th Main, 1st Block, Kalyan Nagar",
-          "addressLocality": "Bangalore",
-          "addressRegion": "KA",
-          "postalCode": "560043",
-          "addressCountry": "IN"
-        },
-        "areaServed": ["Bangalore", "India", "Remote"],
-        "sameAs": [
-          "https://www.instagram.com/tstngwtrs/",
-          "https://x.com/tstngwtrs",
-          "https://www.linkedin.com/in/vikramsubbaiah",
-          "https://github.com/vykrum",
-          "https://www.facebook.com/testingwaters.architecture"
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What types of projects does Testing Waters take on?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Testing Waters works across residential homes and villas, commercial and office spaces, renovations and adaptive reuse, interiors and bespoke millwork, master planning and landscape and design computation."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does Testing Waters structure its design process and fees?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Projects move through Discovery & Feasibility, Conceptualize, Realize (3D BIM & MEP/structural integration), Materialize (Tender & GFC drawings), and milestone Site Coordination. Fees are milestone-based around scope, built-up area, and deliverables."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where does Testing Waters take on projects?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Our studio is in Kalyan Nagar, Bangalore, where we handle full site-coordinated architecture, interiors, and landscape projects. For master planning, concept design, and Revit/BIM automation, we also collaborate remotely across India and internationally."
-            }
-          }
-        ]
-      }
+    "@type": "ProfessionalService",
+    "name": "Testing Waters",
+    "url": "https://www.testingwaters.net/",
+    "image": "https://www.testingwaters.net/Images/cover.jpg",
+    "description": "Architecture, interiors, adaptive reuse, master planning, landscape and design computation studio in Bangalore founded on the principle: For Everything A Reason.",
+    "foundingDate": "2004",
+    "founder": {
+      "@type": "Person",
+      "name": "Vikram Subbaiah",
+      "jobTitle": "Principal Architect"
+    },
+    "telephone": "+91-98864-02289",
+    "email": "vikram@testingwaters.net",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "821, 4th A Cross, 9th Main, 1st Block, Kalyan Nagar",
+      "addressLocality": "Bangalore",
+      "addressRegion": "KA",
+      "postalCode": "560043",
+      "addressCountry": "IN"
+    },
+    "areaServed": ["Bangalore", "India", "Remote"],
+    "sameAs": [
+      "https://www.instagram.com/tstngwtrs/",
+      "https://x.com/tstngwtrs",
+      "https://www.linkedin.com/in/vikramsubbaiah",
+      "https://github.com/vykrum",
+      "https://www.facebook.com/testingwaters.architecture"
     ]
   }
   </script>
@@ -91,733 +58,43 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assets/chat.css">
 
+  <script src="data/disciplines.js"></script>
   <script src="scripts/events.js"></script>
   <script src="scripts/canvas-renderer.js"></script>
   <script src="assets/chat.js" defer></script>
 </head>
 
-<body style="">
+<body>
 
-  <div class="div-539y editable editable" id="buttonArchitecture"><span class="span-x1xj">Architecture</span>
+  <div class="div-539y" id="buttonArchitecture"><span class="span-x1xj">Architecture</span>
     <div class="div-agzb"></div>
   </div>
-  <div class="div-ottr editable" id="buttonInteriors"><span class="span-o9od">Interiors</span>
+  <div class="div-ottr" id="buttonInteriors"><span class="span-o9od">Interiors</span>
     <div class="div-la3r"></div>
   </div>
-  <div class="div-08pc editable" id="buttonDesign"><span class="span-cnai">Design</span>
+  <div class="div-08pc" id="buttonDesign"><span class="span-cnai">Design</span>
     <div class="div-z7zw"></div>
   </div>
-  <div class="div-rr4r editable" id="buttonPlanning"><span class="span-m4x4">Planning</span>
+  <div class="div-rr4r" id="buttonPlanning"><span class="span-m4x4">Planning</span>
     <div class="div-2ool"></div>
   </div>
-  <div class="div-5gfh editable" id="buttonRevitalization"><span class="span-qkhm">Revitalization</span>
+  <div class="div-5gfh" id="buttonRevitalization"><span class="span-qkhm">Revitalization</span>
     <div class="div-styc"></div>
   </div>
-  <div class="div-ttwf div-7llr editable" id="buttonIdeas" style=""><span class="span-kim6">Ideas</span>
+  <div class="div-ttwf div-7llr" id="buttonIdeas"><span class="span-kim6">Ideas</span>
     <div class="div-jgp9"></div>
   </div>
-  <div class="div-ttwf div-m4e2 div-bip7 editable" id="buttonAlternate"><span class="span-0cb2">Alternate</span>
+  <div class="div-ttwf div-m4e2 div-bip7" id="buttonAlternate"><span class="span-0cb2">Alternate</span>
     <div class="div-q51s"></div>
   </div>
-  <div class="div-ttwf div-m4e2 div-wud6" id="buttonDigital" style=""><span
+  <div class="div-ttwf div-m4e2 div-wud6" id="buttonDigital"><span
       class="span-y067 span-0pmt span-3v4n">Digital</span>
     <div class="div-rq6p"></div>
   </div>
-  <div class="div-ttwf div-o8w6 editable" id="buttonLandscape"><span class="span-y067 span-kmq6">Landscape</span>
+  <div class="div-ttwf div-o8w6" id="buttonLandscape"><span class="span-y067 span-kmq6">Landscape</span>
     <div class="div-3vo1"></div>
   </div>
-  <div class="div-2z0c" data-group="Architecture" id="Architecture">
-    <div class="div-4ih3 div-2ob8 grp-bqgq editable"><span class="span-9t5i grp-bqgq">Glossary</span>
-      <div>
-        <div>
-          <div class="div-0rob grp-bqgq"><span class="span-khql"><span class="span-cawx grp-bqgq"><span
-                  class="span-ropr">manifestation</span>: one of the forms in which something is&nbsp;</span>
-            </span>
-          </div>
-          <div class="div-0rob grp-bqgq"><span class="span-khql"><span class="span-qjq1"><span
-                  class="span-cawx grp-bqgq">revealed</span>
-              </span>
-            </span>
-          </div>
-          <div class="div-rtzq grp-bqgq"><span class="span-u8y1"><span class="span-cawx span-gcxg grp-bqgq"><span
-                  class="span-ully">disembodied</span>: lacking in substance or any firm relation&nbsp;</span>
-            </span>
-          </div>
-          <div class="div-rtzq grp-bqgq"><span class="span-u8y1"><span class="span-wb1t"><span
-                  class="span-cawx span-gcxg grp-bqgq">to reality</span>
-              </span>
-            </span>
-          </div>
-          <div class="div-rtzq grp-bqgq"><span class="span-xmdm"><span
-                class="span-cawx span-gcxg grp-bqgq span-5q5m"><span class="span-h8ww">passion</span>: a very strong
-                feeling</span>
-            </span>
-          </div>
-          <div class="div-rtzq grp-bqgq"><span class="span-6pi7"><span
-                class="span-cawx span-gcxg grp-bqgq span-hdrl"><span class="span-ms1b">aspiration</span>: a hope or
-                ambition</span>
-            </span>
-          </div>
-          <div class="div-rtzq grp-bqgq"><span class="span-msrh"><span class="span-wa4y">concept</span>: an idea of
-              something formed by mentally&nbsp;</span>
-          </div>
-          <div class="div-rtzq grp-bqgq"><span class="span-msrh"><span
-                class="span-cawx span-gcxg grp-bqgq span-uxhe">combining all its characteristics or
-                particulars.</span></span>
-          </div>
-          <div class="div-rtzq grp-bqgq"><span class="span-wxi7"><span class="span-1epw"><span
-                  class="span-79vi">realize</span>: to bring vividly to the mind</span>
-            </span>
-          </div>
-          <div class="div-rtzq grp-bqgq"><span class="span-j5pj"><span class="span-9e6r"><span
-                  class="span-8hdm">materialize</span>: to come into perceptible existence</span>.</span>
-          </div>
-          <div class="div-4g86 grp-bqgq"><span class="span-bua5 grp-bqgq"><br class="br-lwwo grp-bqgq"></span>
-            <div class="div-b1ei grp-bqgq">
-              <br class="br-mq2f grp-bqgq">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="div-f7jk grp-bqgq">T E S T I N G
-      <div class="grp-bqgq div-3014">W A T E R S</div>
-    </div>
-    <div class="div-jge8 grp-bqgq">Architecture</div>
-    <div class="div-shmv div-zjkt grp-bqgq div-nozm gen-xs01gwdanimation" data-grp-id="ArchitectureSlide1">
-      <div class="grp-bqgq div-0fo9"><span class="grp-bqgq span-3fra"><span class="step-dots"
-            aria-label="Step 1 of 3"><span class="step-dot is-active"></span><span class="step-dot"></span><span
-              class="step-dot"></span></span></span>
-      </div>
-      <div class="grp-bqgq div-whz3"><span class="grp-bqgq span-viei"><br class="grp-bqgq br-zlxe"></span>
-      </div>
-      <div class="grp-bqgq div-44f7"><span class="grp-bqgq span-cj09"><br class="grp-bqgq br-ddua"></span>
-      </div><span class="grp-bqgq span-px4z">Conceptualize</span>
-    </div>
-    <div class="div-shmv div-i5c5 grp-bqgq gen-izcwgwdanimation" data-grp-id="ArchitectureSlide2">
-      <div class="div-rii7 grp-bqgq"><span class="span-1ven grp-bqgq"><span class="step-dots"
-            aria-label="Step 2 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot"></span></span></span>
-      </div>
-      <div class="div-f0oy grp-bqgq"><span class="span-v9rd grp-bqgq"><br class="br-reza grp-bqgq"></span>
-      </div>
-      <div class="div-d4fy grp-bqgq"><span class="span-4kj7 grp-bqgq"><br class="br-olyn grp-bqgq"></span>
-      </div><span class="span-csqr grp-bqgq">Realize</span>
-    </div>
-    <div class="div-shmv div-ri8d grp-bqgq gen-vfmogwdanimation" data-grp-id="ArchitectureSlide3">
-      <div class="div-ire7 grp-bqgq"><span class="span-v4ww grp-bqgq"><span class="step-dots"
-            aria-label="Step 3 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot is-active"></span></span></span>
-      </div>
-      <div class="div-z65z grp-bqgq"><span class="span-lboo grp-bqgq"><br class="br-u97a grp-bqgq"></span>
-      </div>
-      <div class="div-wzaa grp-bqgq"><span class="span-88h9 grp-bqgq"><br class="br-t4qu grp-bqgq"></span>
-      </div><span class="span-mwyn grp-bqgq">Materialize</span>
-    </div>
-    <div class="div-kqgy grp-bqgq"><span class="grp-bqgq span-sadd"><span class="span-qpcu">The physical manifestation
-          of disembodied passion and aspiration</span>.</span>
-    </div>
-    <div class="grp-bqgq div-v848 gen-nningwdanimation"></div>
-    <gwd_animation_label_element data-label-name="start" data-label-time="0" data-label-animation-class-name="start">
-    </gwd_animation_label_element>
-  </div>
-  <div class="div-6sns" data-group="Alternate" id="Alternate">
-    <div class="div-c1q6 grp-8zhm">
-      <h4 class="sites-embed-title h4-3v46"><span class="span-lsbb">Glossary</span></h4>
-      <div class="sites-embed-content sites-embed-type-text div-zspb">
-        <div class="sites-embed-content-textbox div-mok0">
-          <div dir="ltr"><span class="span-w5on"><span class="span-5vtk">quest:&nbsp;</span>a journey towards a
-              goal</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="grp-8zhm div-f7jk">T E S T I N G
-      <div>W A T E R S</div>
-    </div>
-    <div class="div-jge8 grp-8zhm">Alternate</div>
-    <div class="div-shmv div-zjkt div-nozm grp-8zhm gen-guwogwdanimation div-wiew" data-grp-id="AlternateSlide1">
-      <div class="div-0fo9 grp-8zhm"><span class="span-3fra grp-8zhm"><span class="step-dots"
-            aria-label="Step 1 of 3"><span class="step-dot is-active"></span><span class="step-dot"></span><span
-              class="step-dot"></span></span></span>
-      </div>
-      <div class="div-whz3 grp-8zhm"><span class="span-viei grp-8zhm"><br class="br-zlxe grp-8zhm"></span>
-      </div>
-      <div class="div-44f7 grp-8zhm"><span class="span-cj09 grp-8zhm"><br class="br-ddua grp-8zhm"></span>
-      </div><span class="span-px4z grp-8zhm">Question</span>
-    </div>
-    <div class="div-shmv div-i5c5 grp-8zhm gen-ske7gwdanimation" data-grp-id="AlternateSlide2">
-      <div class="div-rii7 grp-8zhm"><span class="span-1ven grp-8zhm"><span class="step-dots"
-            aria-label="Step 2 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot"></span></span></span>
-      </div>
-      <div class="div-f0oy grp-8zhm"><span class="span-v9rd grp-8zhm"><br class="br-reza grp-8zhm"></span>
-      </div>
-      <div class="div-d4fy grp-8zhm"><span class="span-4kj7 grp-8zhm"><br class="br-olyn grp-8zhm"></span>
-      </div><span class="span-csqr grp-8zhm">Quest</span>
-    </div>
-    <div class="div-shmv div-ri8d grp-8zhm gen-occwgwdanimation" data-grp-id="AlternateSlide3">
-      <div class="div-ire7 grp-8zhm"><span class="span-v4ww grp-8zhm"><span class="step-dots"
-            aria-label="Step 3 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot is-active"></span></span></span>
-      </div>
-      <div class="div-z65z grp-8zhm"><span class="span-lboo grp-8zhm"><br class="br-u97a grp-8zhm"></span>
-      </div>
-      <div class="div-wzaa grp-8zhm"><span class="span-88h9 grp-8zhm"><br class="br-t4qu grp-8zhm"></span>
-      </div><span class="span-mwyn grp-8zhm">Quality</span>
-    </div>
-    <div class="div-kqgy grp-8zhm">
-      <font face="Arial"><span class="span-ityv">Off the beaten track.</span></font>
-    </div>
-    <div class="div-v848 grp-8zhm gen-kqb3gwdanimation"></div>
-    <gwd_animation_label_element data-label-name="start" data-label-time="0" data-label-animation-class-name="start">
-    </gwd_animation_label_element>
-  </div>
-  <div class="div-72fs" data-group="Landscape" id="Landscape">
-    <div class="div-c1q6 div-4xsh div-fvm2 grp-ux22">
-      <h4 class="sites-embed-title h4-lvmx"><span class="span-uad1">Glossary</span></h4>
-      <div class="sites-embed-content sites-embed-type-text div-3ez1">
-        <div class="sites-embed-content-textbox div-1k0h">
-          <div dir="ltr">
-            <font size="2" class="font-odjt">
-              <font class="font-2eag"><span class="span-s4fc"><strong><u><a href="https://en.wikipedia.org/wiki/Gestalt"
-                        target="_blank" rel="noopener noreferrer">Gestaltism</a></u></strong>:&nbsp;</span><span
-                  class="span-xfzr">The principle maintains that the human eye sees objects in their entirety before
-                  perceiving their individual parts, suggesting the whole is greater than the sum of its
-                  parts.&nbsp;</span></font>
-              <em class="em-ew1h">Gestalt</em><span class="span-kcib">&nbsp;is a German&nbsp;</span><span
-                class="span-24bi">word for form or shape.</span><span class="span-99r1">&nbsp;It is used in English to
-                refer to a concept of 'wholeness'&nbsp;</span>
-            </font>
-            <div class="div-2wfs">
-              <font size="2" class="font-rb3x"><span class="span-lv3j"><a
-                    href="https://en.wikipedia.org/wiki/Topographic_prominence" target="_blank"
-                    rel="noopener noreferrer"><strong>Prominence</strong></a>: T</span><span class="span-zyik">he height
-                  of the peak’s summit above the lowest contour line&nbsp;</span><span class="span-8u0k">encircling it
-                  and no higher summit.&nbsp;</span></font>
-            </div>
-            <div class="div-zavn">
-              <font size="2" class="font-cw3v"><span class="span-6lg6"><strong><a
-                      href="https://www.merriam-webster.com/dictionary/prescience" target="_blank"
-                      rel="noopener noreferrer">Prescience</a></strong>: a</span><span class="span-wv5o">nticipation of
-                  the course of events</span></font>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="div-f7jk grp-ux22">T E S T I N G
-      <div class="grp-ux22 div-3hmf">W A T E R S</div>
-    </div>
-    <div class="grp-ux22 div-jge8">Landscape</div>
-    <div class="grp-ux22 div-shmv div-zjkt gen-q8yhgwdanimation div-5p67" data-grp-id="LandscapeSlide1">
-      <div><span class="span-coco"><span class="step-dots" aria-label="Step 1 of 3"><span
-              class="step-dot is-active"></span><span class="step-dot"></span><span
-              class="step-dot"></span></span></span>
-      </div>
-      <div><span class="span-coco"><br></span>
-      </div>
-      <div><span class="span-coco"><br></span>
-      </div><span class="span-abn4">Prominence</span>
-    </div>
-    <div class="div-shmv grp-ux22 div-i5c5 gen-pqa5gwdanimation div-zmr5" data-grp-id="LandscapeSlide2">
-      <div class="grp-ux22 div-rii7"><span class="grp-ux22 span-1ven"><span class="step-dots"
-            aria-label="Step 2 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot"></span></span></span>
-      </div>
-      <div class="grp-ux22 div-f0oy"><span class="grp-ux22 span-v9rd"><br class="grp-ux22 br-reza"></span>
-      </div>
-      <div class="grp-ux22 div-d4fy"><span class="grp-ux22 span-4kj7"><br class="grp-ux22 br-olyn"></span>
-      </div><span class="grp-ux22 span-csqr">Prescience</span>
-    </div>
-    <div class="div-shmv grp-ux22 div-ri8d gen-ydk2gwdanimation div-2fes" data-grp-id="LandscapeSlide3">
-      <div class="grp-ux22 div-ire7"><span class="grp-ux22 span-v4ww"><span class="step-dots"
-            aria-label="Step 3 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot is-active"></span></span></span>
-      </div>
-      <div class="grp-ux22 div-z65z"><span class="grp-ux22 span-lboo"><br class="grp-ux22 br-u97a"></span>
-      </div>
-      <div class="grp-ux22 div-wzaa"><span class="grp-ux22 span-88h9"><br class="grp-ux22 br-t4qu"></span>
-      </div><span class="grp-ux22 span-mwyn">Patience</span>
-    </div>
-    <div class="grp-ux22 div-kqgy"><span class="span-9lhc">Gestaltism in planning and design.</span>
-    </div>
-    <div class="div-v848 grp-ux22 gen-qfa5gwdanimation"></div>
-    <gwd_animation_label_element data-label-name="start" data-label-time="0" data-label-animation-class-name="start">
-    </gwd_animation_label_element>
-  </div>
-  <div class="div-dudl" data-group="Planning" id="Planning">
-    <div class="div-c1q6 div-4xsh div-2bjj grp-280c gen-sx2igwdanimation">
-      <h4 class="sites-embed-title h4-uuin"><span class="span-mx3s">Glossary</span></h4>
-      <div class="sites-embed-content sites-embed-type-text div-fczo">
-        <div class="sites-embed-content-textbox div-d3aq">
-          <div dir="ltr">
-            <div class="div-koxq">
-              <font size="2" class="font-q1gc"><a href="https://dictionary.reference.com/browse/optimum?s=t"
-                  target="_blank" rel="noopener noreferrer"><strong>optimum</strong></a>:&nbsp;<span name="hotword"
-                  class="span-q6o4">the</span><span class="span-ypkk">&nbsp;</span><span name="hotword"
-                  class="span-tmlb">greatest</span><span class="span-amcf">&nbsp;</span><span name="hotword"
-                  class="span-6f8n">degree</span><span class="span-3pws">&nbsp;</span><span name="hotword"
-                  class="span-3nqf">or</span><span class="span-p39r">&nbsp;</span><span name="hotword"
-                  class="span-l4br">best</span><span class="span-u8m1">&nbsp;</span><span name="hotword"
-                  class="span-43uo">result</span><span class="span-9l4p">&nbsp;</span><span name="hotword"
-                  class="span-0cq3">obtained</span><span class="span-zdfj">&nbsp;</span><span name="hotword"
-                  class="span-dg6j">or</span><span class="span-nkqh">&nbsp;</span><span name="hotword"
-                  class="span-31ff">obtainable</span><span class="span-o2bd">&nbsp;</span></font>
-            </div>
-            <div class="div-koxq">
-              <font size="2" class="font-q1gc"><span name="hotword" class="span-ulhr">under</span><span
-                  class="span-lhoy">&nbsp;</span><span name="hotword" class="span-lx85">specific</span><span
-                  class="span-yzcl">&nbsp;</span><span name="hotword" class="span-qo20">conditions.<br></span><a
-                  href="https://dictionary.reference.com/browse/potential" target="_blank"
-                  rel="noopener noreferrer"><strong>potential</strong></a>:&nbsp;<span name="hotword"
-                  class="span-a9xl">a</span><span class="span-qibh">&nbsp;</span><span name="hotword"
-                  class="span-x2jb">latent</span><span class="span-9z0v">&nbsp;</span><span name="hotword"
-                  class="span-6fqh">excellence</span><span class="span-oe5h">&nbsp;</span><span name="hotword"
-                  class="span-3hsw">or</span><span class="span-f8xi">&nbsp;</span><span name="hotword"
-                  class="span-9h4a">ability</span><span class="span-sa76">&nbsp;</span><span name="hotword"
-                  class="span-tuqx">that</span><span class="span-lgbl">&nbsp;</span><span name="hotword"
-                  class="span-a0o9">may</span><span class="span-yj54">&nbsp;</span><span name="hotword"
-                  class="span-bg7x">or</span><span class="span-ns7t">&nbsp;</span><span name="hotword"
-                  class="span-ajdy">may</span><span class="span-ykbl">&nbsp;</span><span name="hotword"
-                  class="span-7dch">not</span><span class="span-7zs1">&nbsp;</span><span name="hotword"
-                  class="span-13vt">be</span><span name="hotword" class="span-upi5">&nbsp;</span></font>
-            </div>
-            <div class="div-koxq">
-              <font size="2" class="font-q1gc"><span name="hotword" class="span-upi5">developed.</span></font>
-            </div>
-            <div class="div-hzmb">
-              <font size="2" class="font-r33o"><span name="hotword" class="span-7wkc"><a
-                    href="https://dictionary.reference.com/browse/facilitation?s=t" target="_blank"
-                    rel="noopener noreferrer"><strong>facilitation</strong></a>:&nbsp;</span><span name="hotword"
-                  class="span-coc4">to</span><span class="span-71tc">&nbsp;</span><span name="hotword"
-                  class="span-kms7">make</span><span class="span-visp">&nbsp;</span><span name="hotword"
-                  class="span-xu6a">easier</span><span class="span-a98n">&nbsp;</span><span name="hotword"
-                  class="span-485p">or</span><span class="span-lbxt">&nbsp;</span><span name="hotword"
-                  class="span-2cs7">less</span><span class="span-6ayc">&nbsp;</span><span name="hotword"
-                  class="span-7g7h">difficult</span></font>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="div-f7jk grp-280c">T E S T I N G
-      <div class="grp-280c div-o21y">W A T E R S</div>
-    </div>
-    <div class="div-jge8 grp-280c">Planning</div>
-    <div class="div-shmv div-zjkt div-nozm div-gz07 div-wd44 grp-280c gen-h6i5gwdanimation div-myjs"
-      data-grp-id="PlanningSlide1">
-      <div class="div-0fo9 grp-280c"><span class="span-3fra grp-280c"><span class="step-dots"
-            aria-label="Step 1 of 3"><span class="step-dot is-active"></span><span class="step-dot"></span><span
-              class="step-dot"></span></span></span>
-      </div>
-      <div class="div-whz3 grp-280c"><span class="span-viei grp-280c"><br class="br-zlxe grp-280c"></span>
-      </div>
-      <div class="div-44f7 grp-280c"><span class="span-cj09 grp-280c"><br class="br-ddua grp-280c"></span>
-      </div><span class="span-px4z grp-280c">Now and Then</span>
-    </div>
-    <div class="div-shmv div-i5c5 grp-280c gen-e3asgwdanimation" data-grp-id="PlanningSlide2">
-      <div class="div-rii7 grp-280c"><span class="span-1ven grp-280c"><span class="step-dots"
-            aria-label="Step 2 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot"></span></span></span>
-      </div>
-      <div class="div-f0oy grp-280c"><span class="span-v9rd grp-280c"><br class="br-reza grp-280c"></span>
-      </div>
-      <div class="div-d4fy grp-280c"><span class="span-4kj7 grp-280c"><br class="br-olyn grp-280c"></span>
-      </div>
-      <font size="7"><span class="span-wegj">When and</span><span class="span-6d37"> How</span></font>
-    </div>
-    <div class="div-shmv div-ri8d grp-280c editable gen-7kr2gwdanimation" data-grp-id="PlanningSlide3">
-      <div class="div-ire7 grp-280c"><span class="span-v4ww grp-280c"><span class="step-dots"
-            aria-label="Step 3 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot is-active"></span></span></span>
-      </div>
-      <div class="div-z65z grp-280c"><span class="span-lboo grp-280c"><br class="br-u97a grp-280c"></span>
-      </div>
-      <div class="div-wzaa grp-280c"><span class="span-88h9 grp-280c"><br class="br-t4qu grp-280c"></span>
-      </div><span class="span-5wks">Where and What</span>
-    </div>
-    <div class="div-kqgy grp-280c">
-      <font face="Arial" class="font-2xuo grp-280c"><span class="span-bzlh grp-280c">Optimum potential
-          facilitation.</span></font>
-    </div>
-    <div class="div-v848 grp-280c gen-43nlgwdanimation"></div>
-    <gwd_animation_label_element data-label-name="start" data-label-time="0" data-label-animation-class-name="start">
-    </gwd_animation_label_element>
-  </div>
-  <div class="div-3fvu" data-group="Digital" id="Digital">
-    <div class="div-c1q6 div-4xsh div-2bjj div-g3go grp-xc74">
-      <h4 class="sites-embed-title h4-9a6g"><span class="span-erua">Glossary</span></h4>
-      <div class="sites-embed-content sites-embed-type-text div-w3jl">
-        <div class="sites-embed-content-textbox div-k48k">
-          <div dir="ltr">
-            <div class="div-3nvw"><span class="span-o9pm"><strong><a
-                    href="https://dictionary.reference.com/browse/datum?s=t" target="_blank" rel="noopener noreferrer"
-                    class="a-5d8l">Datum</a></strong>: a single piece of information</span>
-            </div>
-            <div class="div-18mg"><span class="span-kpx0"><strong><a
-                    href="https://dictionary.reference.com/browse/compile" target="_blank" rel="noopener noreferrer"
-                    class="a-xxbs">Compilation</a></strong>: to put together</span>
-            </div><span class="span-3p0o"><strong><a href="https://dictionary.reference.com/browse/rationalization?s=t"
-                  target="_blank" rel="noopener noreferrer" class="a-fxhx">Rationalization</a>:</strong>&nbsp;systematic
-              organization; the act of organizing something according to a system or a rationale</span>
-            <div class="div-aqf8"><span class="span-p1mj"><strong><a href="https://en.wikipedia.org/wiki/Generation"
-                    target="_blank" rel="noopener noreferrer" class="a-bnlq">Generation</a></strong>:&nbsp;</span><span
-                name="hotword" class="span-79ph">The</span>
-              <font size="2">&nbsp;</font>
-              <span name="hotword" class="span-anbt">formation</span>
-              <font size="2">&nbsp;</font><span name="hotword" class="span-8ji5">of</span>
-              <font size="2">&nbsp;</font><span name="hotword" class="span-oh8y">a line&nbsp;</span>
-              <span class="span-xp0k"><span name="hotword">or</span>&nbsp;
-                <span name="hotword">geometric</span>&nbsp;<span name="hotword">figure</span>&nbsp;<span
-                  name="hotword">by</span>&nbsp;<span name="hotword">the movement</span></span><span
-                class="span-fzbu">&nbsp;<span name="hotword">of</span>&nbsp;
-                <span name="hotword">a point&nbsp;</span>
-                <span name="hotword">or</span>&nbsp;<span name="hotword">line.</span></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="div-f7jk grp-xc74">T E S T I N G
-      <div class="grp-xc74 div-hr6n">W A T E R S</div>
-    </div>
-    <div class="div-jge8 grp-xc74">Digital</div>
-    <div class="div-shmv div-zjkt div-nozm grp-xc74 gen-r7x4gwdanimation div-gz07" data-grp-id="DigitalSlide1">
-      <div class="div-0fo9 grp-xc74"><span class="span-3fra grp-xc74"><span class="step-dots"
-            aria-label="Step 1 of 3"><span class="step-dot is-active"></span><span class="step-dot"></span><span
-              class="step-dot"></span></span></span>
-      </div>
-      <div class="div-whz3 grp-xc74"><span class="span-viei grp-xc74"><br class="br-zlxe grp-xc74"></span>
-      </div>
-      <div class="div-44f7 grp-xc74"><span class="span-cj09 grp-xc74"><br class="br-ddua grp-xc74"></span>
-      </div><span class="span-px4z grp-xc74">Compilation</span>
-    </div>
-    <div class="div-shmv div-i5c5 grp-xc74 gen-ov21gwdanimation" data-grp-id="DigitalSlide2">
-      <div class="div-rii7 grp-xc74"><span class="span-1ven grp-xc74"><span class="step-dots"
-            aria-label="Step 2 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot"></span></span></span>
-      </div>
-      <div class="div-f0oy grp-xc74"><span class="span-v9rd grp-xc74"><br class="br-reza grp-xc74"></span>
-      </div>
-      <div class="div-d4fy grp-xc74"><span class="span-4kj7 grp-xc74"><br class="br-olyn grp-xc74"></span>
-      </div><span class="span-csqr grp-xc74">Rationalization</span>
-    </div>
-    <div class="div-shmv div-ri8d grp-xc74 gen-ejw2gwdanimation" data-grp-id="DigitalSlide3">
-      <div class="div-ire7 grp-xc74"><span class="span-v4ww grp-xc74"><span class="step-dots"
-            aria-label="Step 3 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot is-active"></span></span></span>
-      </div>
-      <div class="div-z65z grp-xc74"><span class="span-lboo grp-xc74"><br class="br-u97a grp-xc74"></span>
-      </div>
-      <div class="div-wzaa grp-xc74"><span class="span-88h9 grp-xc74"><br class="br-t4qu grp-xc74"></span>
-      </div><span class="span-mwyn grp-xc74">Generation</span>
-    </div>
-    <div class="div-kqgy grp-xc74">
-      <font face="Arial"><span class="span-682q">Datum to detail</span></font>
-    </div>
-    <div class="div-v848 grp-xc74 gen-gpf9gwdanimation"></div>
-    <gwd_animation_label_element data-label-name="start" data-label-time="0" data-label-animation-class-name="start">
-    </gwd_animation_label_element>
-  </div>
-  <div class="div-uw3d" data-group="Ideas" id="Ideas">
-    <div class="div-c1q6 div-4xsh div-2bjj div-g3go div-s0eo grp-npzx"><span class="span-arun">Glossary</span>
-      <div><span class="span-vodx"><br></span>
-        <div><span class="span-fucq"><span class="span-rlu2">Protein</span>: The building blocks of life</span>
-        </div>
-        <div><span class="span-4q4t">Innovation: The application of new requirements,&nbsp;</span>
-        </div>
-        <div><span class="span-4q4t">inarticulate needs or existing market needs</span>
-        </div>
-        <div><span class="span-8c5a"><span class="span-q3xy">Carte blanche</span>: Unrestricted power to act at one's
-            own discretion</span>
-        </div>
-        <div><span class="span-vhfk"><span class="span-1kg9">Modus operand</span>i: Procedure, method of
-            operating</span>
-        </div>
-        <div><span class="span-9xgl"><span class="span-v5nr">Avant garde</span>: Unorthodox or daring; radical.
-            <br>
-          </span>
-          <div class="div-rtzq div-b1mo div-pzuw div-8o2t div-v4jm div-norg grp-npzx"><span
-              class="span-cawx span-gcxg span-8ruh span-ljs1 span-3oyr span-timy span-jyo2 grp-npzx"><br></span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="div-f7jk grp-npzx">T E S T I N G
-      <div class="grp-npzx div-68cl">W A T E R S</div>
-    </div>
-    <div class="div-jge8 grp-npzx">Ideas</div>
-    <div class="div-shmv div-zjkt div-nozm div-gz07 grp-npzx div-wd44 gen-3rjogwdanimation" data-grp-id="IdeasSlide1">
-      <div class="div-0fo9 grp-npzx"><span class="span-3fra grp-npzx"><span class="step-dots"
-            aria-label="Step 1 of 3"><span class="step-dot is-active"></span><span class="step-dot"></span><span
-              class="step-dot"></span></span></span>
-      </div>
-      <div class="div-whz3 grp-npzx"><span class="span-viei grp-npzx"><br class="br-zlxe grp-npzx"></span>
-      </div>
-      <div class="div-44f7 grp-npzx"><span class="span-cj09 grp-npzx"><br class="br-ddua grp-npzx"></span>
-      </div><span class="span-px4z grp-npzx">Carte blanche</span>
-    </div>
-    <div class="div-shmv div-i5c5 grp-npzx gen-u7rfgwdanimation" data-grp-id="IdeasSlide2">
-      <div class="div-rii7 grp-npzx"><span class="span-1ven grp-npzx"><span class="step-dots"
-            aria-label="Step 2 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot"></span></span></span>
-      </div>
-      <div class="div-f0oy grp-npzx"><span class="span-v9rd grp-npzx"><br class="br-reza grp-npzx"></span>
-      </div>
-      <div class="div-d4fy grp-npzx"><span class="span-4kj7 grp-npzx"><br class="br-olyn grp-npzx"></span>
-      </div><span class="span-csqr grp-npzx">Modus</span> <span class="span-7bi4">operandi</span>
-    </div>
-    <div class="div-shmv div-ri8d grp-npzx gen-soyigwdanimation" data-grp-id="IdeasSlide3">
-      <div class="div-ire7 grp-npzx"><span class="span-v4ww grp-npzx"><span class="step-dots"
-            aria-label="Step 3 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot is-active"></span></span></span>
-      </div>
-      <div class="div-z65z grp-npzx"><span class="span-lboo grp-npzx"><br class="br-u97a grp-npzx"></span>
-      </div>
-      <div class="div-wzaa grp-npzx"><span class="span-88h9 grp-npzx"><br class="br-t4qu grp-npzx"></span>
-      </div><span class="span-mwyn grp-npzx">Avant garde</span>
-    </div>
-    <div class="div-kqgy grp-npzx">
-      <font face="Arial" class="grp-npzx font-2xuo"><span class="grp-npzx span-bzlh">The protein of innovation.</span>
-      </font>
-    </div>
-    <div class="div-v848 grp-npzx gen-abehgwdanimation"></div>
-    <gwd_animation_label_element data-label-name="start" data-label-time="0" data-label-animation-class-name="start">
-    </gwd_animation_label_element>
-  </div>
-  <div class="div-rlpu" data-group="Design" id="Design">
-    <div class="div-c1q6 div-4xsh div-2bjj div-g3go div-s0eo div-zzoz grp-s5p9 editable editable">
-      <h4 class="sites-embed-title h4-vmwz"><span class="span-owda">Glossary</span></h4>
-      <div><span class="span-o3yo">by:&nbsp;</span><span class="span-vrhg">who</span><span
-          class="span-zfxd">&nbsp;</span><span class="span-te14">does</span><span class="span-1lmb">&nbsp;</span><span
-          class="span-v3lc">s<span class="span-mvre">omething</span></span><span class="span-a8f1">&nbsp;</span><span
-          class="span-eshw">or&nbsp;what&nbsp;</span><span class="span-dw9t">&nbsp;</span><span
-          class="span-r2yv">causes</span><span class="span-8soq">&nbsp;</span><span class="span-73ec">something</span>
-      </div>
-      <div><span class="span-3efn"><span class="span-mb4r"><span class="span-eofp">&nbsp;of</span><span
-              class="span-mo0o">:</span></span><span class="span-l43w"> who or what has a particular feature, aspect or
-            quality</span></span>
-      </div>
-      <div><span class="span-m5ee"><span class="span-li54">&nbsp;for:</span><span class="span-ml9f"> intended to help or
-            benefit someone/something</span></span>
-      </div>
-      <div>
-        <br>
-      </div>
-      <div class="sites-embed-content sites-embed-type-text div-c12j">
-        <div class="sites-embed-content-textbox div-ktjf">
-          <div dir="ltr">
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="div-f7jk grp-s5p9">T E S T I N G
-      <div class="grp-s5p9 div-g3kq">W A T E R S</div>
-    </div>
-    <div class="div-jge8 grp-s5p9">Design</div>
-    <div class="div-shmv div-zjkt div-nozm grp-s5p9 gen-ndzwgwdanimation div-100j" data-grp-id="DesignSlide1">
-      <div class="div-0fo9 grp-s5p9"><span class="span-3fra grp-s5p9"><span class="step-dots"
-            aria-label="Step 1 of 3"><span class="step-dot is-active"></span><span class="step-dot"></span><span
-              class="step-dot"></span></span></span>
-      </div>
-      <div class="div-whz3 grp-s5p9"><span class="span-viei grp-s5p9"><br class="br-zlxe grp-s5p9"></span>
-      </div>
-      <div class="div-44f7 grp-s5p9"><span class="span-cj09 grp-s5p9"><br class="br-ddua grp-s5p9"></span>
-      </div><span class="span-px4z grp-s5p9">Nothing</span>
-    </div>
-    <div class="div-shmv div-i5c5 grp-s5p9 gen-pjzogwdanimation" data-grp-id="DesignSlide2">
-      <div class="div-rii7 grp-s5p9"><span class="span-1ven grp-s5p9"><span class="step-dots"
-            aria-label="Step 2 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot"></span></span></span>
-      </div>
-      <div class="div-f0oy grp-s5p9"><span class="span-v9rd grp-s5p9"><br class="br-reza grp-s5p9"></span>
-      </div>
-      <div class="div-d4fy grp-s5p9"><span class="span-4kj7 grp-s5p9"><br class="br-olyn grp-s5p9"></span>
-      </div><span class="span-csqr grp-s5p9">Something</span>
-    </div>
-    <div class="div-shmv div-ri8d grp-s5p9 gen-qfb3gwdanimation" data-grp-id="DesignSlide3">
-      <div class="div-ire7 grp-s5p9"><span class="span-v4ww grp-s5p9"><span class="step-dots"
-            aria-label="Step 3 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot is-active"></span></span></span>
-      </div>
-      <div class="div-z65z grp-s5p9"><span class="span-lboo grp-s5p9"><br class="br-u97a grp-s5p9"></span>
-      </div>
-      <div class="div-wzaa grp-s5p9"><span class="span-88h9 grp-s5p9"><br class="br-t4qu grp-s5p9"></span>
-      </div><span class="span-mwyn grp-s5p9">Everything</span>
-    </div>
-    <div class="div-kqgy grp-s5p9">
-      <font face="Arial"><span class="span-jtz3">The <strong><em>by</em></strong>, <strong><em>of </em></strong>and
-          <strong><em>for</em></strong> of anything related to architecture.</span></font>
-    </div>
-    <div class="div-v848 grp-s5p9 gen-mfnigwdanimation"></div>
-    <gwd_animation_label_element data-label-name="start" data-label-time="0" data-label-animation-class-name="start">
-    </gwd_animation_label_element>
-  </div>
-  <div class="div-2h1y" data-group="Revitalization" id="Revitalize">
-    <div class="div-c1q6 div-4xsh div-2bjj div-g3go div-s0eo div-zzoz div-c1ci grp-jus4 editable">
-      <h4 class="sites-embed-title h4-trd3"><span class="span-4z5e">Glossary</span></h4>
-      <div class="sites-embed-content sites-embed-type-text div-c6fx">
-        <div class="sites-embed-content-textbox div-uzpf">
-          <div dir="ltr"><span class="span-sku0"><a href="https://en.wikipedia.org/wiki/Lateral_thinking"
-                target="_blank" rel="noopener noreferrer"><strong>Lateral thinking</strong></a></span><span
-              class="span-j60x">&nbsp;is solving problems through a creative</span><span
-              class="span-8ue3">&nbsp;approach, using&nbsp;</span>reasoning
-            <span class="span-d7i0">&nbsp;that is not immediately obvious and involving ideas that may not be obtainable
-              by using only traditional step-by-step&nbsp;</span>logic.
-            <div class="div-ki87"><span class="span-8me1"><a href="https://en.wikipedia.org/wiki/Renovation"
-                  target="_blank" rel="noopener noreferrer"><strong>Renovation</strong></a></span><span
-                class="span-wstv">&nbsp;(also called&nbsp;</span><span class="span-xjwl"><a
-                  href="https://en.wikipedia.org/wiki/Remodeling_(disambiguation)" target="_blank"
-                  rel="noopener noreferrer">remodeling</a></span>
-              <span class="span-m3qi">) is the process of improving a structure</span>
-            </div>
-            <div class="div-h24h"><span class="span-bve2"><span class="span-sjz9"><a
-                    href="https://dictionary.reference.com/browse/revitalization?s=t" target="_blank"
-                    rel="noopener noreferrer"><strong>Revitalization</strong></a>:&nbsp;</span><span name="hotword"
-                  class="span-0bsf">to</span>
-                <span class="span-9sfx">&nbsp;</span><span name="hotword" class="span-bwky">give new&nbsp;</span><span
-                  name="hotword" class="span-dfou">life</span><span class="span-wmg9">&nbsp;</span><span name="hotword"
-                  class="span-91sw">to</span></span>
-            </div>
-            <div class="div-ndsp">
-              <div><span class="span-us7t"><span class="span-6fky"><a
-                      href="https://dictionary.reference.com/browse/emphasize" target="_blank"
-                      rel="noopener noreferrer"><strong>Empathize</strong></a>:&nbsp;</span><span class="span-p963">to
-                    understand another's perspective</span></span>
-              </div>
-              <div><span class="span-p43h"><span class="span-pvin"><a
-                      href="https://dictionary.reference.com/browse/customize?s=t" target="_blank"
-                      rel="noopener noreferrer"><strong>Customize</strong></a>:&nbsp;</span><span name="hotword"
-                    class="span-qeqb">to&nbsp;</span>
-                  <span class="span-a82e">make or alter to individual or personal specifications</span>
-                </span>
-              </div>
-              <div><span class="span-z07r">
-                  <font><span name="hotword" class="span-tjqs"><a
-                        href="https://dictionary.reference.com/browse/realize?s=t" target="_blank"
-                        rel="noopener noreferrer"><strong>Realize</strong></a>: to&nbsp;</span>
-                  </font><span class="span-9pu0">make real or concrete</span>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="div-f7jk grp-jus4">T E S T I N G
-      <div class="grp-jus4 div-s5ko">W A T E R S</div>
-    </div>
-    <div class="div-jge8 grp-jus4">Revitalization</div>
-    <div class="div-shmv div-zjkt div-nozm div-gz07 div-wd44 grp-jus4 gen-p1argwdanimation div-0udb"
-      data-grp-id="RevitalizationSlide1">
-      <div class="div-0fo9 grp-jus4"><span class="span-3fra grp-jus4"><span class="step-dots"
-            aria-label="Step 1 of 3"><span class="step-dot is-active"></span><span class="step-dot"></span><span
-              class="step-dot"></span></span></span>
-      </div>
-      <div class="div-whz3 grp-jus4"><span class="span-viei grp-jus4"><br class="br-zlxe grp-jus4"></span>
-      </div>
-      <div class="div-44f7 grp-jus4"><span class="span-cj09 grp-jus4"><br class="br-ddua grp-jus4"></span>
-      </div><span class="span-px4z grp-jus4">Empathize</span>
-    </div>
-    <div class="div-shmv div-i5c5 grp-jus4 gen-pm5igwdanimation" data-grp-id="RevitalizationSlide2">
-      <div class="div-rii7 grp-jus4"><span class="span-1ven grp-jus4"><span class="step-dots"
-            aria-label="Step 2 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot"></span></span></span>
-      </div>
-      <div class="div-f0oy grp-jus4"><span class="span-v9rd grp-jus4"><br class="br-reza grp-jus4"></span>
-      </div>
-      <div class="div-d4fy grp-jus4"><span class="span-4kj7 grp-jus4"><br class="br-olyn grp-jus4"></span>
-      </div>
-      <font size="7">Customize</font>
-    </div>
-    <div class="div-shmv div-ri8d grp-jus4 gen-ziswgwdanimation" data-grp-id="RevitalizationSlide3">
-      <div class="div-ire7 grp-jus4"><span class="span-v4ww grp-jus4"><span class="step-dots"
-            aria-label="Step 3 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot is-active"></span></span></span>
-      </div>
-      <div class="div-z65z grp-jus4"><span class="span-lboo grp-jus4"><br class="br-u97a grp-jus4"></span>
-      </div>
-      <div class="div-wzaa grp-jus4"><span class="span-88h9 grp-jus4"><br class="br-t4qu grp-jus4"></span>
-      </div><span class="span-mwyn grp-jus4">Realize</span>
-    </div>
-    <div class="div-kqgy grp-jus4">
-      <font face="Arial" class="font-2xuo grp-jus4"><span class="span-bzlh grp-jus4">Lateral thinking in renovation,
-          reinvention and reuse.</span></font>
-    </div>
-    <div class="div-v848 grp-jus4 gen-vcfhgwdanimation"></div>
-    <gwd_animation_label_element data-label-name="start" data-label-time="0" data-label-animation-class-name="start">
-    </gwd_animation_label_element>
-  </div>
-  <div class="div-u89t" data-group="Interiors" id="Interiors">
-    <div class="div-c1q6 div-4xsh div-2bjj div-g3go div-s0eo div-zzoz div-c1ci div-rxev grp-f32h">
-      <h4 class="sites-embed-title h4-tsdz">Glossary</h4>
-      <div class="sites-embed-content sites-embed-type-text div-9pud">
-        <div class="sites-embed-content-textbox div-c1v4">
-          <div dir="ltr">
-            <div class="div-eaq3"><span class="span-plet"><strong><a
-                    href="https://dictionary.reference.com/browse/establish" target="_blank"
-                    rel="noopener noreferrer">Establish</a></strong>: use as a basis for</span>
-            </div>
-            <font class="font-vj5o"><strong><a href="https://dictionary.reference.com/browse/embellish?s=t"
-                  target="_blank" rel="noopener noreferrer">Embellish</a></strong></font><span
-              class="span-ycla">:&nbsp;</span><span class="span-3leb">to improve or beautify by adding detail or
-              ornament</span>
-            <div class="div-hpid"><span class="span-o7jg"><strong><a
-                    href="https://dictionary.reference.com/browse/furnish?s=t" target="_blank"
-                    rel="noopener noreferrer">Furnish</a></strong>: to equip with what is necessary</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="div-f7jk grp-f32h">T E S T I N G
-      <div class="grp-f32h div-j890">W A T E R S</div>
-    </div>
-    <div class="div-jge8 grp-f32h">Interiors</div>
-    <div class="div-shmv div-zjkt div-nozm div-gz07 div-wd44 grp-f32h gen-4r64gwdanimation div-zgf3"
-      data-grp-id="InteriorsSlide1">
-      <div class="div-0fo9 grp-f32h"><span class="span-3fra grp-f32h"><span class="step-dots"
-            aria-label="Step 1 of 3"><span class="step-dot is-active"></span><span class="step-dot"></span><span
-              class="step-dot"></span></span></span>
-      </div>
-      <div class="div-whz3 grp-f32h"><span class="span-viei grp-f32h"><br class="br-zlxe grp-f32h"></span>
-      </div>
-      <div class="div-44f7 grp-f32h"><span class="span-cj09 grp-f32h"><br class="br-ddua grp-f32h"></span>
-      </div><span class="span-px4z grp-f32h">Establish</span>
-    </div>
-    <div class="div-shmv div-i5c5 grp-f32h gen-8uffgwdanimation" data-grp-id="InteriorsSlide2">
-      <div class="div-rii7 grp-f32h"><span class="span-1ven grp-f32h"><span class="step-dots"
-            aria-label="Step 2 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot"></span></span></span>
-      </div>
-      <div class="div-f0oy grp-f32h"><span class="span-v9rd grp-f32h"><br class="br-reza grp-f32h"></span>
-      </div>
-      <div class="div-d4fy grp-f32h"><span class="span-4kj7 grp-f32h"><br class="br-olyn grp-f32h"></span>
-      </div>
-      <font size="7">Embellish</font>
-    </div>
-    <div class="div-shmv div-ri8d grp-f32h gen-sousgwdanimation" data-grp-id="InteriorsSlide3">
-      <div class="div-ire7 grp-f32h"><span class="span-v4ww grp-f32h"><span class="step-dots"
-            aria-label="Step 3 of 3"><span class="step-dot is-active"></span><span
-              class="step-dot is-active"></span><span class="step-dot is-active"></span></span></span>
-      </div>
-      <div class="div-z65z grp-f32h"><span class="span-lboo grp-f32h"><br class="br-u97a grp-f32h"></span>
-      </div>
-      <div class="div-wzaa grp-f32h"><span class="span-88h9 grp-f32h"><br class="br-t4qu grp-f32h"></span>
-      </div><span class="span-mwyn grp-f32h">Furnish</span>
-    </div>
-    <div class="div-kqgy grp-f32h">
-      <font face="Arial" class="font-2xuo grp-f32h"><span class="span-bzlh grp-f32h">Confined frame of reference.</span>
-      </font>
-      <div>
-        <font face="Arial" class="font-2xuo grp-f32h"><span class="span-bzlh grp-f32h">Design relativity.</span></font>
-      </div>
-    </div>
-    <div class="div-v848 grp-f32h gen-yxougwdanimation"></div>
-    <gwd_animation_label_element data-label-name="start" data-label-time="0" data-label-animation-class-name="start">
-    </gwd_animation_label_element>
-  </div>
+  <div id="discipline-panels"></div>
   <div class="div-4ouo" data-group="logoTWA" id="twaLogo">
     <canvas data-shape="bezierpath" width="61" height="125" class="canvas-zc2z grp-yhwd"
       anchors="[[[60.17,1.58,0],[60.33,1.62,0],[60.33,1.62,0]],[[59.92,123.71,0],[59.92,123.71,0],[59.92,123.71,0]],[[51.83,114.92,0],[51.83,114.92,0],[51.83,114.92,0]],[[52.04,11.38,0],[52.04,11.38,0],[52.04,11.38,0]],[[1.5,11.29,0],[1.5,11.29,0],[1.5,11.29,0]],[[1.63,1.5,0],[1.63,1.5,0],[1.63,1.5,0]]]"
@@ -856,70 +133,13 @@
       anchors="[[[71.29,2.21,0],[71.29,1.5,0],[71.29,1.5,0]],[[141.5,71.08,0],[141.5,71.08,0],[141.5,71.08,0]],[[1.5,70.75,0],[1.5,70.75,0],[1.5,70.75,0]]]"
       closed="" stroke-width="3" stroke-color="[0,0,0,1]" fill-color="[0.2,0.2,0.2,0.3]" geom-type="5"></canvas>
   </div>
-  <div class="div-7t3h editable" data-group="rolloverArchitecture" id="rolloverArchitecture">
-    <div class="div-smax grp-lbg6 editable">&nbsp; &nbsp;Aspiration Realization</div>
-    <div class="div-k854 grp-lbg6"><span class="span-euo9 grp-lbg6">&nbsp;<span
-          class="span-5s7h grp-lbg6"></span></span>
-    </div>
-  </div>
-  <div class="div-yvc7" data-group="rolloverInteriors" id="rolloverInteriors">
-    <div class="grp-vthc div-g59d">&nbsp; &nbsp;Beyond, but within</div>
-    <div class="div-k854 grp-vthc"><span class="span-euo9 grp-vthc">&nbsp;<span
-          class="span-5s7h grp-vthc"></span></span>
-    </div>
-  </div>
-  <div class="div-gl3h" data-group="rolloverRevitalization" id="rolloverRevitalization">
-    <div class="div-smax editable div-knml grp-jxjw">&nbsp; &nbsp;Wind of change</div>
-    <div class="div-k854 grp-jxjw"><span class="span-euo9 grp-jxjw">&nbsp;<span
-          class="span-5s7h grp-jxjw"></span></span>
-    </div>
-  </div>
-  <div class="div-x02u" data-group="rolloverDesign" id="rolloverDesign">
-    <div class="div-smax editable div-o303 grp-junw">&nbsp; &nbsp;Rabbit out of a hat</div>
-    <div class="div-k854 grp-junw"><span class="span-euo9 grp-junw">&nbsp;<span
-          class="span-5s7h grp-junw"></span></span>
-    </div>
-  </div>
-  <div class="div-n0vh" data-group="rolloverIdeas" id="rolloverIdeas" style="">
-    <div class="div-smax editable div-2z0d grp-m07d">&nbsp;<span class="span-xr4i">Thought behind the dot</span>
-    </div>
-    <div class="div-k854 grp-m07d"><span class="span-euo9 grp-m07d">&nbsp;<span
-          class="span-5s7h grp-m07d"></span></span>
-    </div>
-  </div>
-  <div class="div-b6sa" data-group="rolloverDigital" id="rolloverDigital" style="">
-    <div class="div-smax editable div-7n7i grp-shci">&nbsp; &nbsp;Forfeit intelligence</div>
-    <div class="div-k854 grp-shci"><span class="span-euo9 grp-shci">&nbsp;<span
-          class="span-5s7h grp-shci"></span></span>
-    </div>
-  </div>
-  <div class="div-1g5p" data-group="rolloverAlternate" id="rolloverAlternate">
-    <div class="div-smax editable div-5ew0 grp-h31r">&nbsp; &nbsp;Buck the trend</div>
-    <div class="div-7b4l div-k854 grp-h31r editable editable"><span class="span-kml5 span-euo9 grp-h31r">&nbsp;<span
-          class="span-tnj0"></span></span>
-    </div>
-  </div>
-  <div class="div-0x16" data-group="rolloverPlanning" id="rolloverPlanning">
-    <div class="div-smax editable div-53wk grp-14yy">&nbsp; &nbsp;So far, so good</div>
-    <div class="div-k854 grp-14yy"><span class="span-euo9 grp-14yy">&nbsp;<span
-          class="grp-14yy span-5s7h"></span></span>
-    </div>
-  </div>
-  <div class="div-1tn1" data-group="rolloverLandscape" id="rolloverLandscape">
-    <div class="div-smax editable div-lo4c grp-jtlm">&nbsp; &nbsp;Curb flora freedom</div>
-    <div class="div-k854 grp-jtlm"><span class="span-euo9 grp-jtlm">&nbsp;<span
-          class="span-5s7h grp-jtlm"></span></span>
-    </div>
-  </div>
+  <div id="discipline-rollovers"></div>
   <div class="div-3rku" data-group="rolloverTWAlogo" id="rolloverTWAlogo">
     <div class="grp-vefc div-ogi2">
       <div class="div-ft4w"><span class="span-i3yk">CLICK FOR START SCREEN</span>
       </div>
     </div>
   </div>
-  <gwd_animation_pause_element></gwd_animation_pause_element>
-  <gwd_animation_label_element data-label-name="start" data-label-time="0" data-label-animation-class-name="start">
-  </gwd_animation_label_element>
   <div class="div-65t9" data-group="TestingWaters" id="TestingWaters">
     <div class="grp-lsb0 div-12ab"><span class="span-1ui3">T E S T I N G</span>
       <div><span class="span-hqfe">W A T E R S</span>
@@ -999,16 +219,14 @@
         anchors="[[[33.75,4.4,0],[33.75,4.4,0],[33.75,4.4,0]],[[1.5,1.5,0],[1.5,1.5,0],[1.5,1.5,0]]]" stroke-width="3"
         stroke-color="[0,0,0,1]" fill-color="[0,0,0,1]" geom-type="5"></canvas>
     </div>
-    <gwd_animation_label_element data-label-name="start" data-label-time="0" data-label-animation-class-name="start">
-    </gwd_animation_label_element>
     <div class="grp-lsb0 div-awnb gen-u62igwdanimation div-ij6l" data-grp-id="codeLine1">
       <div class="div-keyq"><span class="span-9538">&nbsp;1 0 0 1 0 0 1 0 0 0</span>&nbsp;</div>
     </div>
-    <div class="div-awnb grp-lsb0 div-avrg gen-qgeggwdanimation editable" data-grp-id="codeLine3">
+    <div class="div-awnb grp-lsb0 div-avrg gen-qgeggwdanimation" data-grp-id="codeLine3">
       <div class="grp-lsb0 div-gen9"><span class="span-3b76">&nbsp;1 1 1 0 0 1 1 0 1 1&nbsp;</span>
       </div>
     </div>
-    <div class="div-awnb grp-lsb0 div-4hjk gen-3i89gwdanimation editable" data-grp-id="codeLine2">
+    <div class="div-awnb grp-lsb0 div-4hjk gen-3i89gwdanimation" data-grp-id="codeLine2">
       <div class="grp-lsb0 div-e6dm"><span class="span-a0vl">&nbsp;1 0 1 1 0 1 1 0 0 1</span>&nbsp;</div>
     </div>
     <div class="div-awnb grp-lsb0 div-jdq0 gen-31tjgwdanimation" data-grp-id="codeLine4">
@@ -1021,7 +239,7 @@
     <div class="div-awnb grp-lsb0 div-yrv2 gen-q9qdgwdanimation" data-grp-id="codeLine6">
       <div class="grp-lsb0 div-7af2"><span class="span-bzvw">&nbsp;1 0 1 0 0 1 1 1 0 1</span>&nbsp;</div>
     </div>
-    <div class="grp-lsb0 div-owtv editable"><span class="span-pirt grp-lsb0">+</span>
+    <div class="grp-lsb0 div-owtv"><span class="span-pirt grp-lsb0">+</span>
     </div>
     <div class="grp-lsb0 div-0wqv div-oyj7"><span class="span-zkb2">C</span>
     </div>
@@ -1086,7 +304,7 @@
       <canvas data-shape="bezierpath" width="433" height="6" class="canvas-850y grp-6sfa"
         anchors="[[[2.5,1.5,0],[2.5,2.5,0],[2.5,3.5,0]],[[430.5,3.5,0],[430.5,3.5,0],[430.5,3.5,0]]]" stroke-width="5"
         stroke-color="[1,1,1,1]" fill-color="null" geom-type="5"></canvas>
-      <div class="div-vbtr editable grp-6sfa">
+      <div class="div-vbtr grp-6sfa">
         <div class="div-bzji grp-6sfa"><span class="span-84qh grp-6sfa"><span class="span-1e5k grp-6sfa">F</span>or
             <span class="span-3m9l grp-6sfa">E</span>verything <span class="span-2ubk grp-6sfa">A R</span>eason</span>
         </div>
