@@ -66,6 +66,7 @@
     kb: null,
     kbPromise: null,
     isOpen: false,
+    activeDiscipline: "",
     tier2Endpoint: ""
   };
 
@@ -157,6 +158,11 @@
       }
     }
 
+    if (state.activeDiscipline && entry.discipline &&
+        entry.discipline.toLowerCase() === state.activeDiscipline.toLowerCase()) {
+      score += 1.5;
+    }
+
     return score;
   }
 
@@ -189,7 +195,8 @@
       matched: true,
       wantsMedia,
       score: best.score,
-      entry: best.entry
+      entry: best.entry,
+      related: ranked.slice(1, 3).filter((r) => r.score >= 2.5).map((r) => r.entry)
     };
   }
 
@@ -488,7 +495,7 @@
         return;
       }
 
-      const { entry, wantsMedia } = result;
+      const { entry, wantsMedia, related } = result;
       const sections = Array.isArray(entry.sections) ? entry.sections : [];
       const mediaItems = getMediaItems(entry);
       const bodyHtml = entry.body
@@ -512,6 +519,17 @@
         actions.appendChild(mediaBtn);
 
         openGallery(entry, 0);
+      }
+
+      if (Array.isArray(related) && related.length > 0) {
+        related.forEach((rel) => {
+          const relBtn = document.createElement("button");
+          relBtn.type = "button";
+          relBtn.className = "tw-action-btn";
+          relBtn.textContent = rel.title;
+          relBtn.addEventListener("click", () => handleQuery(rel.title));
+          actions.appendChild(relBtn);
+        });
       }
 
       ui.messages.appendChild(el);
@@ -649,6 +667,7 @@
 
     function applyContext(discipline) {
       const clean = discipline ? String(discipline).trim() : "";
+      state.activeDiscipline = clean;
       if (ui.mailtoLink) {
         const subject = clean
           ? `Testing Waters — ${clean} Inquiry`

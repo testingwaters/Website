@@ -150,7 +150,7 @@ function parseTopicsFromMarkdown(filePath) {
     for (const line of block.lines) {
       if (inMetaHeader) {
         if (!line.trim()) continue;
-        const kv = line.match(/^(Summary|Tags|MediaFolder|HeroImage|Id)\s*:\s*(.*)$/i);
+        const kv = line.match(/^(Summary|Tags|MediaFolder|HeroImage|Id|Discipline)\s*:\s*(.*)$/i);
         if (kv) {
           meta[kv[1].toLowerCase()] = kv[2].trim();
           continue;
@@ -177,6 +177,7 @@ function parseTopicsFromMarkdown(filePath) {
     return {
       id: meta.id || slugify(block.title),
       title: block.title,
+      discipline: meta.discipline || "",
       heroImage: meta.heroimage || "",
       mediaFolder,
       media: collectMediaFiles(mediaFolder),

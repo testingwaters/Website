@@ -13,7 +13,7 @@
 
 ## Knowledge & Structured Data
 
-- [Studio Q&A Knowledge Base](https://www.testingwaters.net/knowledge/studio.md): Full client-facing Q&A covering process, timelines, fee structure, plot sizes, site visits, approvals, and deliverables.
+- [Studio Q&A Knowledge Base](https://www.testingwaters.net/knowledge/questions/studio.md): Full client-facing Q&A covering process, timelines, fee structure, plot sizes, site visits, approvals, and deliverables.
 - [Structured Studio KB (JSON)](https://www.testingwaters.net/data/studio-kb.json): Machine-readable index of studio Q&As, keywords, and media references.
 
 ## Contact
