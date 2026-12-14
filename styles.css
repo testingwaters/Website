@@ -5659,6 +5659,10 @@ body {
   margin-bottom: 0;
 }
 
+[data-group="Architecture"] .panel-guide-box--arch .client-guide,
+[data-group="Architecture"] .panel-guide-box--arch .client-guide *,
+.panel-guide-box .client-guide,
+.panel-guide-box .client-guide *,
 .client-guide,
 .client-guide * {
   font-size: 15px !important;
@@ -5686,6 +5690,8 @@ body {
   margin-top: 8px;
 }
 
+[data-group="Architecture"] .panel-guide-box--arch .client-guide-discuss-btn,
+.panel-guide-box .client-guide-discuss-btn,
 .client-guide-discuss-btn {
   padding: 0;
   border: none;
