@@ -1,7 +1,6 @@
 # Street Pavement Tracks & Street Furniture Modules
 Discipline: Architecture, Ideas, Planning
 Tags: urban design, urban design competition, competition, street tracks, street furniture, street smart, emergency track, pavement, sidewalk, footpath, drain track, footway track, cycle track, tree track, modular, accessibility, differently abled, project, photos, images, gallery, architecture, ideas, planning
-MediaFolder: media/projects/street-tracks-furniture
 
 Submission for an Urban Design Competition proposing reorganized street pavement tracks and stackable street furniture modules to enable emergency vehicles and improve accessibility.
 

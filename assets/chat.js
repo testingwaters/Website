@@ -7,9 +7,13 @@
     "how", "i", "in", "is", "it", "me", "my", "of", "on", "or", "tell", "that",
     "the", "to", "us", "we", "what", "when", "where", "which", "who", "why", "with", "you"
   ]);
+  const DOC_INTENT_WORDS = new Set([
+    "drawing", "drawings", "pdf", "pdfs", "plan", "plans", "sheet", "sheets", "document", "documents"
+  ]);
   const MEDIA_INTENT_WORDS = new Set([
     "photo", "photos", "image", "images", "picture", "pictures", "media",
-    "gallery", "portfolio", "example", "examples", "render", "renders", "drawing", "drawings", "video"
+    "gallery", "portfolio", "example", "examples", "render", "renders", "video",
+    ...DOC_INTENT_WORDS
   ]);
 
   const QUICK_PROMPTS = [
@@ -198,7 +202,8 @@
 
   function routeQuery(rawQuery, kb) {
     const tokens = tokenize(rawQuery);
-    const wantsMedia = tokens.some((t) => MEDIA_INTENT_WORDS.has(t));
+    const wantsDocs = tokens.some((t) => DOC_INTENT_WORDS.has(t));
+    const wantsMedia = wantsDocs || tokens.some((t) => MEDIA_INTENT_WORDS.has(t));
     const requestedDiscipline = detectDisciplineFilter(rawQuery);
     const entries = (kb && Array.isArray(kb.entries)) ? kb.entries : [];
 
@@ -215,6 +220,7 @@
         tier: 1,
         matched: false,
         wantsMedia,
+        wantsDocs,
         requestedDiscipline,
         entry: null,
         topContext: ranked.slice(0, 3).map((r) => r.entry),
@@ -226,11 +232,16 @@
       tier: 1,
       matched: true,
       wantsMedia,
+      wantsDocs,
       requestedDiscipline,
       score: best.score,
       entry: best.entry,
       related: ranked.slice(1, 3).filter((r) => r.score >= 2.5).map((r) => r.entry)
     };
+  }
+
+  function isDrawingOrDoc(item) {
+    return Boolean(item && (item.type === "document" || /\/drawings\//i.test(item.path || "")));
   }
 
   function getMediaItems(entry) {
@@ -428,10 +439,14 @@
         ui.galleryStage.insertBefore(video, ui.galleryNext);
       } else if (item.type === "document") {
         const card = document.createElement("div");
-        card.className = "tw-gallery-doc-card";
+        card.className = "tw-gallery-doc-card tw-gallery-doc-card--pdf";
+        const label = item.caption || item.name || "Document";
         card.innerHTML = `
-          <div>${escapeHtml(item.caption || item.name || "Document")}</div>
-          <a class="tw-gallery-doc-link" href="${escapeHtml(item.path)}" target="_blank" rel="noopener noreferrer">Open Document</a>
+          <iframe class="tw-gallery-pdf" src="${escapeHtml(item.path)}#view=FitH" title="${escapeHtml(label)}"></iframe>
+          <div class="tw-gallery-doc-bar">
+            <span class="tw-gallery-doc-name">${escapeHtml(label)}</span>
+            <a class="tw-gallery-doc-link" href="${escapeHtml(item.path)}" target="_blank" rel="noopener noreferrer">Open PDF &#8599;</a>
+          </div>
         `;
         ui.galleryStage.insertBefore(card, ui.galleryNext);
       } else {
@@ -456,10 +471,14 @@
       });
     }
 
-    function openGallery(entry, startIndex = 0) {
-      const items = getMediaItems(entry);
+    function openGallery(entry, startIndex = 0, customItems = null, customTitle = "") {
+      const allItems = getMediaItems(entry);
+      const visualItems = allItems.filter((m) => !isDrawingOrDoc(m));
+      const items = Array.isArray(customItems)
+        ? customItems
+        : (visualItems.length ? visualItems : allItems);
       if (!items.length) return;
-      galleryState.title = entry.title || "Testing Waters Media";
+      galleryState.title = customTitle || entry.title || "Testing Waters Media";
       galleryState.items = items;
       galleryState.index = Math.max(0, Math.min(startIndex, items.length - 1));
 
@@ -472,7 +491,10 @@
         if (item.type === "video") {
           thumb.innerHTML = `<video src="${escapeHtml(item.path)}" preload="metadata" muted></video>`;
         } else if (item.type === "document") {
-          thumb.textContent = "PDF";
+          const shortName = (item.name || "PDF").replace(/\.pdf$/i, "");
+          thumb.classList.add("tw-gallery-thumb--doc");
+          thumb.title = item.caption || item.name || "PDF";
+          thumb.textContent = shortName.length > 10 ? shortName.slice(0, 9) + "…" : shortName;
         } else {
           thumb.innerHTML = `<img src="${escapeHtml(item.path)}" loading="lazy" alt="" />`;
         }
@@ -528,9 +550,11 @@
         return;
       }
 
-      const { entry, wantsMedia, related } = result;
+      const { entry, wantsMedia, wantsDocs, related } = result;
       const sections = Array.isArray(entry.sections) ? entry.sections : [];
       const mediaItems = getMediaItems(entry);
+      const visualItems = mediaItems.filter((m) => !isDrawingOrDoc(m));
+      const drawingItems = mediaItems.filter((m) => isDrawingOrDoc(m));
       const bodyHtml = entry.body
         ? renderSectionContent(entry.body)
         : (entry.summary ? `<p class="tw-msg-summary">${escapeHtml(entry.summary)}</p>` : "") +
@@ -584,16 +608,33 @@
         }
       }
 
-      if (mediaItems.length > 0) {
+      if (visualItems.length > 0) {
         const mediaBtn = document.createElement("button");
         mediaBtn.type = "button";
         mediaBtn.className = "tw-action-btn";
-        mediaBtn.textContent = `Open Media Gallery (${mediaItems.length})`;
-        mediaBtn.addEventListener("click", () => openGallery(entry, 0));
+        mediaBtn.textContent = `Open Media Gallery (${visualItems.length})`;
+        mediaBtn.addEventListener("click", () => openGallery(entry, 0, visualItems));
         actions.appendChild(mediaBtn);
+      }
 
-        if (wantsMedia) {
-          openGallery(entry, 0);
+      if (drawingItems.length > 0) {
+        const docsBtn = document.createElement("button");
+        docsBtn.type = "button";
+        docsBtn.className = "tw-action-btn";
+        docsBtn.textContent = `Drawings & PDFs (${drawingItems.length})`;
+        docsBtn.addEventListener("click", () =>
+          openGallery(entry, 0, drawingItems, `${entry.title} — Drawings & PDFs`)
+        );
+        actions.appendChild(docsBtn);
+      }
+
+      if (wantsMedia) {
+        if (wantsDocs && drawingItems.length > 0) {
+          openGallery(entry, 0, drawingItems, `${entry.title} — Drawings & PDFs`);
+        } else if (visualItems.length > 0) {
+          openGallery(entry, 0, visualItems);
+        } else if (drawingItems.length > 0) {
+          openGallery(entry, 0, drawingItems, `${entry.title} — Drawings & PDFs`);
         }
       }
 

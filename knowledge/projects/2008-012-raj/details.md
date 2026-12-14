@@ -1,7 +1,6 @@
 # Anumitha & Rajaram Residence (2008-012-RAJ)
 Discipline: Alternate, Architecture
 Tags: anumitha, rajaram, residence, house, home, villa, cseb, compressed stabilized earth blocks, earth, mud, filler slab, filler slabs, athangudi, encaustic, floor tiles, sustainable, low-carbon, alternate, alternative, architecture, 2008-012-raj, photos, images, gallery
-MediaFolder: media/projects/2008-012-raj
 
 Residence designed for **Anumitha and Rajaram** (2008), combining alternative low-carbon construction systems with passive climate sensitivity.
 

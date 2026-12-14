@@ -163,7 +163,10 @@ function parseTopicsFromMarkdown(filePath) {
     const tags = meta.tags
       ? meta.tags.split(",").map((t) => t.trim()).filter(Boolean)
       : [];
-    const mediaFolder = meta.mediafolder || "";
+    const defaultMediaFolder = source.startsWith("knowledge/projects/")
+      ? path.posix.dirname(source)
+      : "";
+    const mediaFolder = meta.mediafolder || defaultMediaFolder;
     const sections = parseSubSections(bodyLines);
     const body = bodyLines.filter((l) => l.trim() !== "---").join("\n").trim();
 

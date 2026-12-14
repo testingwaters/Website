@@ -1,7 +1,6 @@
 # Dinesh AR Residence (2007-001-DIN)
 Discipline: Architecture
 Tags: 2007-001-din, din, dinesh, dinesh ar, sculptural, residence, house, project, photos, images, gallery, architecture, rendering
-MediaFolder: media/projects/2007-001-din
 
 Sculptural residence designed for Dinesh AR (2007).
 

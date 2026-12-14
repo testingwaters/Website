@@ -1,7 +1,6 @@
 # School Campus Design Proposal (2006-001-WRL)
 Discipline: Architecture
 Tags: 2006-001-wrl, wrl, school, campus, school campus, master planning, proposal, design proposal, project, photos, images, gallery, architecture
-MediaFolder: media/projects/2006-001-wrl
 
 Design proposal for a school campus (2006).
 
