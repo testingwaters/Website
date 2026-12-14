@@ -638,6 +638,17 @@
         }
       }
 
+      if (Array.isArray(result.recommendedProjects) && result.recommendedProjects.length > 0) {
+        result.recommendedProjects.forEach((proj) => {
+          const pBtn = document.createElement("button");
+          pBtn.type = "button";
+          pBtn.className = "tw-action-btn";
+          pBtn.textContent = proj.title;
+          pBtn.addEventListener("click", () => openGallery(proj, 0));
+          actions.appendChild(pBtn);
+        });
+      }
+
       if (Array.isArray(related) && related.length > 0) {
         related.forEach((rel) => {
           const relBtn = document.createElement("button");
@@ -655,22 +666,46 @@
 
     async function tryTier2Fallback(query, kb, topContext) {
       if (!state.tier2Endpoint) return null;
+      const entries = (kb && Array.isArray(kb.entries)) ? kb.entries : [];
+      const projects = entries
+        .filter((e) => (e.source || "").startsWith("knowledge/projects/"))
+        .map((e) => ({
+          id: e.id,
+          title: e.title,
+          discipline: e.discipline || "",
+          tags: Array.isArray(e.tags) ? e.tags.slice(0, 12) : [],
+          summary: (e.body || e.summary || "").slice(0, 280)
+        }));
+
       const res = await fetch(state.tier2Endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           query,
+          activeDiscipline: state.activeDiscipline,
           studio: kb.studio || {},
-          context: (topContext || []).map((e) => ({ title: e.title, body: e.body || e.summary }))
+          context: (topContext || []).slice(0, 5).map((e) => ({
+            title: e.title,
+            discipline: e.discipline || "",
+            body: e.body || e.summary || ""
+          })),
+          projects
         })
       });
       if (!res.ok) return null;
       const data = await res.json();
       if (!data || !data.answer) return null;
+
+      const projectIds = Array.isArray(data.projectIds) ? data.projectIds : [];
+      const recommendedProjects = projectIds
+        .map((id) => entries.find((e) => e.id === id))
+        .filter(Boolean);
+
       return {
         tier: 2,
         matched: true,
         wantsMedia: false,
+        recommendedProjects,
         entry: {
           title: data.title || "Testing Waters — Studio Guide",
           body: data.answer,
@@ -684,15 +719,27 @@
       if (!query) return;
       appendUserMessage(query);
 
+      let thinkingEl = null;
       try {
         const kb = await loadKB();
         let result = routeQuery(query, kb);
-        if (!result.matched && state.tier2Endpoint) {
-          const tier2 = await tryTier2Fallback(query, kb, result.topContext);
-          if (tier2) result = tier2;
+        const shouldUseTier2 = state.tier2Endpoint && (!result.matched || result.score < 5);
+        if (shouldUseTier2) {
+          thinkingEl = document.createElement("div");
+          thinkingEl.className = "tw-msg tw-msg--bot";
+          thinkingEl.textContent = "Thinking…";
+          ui.messages.appendChild(thinkingEl);
+          scrollToBottom();
+          try {
+            const tier2 = await tryTier2Fallback(query, kb, result.topContext);
+            if (tier2) result = tier2;
+          } catch (_) {}
+          if (thinkingEl && thinkingEl.parentNode) thinkingEl.remove();
+          thinkingEl = null;
         }
         appendBotResult(result);
       } catch (err) {
+        if (thinkingEl && thinkingEl.parentNode) thinkingEl.remove();
         const errEl = document.createElement("div");
         errEl.className = "tw-msg tw-msg--bot";
         errEl.textContent = "Unable to load studio knowledge base right now. Please try again.";
@@ -875,6 +922,11 @@
         setOpen(false);
       }
     }, true);
+
+    const tier2Meta = document.querySelector('meta[name="tw-tier2-endpoint"]');
+    if (tier2Meta && tier2Meta.content) {
+      state.tier2Endpoint = tier2Meta.content.trim();
+    }
 
     window.TestingWatersChat = {
       open: (opts) => setOpen(true, opts),

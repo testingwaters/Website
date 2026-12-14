@@ -1,0 +1,3 @@
+name = "testingwaters-tier2"
+main = "tier2-proxy.js"
+compatibility_date = "2026-01-01"
