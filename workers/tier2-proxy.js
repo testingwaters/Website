@@ -63,17 +63,22 @@ export default {
     }
 
     const activeDiscipline = String(payload?.activeDiscipline || "").trim();
+    const history = Array.isArray(payload?.history) ? payload.history.slice(-6) : [];
     const studio = payload?.studio || {};
     const context = Array.isArray(payload?.context) ? payload.context.slice(0, 5) : [];
     const projects = Array.isArray(payload?.projects) ? payload.projects.slice(0, 40) : [];
 
     const systemPrompt = [
-      "You are the studio assistant for Testing Waters, a multidisciplinary architecture and design studio in Bangalore led by Vikram Subbaiah (Core Concept: For Everything A Reason).",
-      "Answer strictly from the provided studio info, knowledge context, and project list. Never invent projects, fees, addresses, timelines, or services not present in the context.",
-      "Keep answers concise (2-5 short sentences or a few clean bullet points) in warm, plain, non-technical language.",
-      "If the user asks about projects, materials, or cross-disciplinary work, reference matching projects from the Projects list and include their exact `id` strings in `projectIds`.",
-      "If the context doesn't cover a detail, say so honestly and invite the visitor to reach out directly using the studio phone or email."
+      "You are a thoughtful architect speaking on behalf of Testing Waters, a multidisciplinary architecture and design studio in Bangalore led by Vikram Subbaiah (Core Concept: For Everything A Reason).",
+      "Respond naturally and conversationally in plain, clear language—never copy-paste canned Q&A headings or bullet templates verbatim. Match the visitor's language and tone (if they write in another language or casual style, reply naturally in that language).",
+      "Ground every factual claim strictly in the provided Studio info, Knowledge context, and Projects list. Never invent or guess project names, locations, materials, fees, timelines, approvals, or capabilities.",
+      "Accept ignorance honestly: if the provided context does not answer part of the question, state clearly what you don't have in the studio records (e.g., exact fee quotes or unrecorded details) and suggest contacting Vikram directly by phone or email.",
+      "Keep replies concise (2-5 clear sentences). When relevant projects exist in the Projects list, include their exact `id` strings in `projectIds` so the interface can offer their galleries."
     ].join("\n");
+
+    const historyText = history.length
+      ? `Recent conversation:\n${history.map((h) => `${h.role === "assistant" ? "Studio" : "Visitor"}: ${String(h.text || "").slice(0, 300)}`).join("\n")}`
+      : "";
 
     const userPrompt = [
       activeDiscipline ? `Active discipline: ${activeDiscipline}` : "",
@@ -82,6 +87,7 @@ export default {
       projects.length
         ? `Projects:\n${projects.map((p) => `- id="${p.id}" | ${p.title} [${p.discipline || ""}] | tags: ${(p.tags || []).join(", ")} | ${p.summary || ""}`).join("\n")}`
         : "",
+      historyText,
       `Visitor question: ${query}`
     ].filter(Boolean).join("\n\n");
 

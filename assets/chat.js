@@ -250,6 +250,7 @@
       requestedDiscipline,
       score: best.score,
       entry: best.entry,
+      topContext: ranked.slice(0, 5).map((r) => r.entry),
       related: ranked.slice(1, 3).filter((r) => r.score >= 2.5).map((r) => r.entry)
     };
   }
@@ -824,6 +825,8 @@
       scrollToBottom();
     }
 
+    const conversationHistory = [];
+
     async function tryTier2Fallback(query, kb, topContext) {
       if (!state.tier2Endpoint) return null;
       const entries = (kb && Array.isArray(kb.entries)) ? kb.entries : [];
@@ -843,6 +846,7 @@
         body: JSON.stringify({
           query,
           activeDiscipline: state.activeDiscipline,
+          history: conversationHistory.slice(-6),
           studio: kb.studio || {},
           context: (topContext || []).slice(0, 5).map((e) => ({
             title: e.title,
@@ -883,7 +887,9 @@
       try {
         const kb = await loadKB();
         let result = routeQuery(query, kb);
-        const shouldUseTier2 = state.tier2Endpoint && (!result.matched || result.score < 5);
+        const isProjectDirectory = result.matched && result.entry && result.entry.id === "show-me-testing-waters-projects-and-photos";
+        const isDirectMediaRequest = result.matched && result.wantsMedia && result.entry && getMediaItems(result.entry).length > 0;
+        const shouldUseTier2 = state.tier2Endpoint && !isProjectDirectory && !isDirectMediaRequest;
         if (shouldUseTier2) {
           thinkingEl = document.createElement("div");
           thinkingEl.className = "tw-msg tw-msg--bot";
@@ -898,6 +904,16 @@
           thinkingEl = null;
         }
         appendBotResult(result);
+        conversationHistory.push({ role: "user", text: query });
+        if (result && result.entry) {
+          conversationHistory.push({
+            role: "assistant",
+            text: String(result.entry.body || result.entry.summary || result.entry.title || "").slice(0, 400)
+          });
+        }
+        if (conversationHistory.length > 10) {
+          conversationHistory.splice(0, conversationHistory.length - 10);
+        }
       } catch (err) {
         if (thinkingEl && thinkingEl.parentNode) thinkingEl.remove();
         const errEl = document.createElement("div");
