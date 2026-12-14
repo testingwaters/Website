@@ -18,7 +18,9 @@ const MEDIA_TYPES = new Map([
   [".mp4", "video"],
   [".webm", "video"],
   [".mov", "video"],
-  [".pdf", "document"]
+  [".pdf", "document"],
+  [".glb", "model"],
+  [".gltf", "model"]
 ]);
 
 const STOP_WORDS = new Set([
@@ -38,6 +40,7 @@ function formatCaption(filename) {
   const base = path.basename(filename, path.extname(filename));
   return base
     .replace(/^\d+[-_]+/, "")
+    .replace(/[-_]360$/i, "")
     .replace(/[-_]+/g, " ")
     .replace(/\b\w/g, (ch) => ch.toUpperCase())
     .trim();
@@ -63,9 +66,12 @@ function collectMediaFiles(folderRelPath) {
         walk(fullPath);
       } else if (entry.isFile()) {
         const ext = path.extname(entry.name).toLowerCase();
-        const type = MEDIA_TYPES.get(ext);
+        let type = MEDIA_TYPES.get(ext);
         if (!type) continue;
         const relPath = path.relative(ROOT_DIR, fullPath).split(path.sep).join("/");
+        if (type === "image" && (/\/360\//i.test(relPath) || /[-_]360\.[^.]+$/i.test(entry.name))) {
+          type = "panorama";
+        }
         results.push({
           path: relPath,
           name: entry.name,

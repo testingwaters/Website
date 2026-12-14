@@ -10,10 +10,18 @@
   const DOC_INTENT_WORDS = new Set([
     "drawing", "drawings", "pdf", "pdfs", "plan", "plans", "sheet", "sheets", "document", "documents"
   ]);
+  const MODEL_INTENT_WORDS = new Set([
+    "3d", "model", "models", "glb", "gltf", "orbit", "ar"
+  ]);
+  const PANO_INTENT_WORDS = new Set([
+    "360", "panorama", "panoramas", "pano", "vr", "tour"
+  ]);
   const MEDIA_INTENT_WORDS = new Set([
     "photo", "photos", "image", "images", "picture", "pictures", "media",
     "gallery", "portfolio", "example", "examples", "render", "renders", "video",
-    ...DOC_INTENT_WORDS
+    ...DOC_INTENT_WORDS,
+    ...MODEL_INTENT_WORDS,
+    ...PANO_INTENT_WORDS
   ]);
 
   const QUICK_PROMPTS = [
@@ -203,7 +211,9 @@
   function routeQuery(rawQuery, kb) {
     const tokens = tokenize(rawQuery);
     const wantsDocs = tokens.some((t) => DOC_INTENT_WORDS.has(t));
-    const wantsMedia = wantsDocs || tokens.some((t) => MEDIA_INTENT_WORDS.has(t));
+    const wantsModel = tokens.some((t) => MODEL_INTENT_WORDS.has(t));
+    const wantsPano = tokens.some((t) => PANO_INTENT_WORDS.has(t));
+    const wantsMedia = wantsDocs || wantsModel || wantsPano || tokens.some((t) => MEDIA_INTENT_WORDS.has(t));
     const requestedDiscipline = detectDisciplineFilter(rawQuery);
     const entries = (kb && Array.isArray(kb.entries)) ? kb.entries : [];
 
@@ -221,6 +231,8 @@
         matched: false,
         wantsMedia,
         wantsDocs,
+        wantsModel,
+        wantsPano,
         requestedDiscipline,
         entry: null,
         topContext: ranked.slice(0, 3).map((r) => r.entry),
@@ -233,6 +245,8 @@
       matched: true,
       wantsMedia,
       wantsDocs,
+      wantsModel,
+      wantsPano,
       requestedDiscipline,
       score: best.score,
       entry: best.entry,
@@ -242,6 +256,58 @@
 
   function isDrawingOrDoc(item) {
     return Boolean(item && (item.type === "document" || /\/drawings\//i.test(item.path || "")));
+  }
+
+  function isModelItem(item) {
+    return Boolean(item && (item.type === "model" || /\.(glb|gltf)$/i.test(item.path || "")));
+  }
+
+  function isPanoItem(item) {
+    return Boolean(item && (item.type === "panorama" || /[-_]360\.[^.]+$/i.test(item.path || "") || /\/360\//i.test(item.path || "")));
+  }
+
+  let modelViewerPromise = null;
+  function loadModelViewer() {
+    if (window.customElements && window.customElements.get("model-viewer")) {
+      return Promise.resolve();
+    }
+    if (!modelViewerPromise) {
+      modelViewerPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.type = "module";
+        script.src = "https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js";
+        script.onload = () => resolve();
+        script.onerror = () => {
+          modelViewerPromise = null;
+          reject(new Error("Failed to load 3D viewer"));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return modelViewerPromise;
+  }
+
+  let pannellumPromise = null;
+  function loadPannellum() {
+    if (window.pannellum) return Promise.resolve();
+    if (!pannellumPromise) {
+      pannellumPromise = new Promise((resolve, reject) => {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css";
+        document.head.appendChild(link);
+
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js";
+        script.onload = () => resolve();
+        script.onerror = () => {
+          pannellumPromise = null;
+          reject(new Error("Failed to load 360 viewer"));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return pannellumPromise;
   }
 
   function getMediaItems(entry) {
@@ -420,17 +486,69 @@
     const galleryState = {
       title: "",
       items: [],
-      index: 0
+      index: 0,
+      panoViewer: null
     };
+
+    function destroyPanoViewer() {
+      if (galleryState.panoViewer && typeof galleryState.panoViewer.destroy === "function") {
+        try { galleryState.panoViewer.destroy(); } catch (_) {}
+      }
+      galleryState.panoViewer = null;
+    }
 
     function renderGalleryItem() {
       const { items, index, title } = galleryState;
       const item = items[index];
       if (!item) return;
 
-      ui.galleryStage.querySelectorAll(".tw-gallery-media, .tw-gallery-doc-card").forEach((el) => el.remove());
+      destroyPanoViewer();
+      ui.galleryStage.querySelectorAll(".tw-gallery-media, .tw-gallery-doc-card, .tw-gallery-model, .tw-gallery-pano").forEach((el) => el.remove());
 
-      if (item.type === "video") {
+      if (isModelItem(item)) {
+        const wrap = document.createElement("div");
+        wrap.className = "tw-gallery-model";
+        wrap.textContent = "Loading 3D model…";
+        ui.galleryStage.insertBefore(wrap, ui.galleryNext);
+        loadModelViewer()
+          .then(() => {
+            if (galleryState.items[galleryState.index] !== item) return;
+            wrap.innerHTML = "";
+            const mv = document.createElement("model-viewer");
+            mv.className = "tw-gallery-model-viewer";
+            mv.setAttribute("src", item.path);
+            mv.setAttribute("alt", item.caption || title);
+            mv.setAttribute("camera-controls", "");
+            mv.setAttribute("touch-action", "pan-y");
+            mv.setAttribute("auto-rotate", "");
+            mv.setAttribute("shadow-intensity", "1");
+            mv.setAttribute("ar", "");
+            wrap.appendChild(mv);
+          })
+          .catch(() => {
+            wrap.textContent = "Unable to load 3D viewer.";
+          });
+      } else if (isPanoItem(item)) {
+        const pano = document.createElement("div");
+        pano.className = "tw-gallery-pano";
+        pano.textContent = "Loading 360° view…";
+        ui.galleryStage.insertBefore(pano, ui.galleryNext);
+        loadPannellum()
+          .then(() => {
+            if (galleryState.items[galleryState.index] !== item) return;
+            pano.textContent = "";
+            galleryState.panoViewer = window.pannellum.viewer(pano, {
+              type: "equirectangular",
+              panorama: item.path,
+              autoLoad: true,
+              showZoomCtrl: true,
+              compass: false
+            });
+          })
+          .catch(() => {
+            pano.textContent = "Unable to load 360° viewer.";
+          });
+      } else if (item.type === "video") {
         const video = document.createElement("video");
         video.className = "tw-gallery-media";
         video.src = item.path;
@@ -473,7 +591,7 @@
 
     function openGallery(entry, startIndex = 0, customItems = null, customTitle = "") {
       const allItems = getMediaItems(entry);
-      const visualItems = allItems.filter((m) => !isDrawingOrDoc(m));
+      const visualItems = allItems.filter((m) => !isDrawingOrDoc(m) && !isModelItem(m) && !isPanoItem(m));
       const items = Array.isArray(customItems)
         ? customItems
         : (visualItems.length ? visualItems : allItems);
@@ -488,7 +606,16 @@
         thumb.type = "button";
         thumb.className = "tw-gallery-thumb";
         thumb.setAttribute("aria-label", item.caption || `Item ${i + 1}`);
-        if (item.type === "video") {
+        if (isModelItem(item)) {
+          thumb.classList.add("tw-gallery-thumb--doc");
+          thumb.title = item.caption || item.name || "3D Model";
+          thumb.textContent = "3D";
+        } else if (isPanoItem(item)) {
+          thumb.classList.add("tw-gallery-thumb--doc");
+          thumb.title = item.caption || item.name || "360° View";
+          const label = item.caption || "360°";
+          thumb.textContent = label.length > 14 ? label.slice(0, 13) + "…" : label;
+        } else if (item.type === "video") {
           thumb.innerHTML = `<video src="${escapeHtml(item.path)}" preload="metadata" muted></video>`;
         } else if (item.type === "document") {
           const shortName = (item.name || "PDF").replace(/\.pdf$/i, "");
@@ -512,7 +639,8 @@
 
     function closeGallery() {
       ui.galleryModal.hidden = true;
-      ui.galleryStage.querySelectorAll(".tw-gallery-media, .tw-gallery-doc-card").forEach((el) => el.remove());
+      destroyPanoViewer();
+      ui.galleryStage.querySelectorAll(".tw-gallery-media, .tw-gallery-doc-card, .tw-gallery-model, .tw-gallery-pano").forEach((el) => el.remove());
       galleryState.items = [];
     }
 
@@ -550,10 +678,12 @@
         return;
       }
 
-      const { entry, wantsMedia, wantsDocs, related } = result;
+      const { entry, wantsMedia, wantsDocs, wantsModel, wantsPano, related } = result;
       const sections = Array.isArray(entry.sections) ? entry.sections : [];
       const mediaItems = getMediaItems(entry);
-      const visualItems = mediaItems.filter((m) => !isDrawingOrDoc(m));
+      const visualItems = mediaItems.filter((m) => !isDrawingOrDoc(m) && !isModelItem(m) && !isPanoItem(m));
+      const modelItems = mediaItems.filter((m) => isModelItem(m));
+      const panoItems = mediaItems.filter((m) => isPanoItem(m));
       const drawingItems = mediaItems.filter((m) => isDrawingOrDoc(m));
       const bodyHtml = entry.body
         ? renderSectionContent(entry.body)
@@ -617,6 +747,28 @@
         actions.appendChild(mediaBtn);
       }
 
+      if (modelItems.length > 0) {
+        const modelBtn = document.createElement("button");
+        modelBtn.type = "button";
+        modelBtn.className = "tw-action-btn";
+        modelBtn.textContent = modelItems.length > 1 ? `3D Models (${modelItems.length})` : "3D Model";
+        modelBtn.addEventListener("click", () =>
+          openGallery(entry, 0, modelItems, `${entry.title} — 3D Model`)
+        );
+        actions.appendChild(modelBtn);
+      }
+
+      if (panoItems.length > 0) {
+        const panoBtn = document.createElement("button");
+        panoBtn.type = "button";
+        panoBtn.className = "tw-action-btn";
+        panoBtn.textContent = `360° Views (${panoItems.length})`;
+        panoBtn.addEventListener("click", () =>
+          openGallery(entry, 0, panoItems, `${entry.title} — 360° Views`)
+        );
+        actions.appendChild(panoBtn);
+      }
+
       if (drawingItems.length > 0) {
         const docsBtn = document.createElement("button");
         docsBtn.type = "button";
@@ -629,10 +781,18 @@
       }
 
       if (wantsMedia) {
-        if (wantsDocs && drawingItems.length > 0) {
+        if (wantsModel && modelItems.length > 0) {
+          openGallery(entry, 0, modelItems, `${entry.title} — 3D Model`);
+        } else if (wantsPano && panoItems.length > 0) {
+          openGallery(entry, 0, panoItems, `${entry.title} — 360° Views`);
+        } else if (wantsDocs && drawingItems.length > 0) {
           openGallery(entry, 0, drawingItems, `${entry.title} — Drawings & PDFs`);
         } else if (visualItems.length > 0) {
           openGallery(entry, 0, visualItems);
+        } else if (panoItems.length > 0) {
+          openGallery(entry, 0, panoItems, `${entry.title} — 360° Views`);
+        } else if (modelItems.length > 0) {
+          openGallery(entry, 0, modelItems, `${entry.title} — 3D Model`);
         } else if (drawingItems.length > 0) {
           openGallery(entry, 0, drawingItems, `${entry.title} — Drawings & PDFs`);
         }
