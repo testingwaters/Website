@@ -8,6 +8,11 @@
   <meta name="description"
     content="Testing Waters (est. 2004) is a Bangalore architecture and multidisciplinary design studio led by Vikram Subbaiah—specializing in new homes, adaptive reuse, interiors, landscape and design computation. Core Concept: For Everything A Reason.">
   <link rel="canonical" href="https://www.testingwaters.net/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="Images/icon-192.png">
+  <meta name="theme-color" content="#121212">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:title" content="Testing Waters Architecture">
   <meta property="og:description"
     content="Architecture, interiors, adaptive reuse, master planning, landscape and design computation in Kalyan Nagar, Bangalore. Core Concept: For Everything A Reason.">
@@ -259,7 +264,13 @@
         href="https://pixabay.com/en/users/VesnaKriznar-624188/" target="_blank" rel="noopener noreferrer">Vesna
         Kriznar</a></span>
   </div>
-
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 
 </html>
