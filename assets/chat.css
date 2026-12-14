@@ -68,9 +68,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  background: rgba(14, 14, 14, 0.72);
-  backdrop-filter: blur(6px);
+  padding: 24px 20px;
+  background: rgba(12, 12, 12, 0.84);
+  backdrop-filter: blur(10px);
 }
 
 .tw-chat-backdrop[hidden] {
@@ -78,15 +78,15 @@
 }
 
 .tw-chat-panel {
-  width: min(92vw, 660px);
-  height: min(80vh, 560px);
+  width: min(92vw, 720px);
+  height: min(84dvh, 620px);
   display: flex;
   flex-direction: column;
-  background: rgba(51, 51, 51, 0.94);
-  backdrop-filter: blur(8px);
+  background: transparent;
+  backdrop-filter: none;
   border: none;
   border-radius: 0;
-  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.55);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -95,9 +95,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 11px 14px;
+  padding: 10px 0;
   background: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .tw-chat-title-wrap {
@@ -140,9 +140,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px 14px;
-  padding: 10px 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 10px 0;
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .tw-chat-contact-note {
@@ -186,7 +186,7 @@
 .tw-chat-messages {
   flex: 1;
   overflow-y: auto;
-  padding: 14px;
+  padding: 16px 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -343,7 +343,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 10px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   background: transparent;
 }
@@ -369,27 +369,28 @@
 .tw-chat-form {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 14px;
-  background: rgba(38, 38, 38, 0.9);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 8px;
+  padding: 10px 0 4px 0;
+  background: transparent;
+  border-top: none;
 }
 
 .tw-chat-input {
   flex: 1;
   min-width: 0;
-  padding: 8px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 2px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 0;
-  background: rgba(30, 30, 30, 0.75);
+  background: transparent;
   color: #ffffff;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .tw-chat-input:focus {
   outline: none;
-  border-color: #d0582a;
+  border-bottom-color: #d0582a;
 }
 
 .tw-chat-mic {
@@ -399,13 +400,13 @@
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: none;
   border-radius: 0;
-  background: rgba(30, 30, 30, 0.75);
+  background: transparent;
   color: #e0e0e0;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+  transition: color 150ms ease;
 }
 
 .tw-chat-mic svg {
