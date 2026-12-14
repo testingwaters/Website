@@ -46,8 +46,8 @@ export default {
       return jsonResponse({ error: "Origin not allowed" }, 403, origin);
     }
 
-    if (!env.XAI_API_KEY && !env.GROQ_API_KEY && !env.GEMINI_API_KEY) {
-      return jsonResponse({ error: "Missing XAI_API_KEY, GROQ_API_KEY, or GEMINI_API_KEY secret" }, 500, origin);
+    if (!env.GROQ_API_KEY && !env.GEMINI_API_KEY) {
+      return jsonResponse({ error: "Missing GROQ_API_KEY or GEMINI_API_KEY secret" }, 500, origin);
     }
 
     let payload;
@@ -63,6 +63,7 @@ export default {
     }
 
     const activeDiscipline = String(payload?.activeDiscipline || "").trim();
+    const forceProvider = String(payload?.provider || "").trim().toLowerCase();
     const history = Array.isArray(payload?.history) ? payload.history.slice(-6) : [];
     const studio = payload?.studio || {};
     const context = Array.isArray(payload?.context) ? payload.context.slice(0, 5) : [];
@@ -113,21 +114,26 @@ export default {
         }),
         signal: AbortSignal.timeout(8000)
       });
-      if (!res.ok) return null;
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        return { ok: false, status: res.status, model, detail: errText.slice(0, 180) };
+      }
       const data = await res.json();
-      return data?.choices?.[0]?.message?.content || "";
+      return { ok: true, content: data?.choices?.[0]?.message?.content || "" };
     }
 
-    function parseModelJson(rawText) {
+    function parseModelJson(rawText, provider) {
       try {
         const parsed = JSON.parse(rawText);
         return {
+          provider,
           title: String(parsed.title || "Testing Waters — Studio Guide"),
           answer: String(parsed.answer || ""),
           projectIds: Array.isArray(parsed.projectIds) ? parsed.projectIds.map(String) : []
         };
       } catch {
         return {
+          provider,
           title: "Testing Waters — Studio Guide",
           answer: String(rawText || "").trim(),
           projectIds: []
@@ -135,106 +141,120 @@ export default {
       }
     }
 
-    if (env.XAI_API_KEY) {
-      try {
-        const raw = await callOpenAICompat(
-          "https://api.x.ai/v1/chat/completions",
-          env.XAI_API_KEY,
-          env.XAI_MODEL || "grok-3-mini"
-        );
-        if (raw) return jsonResponse(parseModelJson(raw), 200, origin);
-      } catch (_) {}
+    const errors = [];
+
+    if (env.GEMINI_API_KEY && forceProvider !== "groq") {
+      const modelsToTry = env.GEMINI_MODEL
+        ? [env.GEMINI_MODEL]
+        : ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"];
+
+      const requestBody = JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+        generationConfig: {
+          temperature: 0.3,
+          maxOutputTokens: 450,
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              title: { type: "STRING" },
+              answer: { type: "STRING" },
+              projectIds: {
+                type: "ARRAY",
+                items: { type: "STRING" }
+              }
+            },
+            required: ["title", "answer", "projectIds"]
+          }
+        }
+      });
+
+      async function callGemini(modelName) {
+        const cleanName = modelName.replace(/^models\//, "");
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanName)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
+        return fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: requestBody,
+          signal: AbortSignal.timeout(8000)
+        });
+      }
+
+      let geminiRes = null;
+      let lastGeminiModel = "";
+      for (const model of modelsToTry) {
+        lastGeminiModel = model;
+        try {
+          geminiRes = await callGemini(model);
+          if (geminiRes.status !== 404 && geminiRes.status !== 429 && geminiRes.status < 500) break;
+        } catch (_) {
+          geminiRes = null;
+        }
+      }
+
+      if ((!geminiRes || geminiRes.status === 404) && !env.GEMINI_MODEL) {
+        try {
+          const listRes = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
+            { signal: AbortSignal.timeout(5000) }
+          );
+          if (listRes.ok) {
+            const listData = await listRes.json();
+            const candidate = (listData.models || []).find((m) =>
+              Array.isArray(m.supportedGenerationMethods) &&
+              m.supportedGenerationMethods.includes("generateContent") &&
+              /flash/i.test(m.name) &&
+              !/tts|image|live|audio|thinking/i.test(m.name)
+            );
+            if (candidate) {
+              lastGeminiModel = candidate.name;
+              geminiRes = await callGemini(candidate.name);
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (geminiRes && geminiRes.ok) {
+        const geminiData = await geminiRes.json();
+        const rawText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        return jsonResponse(parseModelJson(rawText, `gemini:${lastGeminiModel}`), 200, origin);
+      }
+
+      const gErr = geminiRes ? await geminiRes.text().catch(() => "") : "timeout";
+      errors.push({ provider: "gemini", status: geminiRes ? geminiRes.status : 504, model: lastGeminiModel, detail: gErr.slice(0, 180) });
     }
 
     if (env.GROQ_API_KEY) {
       try {
-        const raw = await callOpenAICompat(
-          "https://api.groq.com/openai/v1/chat/completions",
-          env.GROQ_API_KEY,
-          env.GROQ_MODEL || "llama-3.3-70b-versatile"
-        );
-        if (raw) return jsonResponse(parseModelJson(raw), 200, origin);
-      } catch (_) {}
-    }
-
-    if (!env.GEMINI_API_KEY) {
-      return jsonResponse({ error: "Upstream model error", status: 503 }, 502, origin);
-    }
-
-    const modelsToTry = env.GEMINI_MODEL
-      ? [env.GEMINI_MODEL]
-      : ["gemini-2.5-flash-lite", "gemini-3.5-flash-lite", "gemini-2.0-flash", "gemini-2.5-flash"];
-
-    const requestBody = JSON.stringify({
-      systemInstruction: { parts: [{ text: systemPrompt }] },
-      contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-      generationConfig: {
-        temperature: 0.3,
-        maxOutputTokens: 450,
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: "OBJECT",
-          properties: {
-            title: { type: "STRING" },
-            answer: { type: "STRING" },
-            projectIds: {
-              type: "ARRAY",
-              items: { type: "STRING" }
+        const groqEndpoint = "https://api.groq.com/openai/v1/chat/completions";
+        let groqModel = env.GROQ_MODEL || "llama-3.3-70b-versatile";
+        let r = await callOpenAICompat(groqEndpoint, env.GROQ_API_KEY, groqModel);
+        if (!r.ok && r.status === 404 && !env.GROQ_MODEL) {
+          const listRes = await fetch("https://api.groq.com/openai/v1/models", {
+            headers: { "Authorization": `Bearer ${env.GROQ_API_KEY}` },
+            signal: AbortSignal.timeout(5000)
+          });
+          if (listRes.ok) {
+            const listData = await listRes.json();
+            const candidates = (listData.data || [])
+              .map((m) => m && m.id)
+              .filter((id) => id && /^(llama|meta-llama|qwen|openai\/gpt-oss|mixtral|gemma|moonshotai)/i.test(id) && !/guard|safeguard|prompt|whisper|tts|audio|orpheus/i.test(id))
+              .slice(0, 3);
+            for (const cand of candidates) {
+              groqModel = cand;
+              r = await callOpenAICompat(groqEndpoint, env.GROQ_API_KEY, groqModel);
+              if (r.ok && r.content) break;
             }
-          },
-          required: ["title", "answer", "projectIds"]
-        }
-      }
-    });
-
-    async function callGemini(modelName) {
-      const cleanName = modelName.replace(/^models\//, "");
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanName)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
-      return fetch(apiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: requestBody,
-        signal: AbortSignal.timeout(8000)
-      });
-    }
-
-    let geminiRes = null;
-    for (const model of modelsToTry) {
-      try {
-        geminiRes = await callGemini(model);
-        if (geminiRes.status !== 404 && geminiRes.status !== 429 && geminiRes.status < 500) break;
-      } catch (_) {
-        geminiRes = null;
-      }
-    }
-
-    if ((!geminiRes || geminiRes.status === 404) && !env.GEMINI_MODEL) {
-      try {
-        const listRes = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
-          { signal: AbortSignal.timeout(5000) }
-        );
-        if (listRes.ok) {
-          const listData = await listRes.json();
-          const candidate = (listData.models || []).find((m) =>
-            Array.isArray(m.supportedGenerationMethods) &&
-            m.supportedGenerationMethods.includes("generateContent") &&
-            /flash/i.test(m.name) &&
-            !/tts|image|live|audio|thinking/i.test(m.name)
-          );
-          if (candidate) {
-            geminiRes = await callGemini(candidate.name);
           }
         }
-      } catch (_) {}
+        if (r.ok && r.content) return jsonResponse(parseModelJson(r.content, `groq:${groqModel}`), 200, origin);
+        errors.push({ provider: "groq", status: r.status, model: r.model, detail: r.detail });
+      } catch (e) {
+        errors.push({ provider: "groq", detail: e.message });
+      }
     }
 
-    if (!geminiRes || !geminiRes.ok) {
-      return jsonResponse({ error: "Upstream model error", status: geminiRes ? geminiRes.status : 502 }, 502, origin);
-    }
-
-    const geminiData = await geminiRes.json();
-    const rawText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    return jsonResponse(parseModelJson(rawText), 200, origin);
+    return jsonResponse({ error: "Upstream model error", status: 502, errors }, 502, origin);
   }
 };
