@@ -46,8 +46,8 @@ export default {
       return jsonResponse({ error: "Origin not allowed" }, 403, origin);
     }
 
-    if (!env.GEMINI_API_KEY) {
-      return jsonResponse({ error: "Missing GEMINI_API_KEY secret" }, 500, origin);
+    if (!env.XAI_API_KEY && !env.GROQ_API_KEY && !env.GEMINI_API_KEY) {
+      return jsonResponse({ error: "Missing XAI_API_KEY, GROQ_API_KEY, or GEMINI_API_KEY secret" }, 500, origin);
     }
 
     let payload;
@@ -91,9 +91,79 @@ export default {
       `Visitor question: ${query}`
     ].filter(Boolean).join("\n\n");
 
+    async function callOpenAICompat(endpoint, apiKey, model) {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.3,
+          max_tokens: 450,
+          response_format: { type: "json_object" },
+          messages: [
+            {
+              role: "system",
+              content: `${systemPrompt}\nAlways respond with valid JSON matching: {"title": string, "answer": string, "projectIds": string[]}.`
+            },
+            { role: "user", content: userPrompt }
+          ]
+        }),
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data?.choices?.[0]?.message?.content || "";
+    }
+
+    function parseModelJson(rawText) {
+      try {
+        const parsed = JSON.parse(rawText);
+        return {
+          title: String(parsed.title || "Testing Waters — Studio Guide"),
+          answer: String(parsed.answer || ""),
+          projectIds: Array.isArray(parsed.projectIds) ? parsed.projectIds.map(String) : []
+        };
+      } catch {
+        return {
+          title: "Testing Waters — Studio Guide",
+          answer: String(rawText || "").trim(),
+          projectIds: []
+        };
+      }
+    }
+
+    if (env.XAI_API_KEY) {
+      try {
+        const raw = await callOpenAICompat(
+          "https://api.x.ai/v1/chat/completions",
+          env.XAI_API_KEY,
+          env.XAI_MODEL || "grok-3-mini"
+        );
+        if (raw) return jsonResponse(parseModelJson(raw), 200, origin);
+      } catch (_) {}
+    }
+
+    if (env.GROQ_API_KEY) {
+      try {
+        const raw = await callOpenAICompat(
+          "https://api.groq.com/openai/v1/chat/completions",
+          env.GROQ_API_KEY,
+          env.GROQ_MODEL || "llama-3.3-70b-versatile"
+        );
+        if (raw) return jsonResponse(parseModelJson(raw), 200, origin);
+      } catch (_) {}
+    }
+
+    if (!env.GEMINI_API_KEY) {
+      return jsonResponse({ error: "Upstream model error", status: 503 }, 502, origin);
+    }
+
     const modelsToTry = env.GEMINI_MODEL
       ? [env.GEMINI_MODEL]
-      : ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"];
+      : ["gemini-2.5-flash-lite", "gemini-3.5-flash-lite", "gemini-2.0-flash", "gemini-2.5-flash"];
 
     const requestBody = JSON.stringify({
       systemInstruction: { parts: [{ text: systemPrompt }] },
@@ -123,32 +193,40 @@ export default {
       return fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: requestBody
+        body: requestBody,
+        signal: AbortSignal.timeout(8000)
       });
     }
 
     let geminiRes = null;
     for (const model of modelsToTry) {
-      geminiRes = await callGemini(model);
-      if (geminiRes.status !== 404) break;
+      try {
+        geminiRes = await callGemini(model);
+        if (geminiRes.status !== 404 && geminiRes.status !== 429 && geminiRes.status < 500) break;
+      } catch (_) {
+        geminiRes = null;
+      }
     }
 
-    if (geminiRes && geminiRes.status === 404 && !env.GEMINI_MODEL) {
-      const listRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(env.GEMINI_API_KEY)}`
-      );
-      if (listRes.ok) {
-        const listData = await listRes.json();
-        const candidate = (listData.models || []).find((m) =>
-          Array.isArray(m.supportedGenerationMethods) &&
-          m.supportedGenerationMethods.includes("generateContent") &&
-          /flash/i.test(m.name) &&
-          !/tts|image|live|audio|thinking/i.test(m.name)
+    if ((!geminiRes || geminiRes.status === 404) && !env.GEMINI_MODEL) {
+      try {
+        const listRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
+          { signal: AbortSignal.timeout(5000) }
         );
-        if (candidate) {
-          geminiRes = await callGemini(candidate.name);
+        if (listRes.ok) {
+          const listData = await listRes.json();
+          const candidate = (listData.models || []).find((m) =>
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes("generateContent") &&
+            /flash/i.test(m.name) &&
+            !/tts|image|live|audio|thinking/i.test(m.name)
+          );
+          if (candidate) {
+            geminiRes = await callGemini(candidate.name);
+          }
         }
-      }
+      } catch (_) {}
     }
 
     if (!geminiRes || !geminiRes.ok) {
@@ -157,20 +235,6 @@ export default {
 
     const geminiData = await geminiRes.json();
     const rawText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-
-    try {
-      const parsed = JSON.parse(rawText);
-      return jsonResponse({
-        title: String(parsed.title || "Testing Waters — Studio Guide"),
-        answer: String(parsed.answer || ""),
-        projectIds: Array.isArray(parsed.projectIds) ? parsed.projectIds.map(String) : []
-      }, 200, origin);
-    } catch {
-      return jsonResponse({
-        title: "Testing Waters — Studio Guide",
-        answer: rawText.trim(),
-        projectIds: []
-      }, 200, origin);
-    }
+    return jsonResponse(parseModelJson(rawText), 200, origin);
   }
 };
