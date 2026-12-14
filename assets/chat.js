@@ -158,9 +158,12 @@
       }
     }
 
-    if (state.activeDiscipline && entry.discipline &&
-        entry.discipline.toLowerCase() === state.activeDiscipline.toLowerCase()) {
-      score += 1.5;
+    if (state.activeDiscipline && entry.discipline) {
+      const target = state.activeDiscipline.toLowerCase();
+      const entryDisciplines = String(entry.discipline).toLowerCase().split(",").map((d) => d.trim());
+      if (entryDisciplines.includes(target)) {
+        score += 1.5;
+      }
     }
 
     return score;
