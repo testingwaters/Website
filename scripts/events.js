@@ -218,12 +218,13 @@
       const ctaText = guide.cta || `Discuss ${article} ${sectionName} project`;
 
       const guideBody = document.createElement("div");
+      const scopeHtml = Array.isArray(guide.scope) && guide.scope.length
+        ? `<ul class="client-guide-scope">${guide.scope.map((s) => `<li>${s}</li>`).join("")}</ul>`
+        : "";
       guideBody.className = "client-guide";
       guideBody.innerHTML = `
         <p class="client-guide-summary">${guide.summary}</p>
-        <ul class="client-guide-scope">
-          ${guide.scope.map((s) => `<li>${s}</li>`).join("")}
-        </ul>
+        ${scopeHtml}
         <div class="client-guide-contact">
           <button type="button" class="client-guide-discuss-btn">${ctaText} &rarr;</button>
         </div>

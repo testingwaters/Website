@@ -5661,29 +5661,29 @@ body {
 
 .client-guide,
 .client-guide * {
-  font-size: 12.5px !important;
-  line-height: 1.38 !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
 }
 
 .client-guide-summary {
-  margin: 0 0 4px 0 !important;
+  margin: 0 0 10px 0 !important;
   color: #f2f2f2 !important;
 }
 
 .client-guide-scope {
-  margin: 0 0 4px 0 !important;
+  margin: 0 0 8px 0 !important;
   padding-left: 18px !important;
 }
 
 .client-guide-scope li {
-  margin-bottom: 2px !important;
+  margin-bottom: 4px !important;
   color: #d8d8d8 !important;
 }
 
 .client-guide-contact {
   display: flex;
   align-items: center;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .client-guide-discuss-btn {
@@ -5692,7 +5692,7 @@ body {
   background: transparent;
   color: #ffffff !important;
   font-family: inherit !important;
-  font-size: 12.5px !important;
+  font-size: 14.5px !important;
   font-weight: bold !important;
   cursor: pointer;
   text-decoration: underline;

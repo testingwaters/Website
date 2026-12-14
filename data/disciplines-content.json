@@ -8,12 +8,7 @@
                                    ],
                          "rollover":  "Aspiration Realization",
                          "guide":  {
-                                       "summary":  "End-to-end architectural design—from site feasibility and concept through BIM coordination and construction.",
-                                       "scope":  [
-                                                     "Site feasibility \u0026 zoning studies",
-                                                     "Concept massing \u0026 3D BIM models",
-                                                     "Permit, tender \u0026 GFC drawing sets"
-                                                 ],
+                                       "summary":  "We design homes, workplaces, and community buildings from the first sketch through construction—handling every drawing, approval, and site detail along the way.",
                                        "cta":  "Discuss an Architecture project"
                                    },
                          "glossary":  [
@@ -56,12 +51,7 @@
                                 ],
                       "rollover":  "Beyond, but within",
                       "guide":  {
-                                    "summary":  "Cohesive interiors tailored to how you live or work, balancing spatial proportion, light, and bespoke millwork.",
-                                    "scope":  [
-                                                  "Space planning \u0026 material palettes",
-                                                  "Lighting, fixture \u0026 joinery detailing",
-                                                  "Turnkey contractor coordination"
-                                              ],
+                                    "summary":  "We shape comfortable, thoughtful interiors around how you live and work—bringing together layout, light, materials, and custom-built furniture.",
                                     "cta":  "Discuss an Interiors project"
                                 },
                       "glossary":  [
@@ -91,12 +81,7 @@
                              ],
                    "rollover":  "Rabbit out of a hat",
                    "guide":  {
-                                 "summary":  "Cross-disciplinary design—from custom facade systems and bespoke furniture to unified spatial identity.",
-                                 "scope":  [
-                                               "Custom facade \u0026 architectural details",
-                                               "Bespoke furniture \u0026 object prototyping",
-                                               "Wayfinding \u0026 spatial graphics"
-                                           ],
+                                 "summary":  "We craft bespoke details that give a space its character—from custom facades and furniture pieces to signage and everyday objects.",
                                  "cta":  "Discuss a Design project"
                              },
                    "glossary":  [
@@ -123,12 +108,7 @@
                                ],
                      "rollover":  "So far, so good",
                      "guide":  {
-                                   "summary":  "Strategic site and master planning that maximizes land potential, circulation, and climate response.",
-                                   "scope":  [
-                                                 "Site analysis \u0026 massing options",
-                                                 "Phasing \u0026 program feasibility",
-                                                 "Masterplans \u0026 development briefs"
-                                             ],
+                                   "summary":  "We help you make the most of your land before building—studying the site, organizing buildings and movement, and planning how the project can grow in phases.",
                                    "cta":  "Discuss a Planning project"
                                },
                      "glossary":  [
@@ -155,12 +135,7 @@
                                  ],
                        "rollover":  "Wind of change",
                        "guide":  {
-                                     "summary":  "Adaptive reuse and structural transformation—giving existing buildings a second life without demolition.",
-                                     "scope":  [
-                                                   "Building audits \u0026 as-built BIM",
-                                                   "Adaptive reuse \u0026 facade upgrades",
-                                                   "Structural \u0026 MEP retrofit coordination"
-                                               ],
+                                     "summary":  "We breathe new life into existing homes and buildings—reimagining layouts, strengthening older structures, and adapting spaces for how you use them today.",
                                      "cta":  "Discuss a Revitalization project"
                                  },
                        "glossary":  [
@@ -205,12 +180,7 @@
                             ],
                   "rollover":  "Thought behind the dot",
                   "guide":  {
-                                "summary":  "Early-stage design research, competitions, and prototypes for clients exploring unconventional briefs.",
-                                "scope":  [
-                                              "Design charrettes \u0026 concept studies",
-                                              "Experimental spatial typologies",
-                                              "Competition \u0026 pitch visualization"
-                                          ],
+                                "summary":  "We explore bold, early-stage concepts, competitions, and experimental prototypes—helping you test ambitious ideas before committing to full construction.",
                                 "cta":  "Discuss an Ideas project"
                             },
                   "glossary":  [
@@ -245,12 +215,7 @@
                                 ],
                       "rollover":  "Buck the trend",
                       "guide":  {
-                                    "summary":  "Non-standard material, passive-climate, and off-grid solutions when conventional approaches don’t fit.",
-                                    "scope":  [
-                                                  "Alternative \u0026 low-carbon materials",
-                                                  "Passive solar, cooling \u0026 water strategies",
-                                                  "Custom structural assemblies"
-                                              ],
+                                    "summary":  "When conventional building methods aren’t the right fit, we explore earth, bamboo, passive cooling, and low-impact materials to build lighter and smarter.",
                                     "cta":  "Discuss an Alternate project"
                                 },
                       "glossary":  [
@@ -269,12 +234,7 @@
                               ],
                     "rollover":  "Forfeit intelligence",
                     "guide":  {
-                                  "summary":  "Design computation, parametric modeling, and Revit/BIM automation to streamline complex project delivery.",
-                                  "scope":  [
-                                                "Parametric \u0026 generative geometry",
-                                                "Revit / Dynamo BIM automation",
-                                                "3D coordination \u0026 fabrication data"
-                                            ],
+                                  "summary":  "We use smart 3D modeling and digital workflows behind the scenes to solve tricky geometry, catch clashes early, and keep complex builds running smoothly.",
                                   "cta":  "Discuss a Digital project"
                               },
                     "glossary":  [
@@ -309,12 +269,7 @@
                                 ],
                       "rollover":  "Curb flora freedom",
                       "guide":  {
-                                    "summary":  "Context-driven outdoor spaces integrating topography, native planting, and microclimate into one whole.",
-                                    "scope":  [
-                                                  "Terrain grading \u0026 stormwater strategy",
-                                                  "Native planting \u0026 hardscape detailing",
-                                                  "Courtyards, terraces \u0026 campus grounds"
-                                              ],
+                                    "summary":  "We design outdoor spaces that feel natural to their setting—shaping gardens, courtyards, rainwater flow, and shaded gathering areas around your building.",
                                     "cta":  "Discuss a Landscape project"
                                 },
                       "glossary":  [
