@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T12:49:19.814Z",
+  "generatedAt": "2026-12-14T12:51:36.589Z",
   "studio": {
     "name": "Testing Waters",
     "tagline": "For Everything A Reason",
@@ -622,106 +622,106 @@
       "mediaFolder": "knowledge/projects/2008-012-raj",
       "media": [
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0215.webp",
-          "name": "dsc0215.webp",
+          "path": "knowledge/projects/2008-012-raj/arched-kitchen-opening.webp",
+          "name": "arched-kitchen-opening.webp",
           "type": "image",
-          "caption": "Dsc0215"
+          "caption": "Arched Kitchen Opening"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0218.webp",
-          "name": "dsc0218.webp",
+          "path": "knowledge/projects/2008-012-raj/bedroom-encaustic-tiles.webp",
+          "name": "bedroom-encaustic-tiles.webp",
           "type": "image",
-          "caption": "Dsc0218"
+          "caption": "Bedroom Encaustic Tiles"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0227.webp",
-          "name": "dsc0227.webp",
+          "path": "knowledge/projects/2008-012-raj/bedroom-green-athangudi-tiles.webp",
+          "name": "bedroom-green-athangudi-tiles.webp",
           "type": "image",
-          "caption": "Dsc0227"
+          "caption": "Bedroom Green Athangudi Tiles"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0231.webp",
-          "name": "dsc0231.webp",
+          "path": "knowledge/projects/2008-012-raj/entry-garden-path.webp",
+          "name": "entry-garden-path.webp",
           "type": "image",
-          "caption": "Dsc0231"
+          "caption": "Entry Garden Path"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0234.webp",
-          "name": "dsc0234.webp",
+          "path": "knowledge/projects/2008-012-raj/exterior-cantilever-balcony.webp",
+          "name": "exterior-cantilever-balcony.webp",
           "type": "image",
-          "caption": "Dsc0234"
+          "caption": "Exterior Cantilever Balcony"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0238.webp",
-          "name": "dsc0238.webp",
+          "path": "knowledge/projects/2008-012-raj/exterior-cseb-boundary-wall.webp",
+          "name": "exterior-cseb-boundary-wall.webp",
           "type": "image",
-          "caption": "Dsc0238"
+          "caption": "Exterior Cseb Boundary Wall"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0240.webp",
-          "name": "dsc0240.webp",
+          "path": "knowledge/projects/2008-012-raj/exterior-front-gate.webp",
+          "name": "exterior-front-gate.webp",
           "type": "image",
-          "caption": "Dsc0240"
+          "caption": "Exterior Front Gate"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0243.webp",
-          "name": "dsc0243.webp",
+          "path": "knowledge/projects/2008-012-raj/exterior-side-elevation.webp",
+          "name": "exterior-side-elevation.webp",
           "type": "image",
-          "caption": "Dsc0243"
+          "caption": "Exterior Side Elevation"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0246.webp",
-          "name": "dsc0246.webp",
+          "path": "knowledge/projects/2008-012-raj/exterior-upper-roof-overhang.webp",
+          "name": "exterior-upper-roof-overhang.webp",
           "type": "image",
-          "caption": "Dsc0246"
+          "caption": "Exterior Upper Roof Overhang"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0250.webp",
-          "name": "dsc0250.webp",
+          "path": "knowledge/projects/2008-012-raj/front-verandah-seating.webp",
+          "name": "front-verandah-seating.webp",
           "type": "image",
-          "caption": "Dsc0250"
+          "caption": "Front Verandah Seating"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0252.webp",
-          "name": "dsc0252.webp",
+          "path": "knowledge/projects/2008-012-raj/library-reading-room.webp",
+          "name": "library-reading-room.webp",
           "type": "image",
-          "caption": "Dsc0252"
+          "caption": "Library Reading Room"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0256.webp",
-          "name": "dsc0256.webp",
+          "path": "knowledge/projects/2008-012-raj/living-dining-athangudi-floor.webp",
+          "name": "living-dining-athangudi-floor.webp",
           "type": "image",
-          "caption": "Dsc0256"
+          "caption": "Living Dining Athangudi Floor"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0258.webp",
-          "name": "dsc0258.webp",
+          "path": "knowledge/projects/2008-012-raj/living-room-verandah-view.webp",
+          "name": "living-room-verandah-view.webp",
           "type": "image",
-          "caption": "Dsc0258"
+          "caption": "Living Room Verandah View"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0263.webp",
-          "name": "dsc0263.webp",
+          "path": "knowledge/projects/2008-012-raj/rear-garden-pergola.webp",
+          "name": "rear-garden-pergola.webp",
           "type": "image",
-          "caption": "Dsc0263"
+          "caption": "Rear Garden Pergola"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0267.webp",
-          "name": "dsc0267.webp",
+          "path": "knowledge/projects/2008-012-raj/rear-verandah-patterned-tiles.webp",
+          "name": "rear-verandah-patterned-tiles.webp",
           "type": "image",
-          "caption": "Dsc0267"
+          "caption": "Rear Verandah Patterned Tiles"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0271.webp",
-          "name": "dsc0271.webp",
+          "path": "knowledge/projects/2008-012-raj/skylight-bathroom.webp",
+          "name": "skylight-bathroom.webp",
           "type": "image",
-          "caption": "Dsc0271"
+          "caption": "Skylight Bathroom"
         },
         {
-          "path": "knowledge/projects/2008-012-raj/dsc0275.webp",
-          "name": "dsc0275.webp",
+          "path": "knowledge/projects/2008-012-raj/study-workspace.webp",
+          "name": "study-workspace.webp",
           "type": "image",
-          "caption": "Dsc0275"
+          "caption": "Study Workspace"
         }
       ],
       "tags": [
