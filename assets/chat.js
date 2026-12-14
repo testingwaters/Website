@@ -169,9 +169,37 @@
     return score;
   }
 
+  function detectDisciplineFilter(rawQuery) {
+    const qLower = String(rawQuery || "").toLowerCase();
+    for (const name of Object.keys(DISCIPLINE_PROMPTS)) {
+      if (new RegExp(`\\b${name.toLowerCase()}\\b`).test(qLower)) {
+        return name;
+      }
+    }
+    if (/\balternative\b/.test(qLower)) return "Alternate";
+    return "";
+  }
+
+  function getProjectEntries(kb, filterDiscipline) {
+    const entries = (kb && Array.isArray(kb.entries)) ? kb.entries : [];
+    const projects = entries.filter(
+      (e) => (e.source || "").startsWith("knowledge/projects/") && getMediaItems(e).length > 0
+    );
+    if (!filterDiscipline) return projects;
+    const target = filterDiscipline.toLowerCase();
+    return projects.filter((e) =>
+      String(e.discipline || "")
+        .toLowerCase()
+        .split(",")
+        .map((d) => d.trim())
+        .includes(target)
+    );
+  }
+
   function routeQuery(rawQuery, kb) {
     const tokens = tokenize(rawQuery);
     const wantsMedia = tokens.some((t) => MEDIA_INTENT_WORDS.has(t));
+    const requestedDiscipline = detectDisciplineFilter(rawQuery);
     const entries = (kb && Array.isArray(kb.entries)) ? kb.entries : [];
 
     const ranked = entries
@@ -187,6 +215,7 @@
         tier: 1,
         matched: false,
         wantsMedia,
+        requestedDiscipline,
         entry: null,
         topContext: ranked.slice(0, 3).map((r) => r.entry),
         alternatives: entries.slice(0, 4)
@@ -197,6 +226,7 @@
       tier: 1,
       matched: true,
       wantsMedia,
+      requestedDiscipline,
       score: best.score,
       entry: best.entry,
       related: ranked.slice(1, 3).filter((r) => r.score >= 2.5).map((r) => r.entry)
@@ -513,7 +543,48 @@
       `;
 
       const actions = el.querySelector(".tw-msg-actions");
-      if (wantsMedia && mediaItems.length > 0) {
+      if (entry.id === "show-me-testing-waters-projects-and-photos") {
+        const activeFilter = result.requestedDiscipline || state.activeDiscipline;
+        let projects = getProjectEntries(state.kb, activeFilter);
+        if (!projects.length && activeFilter) {
+          projects = getProjectEntries(state.kb, "");
+        }
+        projects.forEach((proj) => {
+          const count = getMediaItems(proj).length;
+          const projBtn = document.createElement("button");
+          projBtn.type = "button";
+          projBtn.className = "tw-action-btn";
+          projBtn.textContent = `${proj.title} (${count})`;
+          projBtn.addEventListener("click", () => openGallery(proj, 0));
+          actions.appendChild(projBtn);
+        });
+        if (activeFilter) {
+          const allProjects = getProjectEntries(state.kb, "");
+          if (allProjects.length > projects.length) {
+            const allBtn = document.createElement("button");
+            allBtn.type = "button";
+            allBtn.className = "tw-action-btn";
+            allBtn.textContent = `Show all projects (${allProjects.length})`;
+            allBtn.addEventListener("click", () => {
+              allBtn.remove();
+              allProjects
+                .filter((p) => !projects.includes(p))
+                .forEach((proj) => {
+                  const count = getMediaItems(proj).length;
+                  const projBtn = document.createElement("button");
+                  projBtn.type = "button";
+                  projBtn.className = "tw-action-btn";
+                  projBtn.textContent = `${proj.title} (${count})`;
+                  projBtn.addEventListener("click", () => openGallery(proj, 0));
+                  actions.appendChild(projBtn);
+                });
+            });
+            actions.appendChild(allBtn);
+          }
+        }
+      }
+
+      if (mediaItems.length > 0) {
         const mediaBtn = document.createElement("button");
         mediaBtn.type = "button";
         mediaBtn.className = "tw-action-btn";
@@ -521,7 +592,9 @@
         mediaBtn.addEventListener("click", () => openGallery(entry, 0));
         actions.appendChild(mediaBtn);
 
-        openGallery(entry, 0);
+        if (wantsMedia) {
+          openGallery(entry, 0);
+        }
       }
 
       if (Array.isArray(related) && related.length > 0) {

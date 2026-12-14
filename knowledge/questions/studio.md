@@ -125,6 +125,5 @@ Tags: philosophy, fear, for everything a reason, core concept, approach, ethos, 
 
 # Show me Testing Waters projects and photos
 Tags: photos, images, pictures, gallery, portfolio, examples, showcase, work, projects, renders, drawings, slideshow
-MediaFolder: Images
 
-Here is a visual overview across Testing Waters' disciplines—including Architecture, Interiors, Design, Planning, Revitalization, Ideas, Alternate, Digital, and Landscape. You can also ask about a specific project type (for example, *"renovations"* or *"sustainable homes"*).
+Browse Testing Waters' projects by discipline or select a project below to open its gallery. You can also ask about a specific client, location, or material (for example, *"CSEB"*, *"Bhopal"*, or *"Secunderabad"*).
