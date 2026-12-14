@@ -733,7 +733,63 @@
 
   .tw-chat-panel {
     width: 100%;
-    height: min(84vh, 560px);
+    height: min(88dvh, 640px);
+  }
+
+  .tw-chat-title {
+    font-size: 15px;
+  }
+
+  .tw-chat-close {
+    font-size: 22px;
+    padding: 4px 8px;
+  }
+
+  .tw-chat-contact-note {
+    font-size: 13px;
+  }
+
+  .tw-chat-messages {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .tw-msg-title {
+    font-size: 15px;
+  }
+
+  .tw-msg-section-h {
+    font-size: 13px;
+  }
+
+  .tw-action-btn {
+    font-size: 13px;
+    padding: 7px 11px;
+  }
+
+  .tw-chat-chip {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .tw-chat-input {
+    font-size: 16px;
+  }
+
+  .tw-chat-send {
+    font-size: 14px;
+    padding: 0 16px;
+  }
+
+  .tw-gallery-title {
+    font-size: 15px;
+  }
+
+  .tw-gallery-counter,
+  .tw-gallery-caption,
+  .tw-gallery-doc-bar,
+  .tw-gallery-doc-link {
+    font-size: 13px;
   }
 }
 
