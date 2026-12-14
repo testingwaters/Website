@@ -446,7 +446,7 @@
 
     const studioBar = document.getElementById("studio-bar");
     const studioFooterRow = document.getElementById("studio-footer-row");
-    document.body.appendChild(root);
+    document.documentElement.appendChild(root);
     if (studioBar) {
       root.appendChild(studioBar);
     }

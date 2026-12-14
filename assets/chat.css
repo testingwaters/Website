@@ -740,14 +740,14 @@
   display: block;
 }
 
-/* Small screens: responsive bottom dock so the chat stays reachable and readable */
-@media (max-width: 768px) {
+/* Mobile & tablet (< 960px): unscaled bottom dock & full-size readable modals */
+@media (max-width: 959px) {
   .tw-chat-root {
     position: fixed;
     left: 12px;
     right: 12px;
     top: auto;
-    bottom: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
     width: auto;
     max-width: none;
     gap: 8px;
@@ -757,18 +757,27 @@
   .tw-chat-launcher {
     width: 100%;
     max-width: 100%;
-    border-radius: 4px;
-    height: 44px;
-    font-size: 14px;
+    border-radius: 0;
+    height: 46px;
+    font-size: 15px;
   }
 
   .tw-chat-backdrop {
-    padding: 12px;
+    padding: 16px 14px max(16px, env(safe-area-inset-bottom));
   }
 
   .tw-chat-panel {
     width: 100%;
-    height: min(88dvh, 640px);
+    height: min(90dvh, 680px);
+  }
+
+  .tw-gallery-dialog {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .tw-gallery-nav {
+    width: 34px;
+    height: 48px;
   }
 
   .tw-chat-title {
