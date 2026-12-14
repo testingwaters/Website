@@ -1,0 +1,40 @@
+{
+  "gitbook": [
+    "https://gitbook.testingwaters.in/llms.txt"
+  ],
+  "blogspot": [
+    "https://tstngwtrs.blogspot.com/"
+  ],
+  "githubUsers": [
+    "vykrum"
+  ],
+  "discourseUsers": [
+    "https://forum.dynamobim.com/u/vikram_subbaiah/summary"
+  ],
+  "links": [
+    {
+      "title": "Testing Waters on Instagram",
+      "url": "https://www.instagram.com/tstngwtrs/",
+      "discipline": "Architecture, Interiors, Ideas",
+      "notes": "Studio updates, sketches, and architectural photography."
+    },
+    {
+      "title": "Vikram Subbaiah on LinkedIn",
+      "url": "https://www.linkedin.com/in/vikramsubbaiah",
+      "discipline": "Architecture, Digital",
+      "notes": "Professional profile, architecture practice, and BIM/design computation background."
+    },
+    {
+      "title": "Testing Waters on X",
+      "url": "https://x.com/tstngwtrs",
+      "discipline": "Architecture, Ideas",
+      "notes": "Studio updates and design commentary."
+    },
+    {
+      "title": "Testing Waters on Facebook",
+      "url": "https://www.facebook.com/testingwaters.architecture",
+      "discipline": "Architecture, Interiors",
+      "notes": "Studio page and project updates."
+    }
+  ]
+}

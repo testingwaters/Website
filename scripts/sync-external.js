@@ -6,9 +6,20 @@ const path = require("path");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const EXTERNAL_DIR = path.join(ROOT_DIR, "knowledge", "external");
-const GITBOOK_LLMS_URL = "https://gitbook.testingwaters.in/llms.txt";
-const BLOGSPOT_FEED_URL = "https://tstngwtrs.blogspot.com/feeds/posts/default?alt=json&max-results=50";
-const GITHUB_USER = "vykrum";
+const SOURCES_PATH = path.join(ROOT_DIR, "knowledge", "external-sources.json");
+
+function loadSources() {
+  if (!fs.existsSync(SOURCES_PATH)) {
+    return {
+      gitbook: ["https://gitbook.testingwaters.in/llms.txt"],
+      blogspot: ["https://tstngwtrs.blogspot.com/"],
+      githubUsers: ["vykrum"],
+      discourseUsers: ["https://forum.dynamobim.com/u/vikram_subbaiah/summary"],
+      links: []
+    };
+  }
+  return JSON.parse(fs.readFileSync(SOURCES_PATH, "utf8"));
+}
 
 function cleanGitBookUrl(url) {
   return String(url || "").replace(/\/llms\.txt$/i, "").replace(/\.md$/i, "");
@@ -84,7 +95,7 @@ function buildGitBookMarkdown(sections) {
   return blocks.join("\n\n---\n\n") + "\n";
 }
 
-function buildGitHubMarkdown(repos, hyweReadme) {
+function buildGitHubMarkdown(repos, hyweReadme, username) {
   const own = repos.filter((r) => !r.fork && !r.archived);
   const blocks = [];
 
@@ -113,60 +124,17 @@ function buildGitHubMarkdown(repos, hyweReadme) {
     }).join("\n");
     const repoTags = others.slice(0, 15).map((r) => r.name.toLowerCase()).join(", ");
     blocks.push([
-      `# GitHub Open-Source & BIM Tools (vykrum)`,
+      `# GitHub Open-Source & BIM Tools (${username})`,
       `Discipline: Digital, Ideas`,
-      `Tags: github, vykrum, open source, bim, dynamo, revit, computation, ${repoTags}`,
+      `Tags: github, ${username.toLowerCase()}, open source, bim, dynamo, revit, computation, ${repoTags}`,
       "",
-      `Public repositories and computational design tools by Vikram Subbaiah (https://github.com/${GITHUB_USER}):`,
+      `Public repositories and computational design tools by Vikram Subbaiah (https://github.com/${username}):`,
       "",
       lines
     ].join("\n"));
   }
 
   return blocks.join("\n\n---\n\n") + "\n";
-}
-
-async function syncGitBook() {
-  const res = await fetch(GITBOOK_LLMS_URL, { headers: { "User-Agent": "TestingWaters-KB-Sync" } });
-  if (!res.ok) throw new Error(`GitBook fetch failed (${res.status})`);
-  const text = await res.text();
-  const sections = parseGitBookLlms(text);
-  const md = buildGitBookMarkdown(sections);
-  fs.writeFileSync(path.join(EXTERNAL_DIR, "gitbook-scrapbook.md"), md, "utf8");
-  console.log(`Synced GitBook Scrapbook (${sections.length} sections)`);
-}
-
-async function syncGitHub() {
-  const headers = {
-    "Accept": "application/vnd.github+json",
-    "User-Agent": "TestingWaters-KB-Sync"
-  };
-  const res = await fetch(
-    `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`,
-    { headers }
-  );
-  if (!res.ok) throw new Error(`GitHub API failed (${res.status})`);
-  const repos = await res.json();
-
-  let hyweReadme = "";
-  try {
-    const rm = await fetch(`https://raw.githubusercontent.com/${GITHUB_USER}/Hywe/main/README.md`, { headers });
-    if (rm.ok) {
-      const raw = await rm.text();
-      hyweReadme = raw
-        .replace(/^#.*$/gm, "")
-        .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
-        .replace(/\r\n/g, "\n")
-        .trim()
-        .slice(0, 500);
-    }
-  } catch (_) {}
-
-  const md = buildGitHubMarkdown(Array.isArray(repos) ? repos : [], hyweReadme);
-  if (md.trim()) {
-    fs.writeFileSync(path.join(EXTERNAL_DIR, "github-vykrum.md"), md, "utf8");
-    console.log(`Synced GitHub repos for ${GITHUB_USER} (${repos.length} total)`);
-  }
 }
 
 function stripHtml(html) {
@@ -182,14 +150,14 @@ function stripHtml(html) {
     .trim();
 }
 
-function buildBlogspotMarkdown(entries) {
+function buildBlogspotMarkdown(entries, fallbackUrl) {
   const blocks = [];
 
   for (const e of entries) {
     const title = (e.title && e.title.$t || "").trim();
     if (!title) continue;
     const alt = Array.isArray(e.link) ? e.link.find((l) => l.rel === "alternate") : null;
-    const url = alt ? alt.href : "https://tstngwtrs.blogspot.com/";
+    const url = alt ? alt.href : fallbackUrl;
     const published = (e.published && e.published.$t || "").slice(0, 10);
     const cats = Array.isArray(e.category) ? e.category.map((c) => c.term).filter(Boolean) : [];
     const rawBody = (e.content && e.content.$t) || (e.summary && e.summary.$t) || "";
@@ -213,27 +181,141 @@ function buildBlogspotMarkdown(entries) {
   return blocks.join("\n\n---\n\n") + "\n";
 }
 
-async function syncBlogspot() {
-  const res = await fetch(BLOGSPOT_FEED_URL, { headers: { "User-Agent": "TestingWaters-KB-Sync" } });
+async function syncGitBook(llmsUrl) {
+  const res = await fetch(llmsUrl, { headers: { "User-Agent": "TestingWaters-KB-Sync" } });
+  if (!res.ok) throw new Error(`GitBook fetch failed (${res.status})`);
+  const text = await res.text();
+  const sections = parseGitBookLlms(text);
+  const md = buildGitBookMarkdown(sections);
+  const slug = new URL(llmsUrl).hostname.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+  fs.writeFileSync(path.join(EXTERNAL_DIR, `gitbook-${slug}.md`), md, "utf8");
+  console.log(`Synced GitBook ${llmsUrl} (${sections.length} sections)`);
+}
+
+async function syncGitHub(username) {
+  const headers = {
+    "Accept": "application/vnd.github+json",
+    "User-Agent": "TestingWaters-KB-Sync"
+  };
+  const res = await fetch(
+    `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`,
+    { headers }
+  );
+  if (!res.ok) throw new Error(`GitHub API failed (${res.status})`);
+  const repos = await res.json();
+
+  let hyweReadme = "";
+  try {
+    const rm = await fetch(`https://raw.githubusercontent.com/${encodeURIComponent(username)}/Hywe/main/README.md`, { headers });
+    if (rm.ok) {
+      const raw = await rm.text();
+      hyweReadme = raw
+        .replace(/^#.*$/gm, "")
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+        .replace(/\r\n/g, "\n")
+        .trim()
+        .slice(0, 500);
+    }
+  } catch (_) {}
+
+  const md = buildGitHubMarkdown(Array.isArray(repos) ? repos : [], hyweReadme, username);
+  if (md.trim()) {
+    fs.writeFileSync(path.join(EXTERNAL_DIR, `github-${username.toLowerCase()}.md`), md, "utf8");
+    console.log(`Synced GitHub repos for ${username} (${repos.length} total)`);
+  }
+}
+
+async function syncBlogspot(blogUrl) {
+  const base = String(blogUrl || "").replace(/\/+$/, "");
+  const feedUrl = `${base}/feeds/posts/default?alt=json&max-results=50`;
+  const res = await fetch(feedUrl, { headers: { "User-Agent": "TestingWaters-KB-Sync" } });
   if (!res.ok) throw new Error(`Blogspot fetch failed (${res.status})`);
   const data = await res.json();
   const entries = (data && data.feed && Array.isArray(data.feed.entry)) ? data.feed.entry : [];
-  const md = buildBlogspotMarkdown(entries);
+  const md = buildBlogspotMarkdown(entries, base);
   if (md.trim()) {
-    fs.writeFileSync(path.join(EXTERNAL_DIR, "blogspot-tstngwtrs.md"), md, "utf8");
-    console.log(`Synced Blogspot (${entries.length} posts)`);
+    const slug = new URL(base).hostname.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+    fs.writeFileSync(path.join(EXTERNAL_DIR, `blogspot-${slug}.md`), md, "utf8");
+    console.log(`Synced Blogspot ${base} (${entries.length} posts)`);
+  }
+}
+
+async function syncDiscourse(summaryUrl) {
+  const cleanUrl = String(summaryUrl || "").replace(/\.json$/i, "").replace(/\/+$/, "");
+  const jsonUrl = `${cleanUrl}.json`;
+  const res = await fetch(jsonUrl, { headers: { "User-Agent": "TestingWaters-KB-Sync" } });
+  if (!res.ok) throw new Error(`Discourse fetch failed (${res.status})`);
+  const data = await res.json();
+  const summary = data && data.user_summary ? data.user_summary : {};
+  const topics = Array.isArray(data && data.topics) ? data.topics : [];
+  const topicMap = new Map(topics.map((t) => [t.id, t]));
+  const origin = new URL(cleanUrl).origin;
+
+  const topReplies = Array.isArray(summary.replies) ? summary.replies.slice(0, 12) : [];
+  const topTopics = Array.isArray(summary.topics) ? summary.topics.slice(0, 8) : [];
+  const featured = [];
+  const seenIds = new Set();
+
+  for (const item of [...topTopics, ...topReplies]) {
+    const t = topicMap.get(item.topic_id) || item;
+    if (!t || !t.id || seenIds.has(t.id) || !t.title) continue;
+    seenIds.add(t.id);
+    const url = t.slug ? `${origin}/t/${t.slug}/${t.id}` : `${origin}/t/${t.id}`;
+    featured.push(`- **${t.title}**: ${url}`);
+  }
+
+  const md = [
+    "# Dynamo BIM & DesignScript Contributions (Vikram Subbaiah)",
+    "Discipline: Digital, Ideas",
+    "Tags: dynamo, revit, designscript, design script, bim, automation, forum, community, solutions, vikram subbaiah, digital",
+    "",
+    `Vikram Subbaiah is a longtime contributor on ${origin} (${cleanUrl}), with **${summary.post_count || 0} posts**, **${summary.solved_count || 0} accepted solutions**, and **${summary.likes_received || 0} likes received**.`,
+    "",
+    featured.length ? "### Notable Topics & Solutions\n" + featured.join("\n") : ""
+  ].filter(Boolean).join("\n") + "\n";
+
+  const slug = new URL(cleanUrl).hostname.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+  fs.writeFileSync(path.join(EXTERNAL_DIR, `discourse-${slug}.md`), md, "utf8");
+  console.log(`Synced Discourse ${cleanUrl} (${summary.post_count || 0} posts, ${summary.solved_count || 0} solutions)`);
+}
+
+function syncCuratedLinks(links) {
+  if (!Array.isArray(links) || links.length === 0) return;
+  const blocks = links.filter((l) => l && l.title && l.url).map((l) => [
+    `# ${l.title}`,
+    l.discipline ? `Discipline: ${l.discipline}` : "",
+    `Tags: external, link, ${l.title.toLowerCase()}`,
+    "",
+    l.notes || l.title,
+    "",
+    `- **Link:** ${l.url}`
+  ].filter(Boolean).join("\n"));
+
+  if (blocks.length > 0) {
+    fs.writeFileSync(path.join(EXTERNAL_DIR, "curated-links.md"), blocks.join("\n\n---\n\n") + "\n", "utf8");
+    console.log(`Synced ${blocks.length} curated external links`);
   }
 }
 
 async function main() {
   fs.mkdirSync(EXTERNAL_DIR, { recursive: true });
-  for (const [label, fn] of [["GitBook", syncGitBook], ["GitHub", syncGitHub], ["Blogspot", syncBlogspot]]) {
+  const sources = loadSources();
+  const tasks = [];
+
+  for (const url of sources.gitbook || []) tasks.push([`GitBook (${url})`, () => syncGitBook(url)]);
+  for (const user of sources.githubUsers || []) tasks.push([`GitHub (${user})`, () => syncGitHub(user)]);
+  for (const url of sources.blogspot || []) tasks.push([`Blogspot (${url})`, () => syncBlogspot(url)]);
+  for (const url of sources.discourseUsers || []) tasks.push([`Discourse (${url})`, () => syncDiscourse(url)]);
+
+  for (const [label, fn] of tasks) {
     try {
       await fn();
     } catch (err) {
       console.warn(`Warning: ${label} sync skipped (${err.message})`);
     }
   }
+
+  syncCuratedLinks(sources.links);
 }
 
 main();
