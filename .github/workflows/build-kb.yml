@@ -5,6 +5,8 @@ on:
     branches:
       - main
       - master
+  schedule:
+    - cron: "0 3 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -28,19 +30,22 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Sync external GitBook & GitHub sources
+        run: node scripts/sync-external.js
+
       - name: Build generated/studio-kb.json
         run: node scripts/build-kb.js
 
-      - name: Commit updated studio-kb.json
+      - name: Commit updated KB & synced sources
         run: |
-          if git diff --quiet generated/studio-kb.json && [ -z "$(git ls-files --others --exclude-standard generated/studio-kb.json)" ]; then
-            echo "No changes to generated/studio-kb.json"
+          if git diff --quiet generated/studio-kb.json knowledge/external && [ -z "$(git ls-files --others --exclude-standard generated/studio-kb.json knowledge/external)" ]; then
+            echo "No changes to generated/studio-kb.json or knowledge/external"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add generated/studio-kb.json
-          git commit -m "chore(kb): rebuild generated/studio-kb.json [skip ci]"
+          git add generated/studio-kb.json knowledge/external
+          git commit -m "chore(kb): sync external sources and rebuild studio-kb.json [skip ci]"
           git push
 
       - name: Upload GitHub Pages artifact
