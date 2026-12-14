@@ -137,22 +137,23 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
-  padding: 8px 12px;
+  gap: 10px 14px;
+  padding: 10px 14px;
   background: rgba(28, 28, 28, 0.94);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .tw-chat-contact-note {
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: bold;
   line-height: 1.35;
-  color: #cccccc;
+  color: #f2f2f2;
 }
 
 .tw-chat-contact-icons {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-shrink: 0;
 }
 
@@ -160,9 +161,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
-  color: #e6e6e6;
+  width: 28px;
+  height: 28px;
+  color: #f2f2f2;
   text-decoration: none;
   transition: color 150ms ease, transform 150ms ease;
 }
@@ -175,8 +176,8 @@
 }
 
 .tw-chat-contact-icons svg {
-  width: 17px;
-  height: 17px;
+  width: 21px;
+  height: 21px;
   display: block;
 }
 
@@ -746,7 +747,17 @@
   }
 
   .tw-chat-contact-note {
-    font-size: 13px;
+    font-size: 14.5px;
+  }
+
+  .tw-chat-contact-icons a {
+    width: 32px;
+    height: 32px;
+  }
+
+  .tw-chat-contact-icons svg {
+    width: 23px;
+    height: 23px;
   }
 
   .tw-chat-messages {

@@ -37,6 +37,7 @@ function slugify(text) {
 function formatCaption(filename) {
   const base = path.basename(filename, path.extname(filename));
   return base
+    .replace(/^\d+[-_]+/, "")
     .replace(/[-_]+/g, " ")
     .replace(/\b\w/g, (ch) => ch.toUpperCase())
     .trim();
@@ -53,7 +54,7 @@ function collectMediaFiles(folderRelPath) {
 
   function walk(dir) {
     const entries = fs.readdirSync(dir, { withFileTypes: true })
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
 
     for (const entry of entries) {
       if (entry.name.startsWith(".")) continue;
