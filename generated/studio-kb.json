@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T09:19:29.852Z",
+  "generatedAt": "2026-12-14T09:23:07.488Z",
   "studio": {
     "name": "Testing Waters",
     "tagline": "For Everything A Reason",
@@ -392,18 +392,6 @@
           "name": "testing_waters-residence2-9.webp",
           "type": "image",
           "caption": "Testing Waters Residence2 9"
-        },
-        {
-          "path": "media/projects/2007-001-din/testing_waters-residence2-rendering1.webp",
-          "name": "testing_waters-residence2-rendering1.webp",
-          "type": "image",
-          "caption": "Testing Waters Residence2 Rendering1"
-        },
-        {
-          "path": "media/projects/2007-001-din/testing_waters-residence2-rendering2.webp",
-          "name": "testing_waters-residence2-rendering2.webp",
-          "type": "image",
-          "caption": "Testing Waters Residence2 Rendering2"
         }
       ],
       "tags": [
