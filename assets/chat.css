@@ -11,7 +11,7 @@
   flex-direction: column;
   gap: 12px;
   padding-bottom: 32px;
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   color: #f2f2f2;
 }
 
@@ -38,7 +38,7 @@
   letter-spacing: 0.02em;
   cursor: pointer;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+  transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tw-chat-launcher:hover,
@@ -108,8 +108,9 @@
 }
 
 .tw-chat-title {
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 12px;
-  font-weight: bold;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #ffffff;
@@ -500,8 +501,9 @@
 }
 
 .tw-gallery-title {
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 13px;
-  font-weight: bold;
+  font-weight: 600;
   color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
@@ -516,6 +518,7 @@
 }
 
 .tw-gallery-counter {
+  font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   color: #b8b8b8;
 }
