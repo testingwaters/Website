@@ -1,0 +1,951 @@
+# Testing Waters — Complete Knowledge & Project Digest
+
+> Testing Waters (est. 2004) — For Everything A Reason. Led by Vikram Subbaiah. 821, 4th A Cross, 9th Main, 1st Block, Kalyan Nagar, Bangalore 560043. Phone: +91 98864 02289. Email: vikram@testingwaters.net. Website: https://www.testingwaters.net/
+
+## Projects
+
+### Museum of Industrial Destruction, Bhopal (2005-002-BPL) _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/projects/2005-002-bpl/details.md
+
+Competition entry for the **Development of a Memorial Complex & Museum of Industrial Destruction** at the former Union Carbide site in Bhopal (2005).
+
+- **Project Code**: 2005-002-BPL
+- **Location**: Bhopal, Madhya Pradesh
+- **Type**: Design competition — Memorial Complex & Museum of Industrial Destruction
+
+### Four-Phase Design Strategy
+- **Phase 1 — Site & Groundwater Remediation**: Conservation of the landmark MIC and Sevin plant structures at Ground Zero; excavation and secure containment of contaminated solid material in 40' aluminium freight containers (stacked on site as a stark visual reminder prior to treatment); and groundwater remediation ponds integrated into the landscape.
+- **Phase 2 — Entrance Arch & Memorial**:
+  - **"Last Gasp" Entrance Arch**: A sweeping, ribbed sculptural arch clad in strawboard panels portraying a dying man deprived of clean air.
+  - **"Memorial of Industrial Destruction"**: A central chimney symbolizing industry surrounded by a fragmented, crumbling structural frame, an always-lit eternal flame at its base, and flanking walls inscribed with the names of documented victims—forming the entry threshold to the museum.
+  - **Gardens of Madhya Pradesh**: Landscaped loops representing the agro-climatic zones of Madhya Pradesh.
+- **Phase 3 — Museum of Industrial Destruction**: A circular museum complex encircling the conserved Ground Zero plant structures, housing galleries, sculpture gallery, theater, conference spaces, and stacked container towers.
+- **Phase 4 — Slum Redevelopment**: Modular precast housing utilizing the airspace above the adjacent railway corridor, alongside ongoing bioremediation research facilities.
+
+### Key Materials
+- **Strawboard Panels**: Agro-waste cladding panels (wheat, rye, and sunflower stalks) for the Entrance Arch and Museum shell.
+- **Flyash Concrete**: Up to 30% flyash replacement for Portland cement.
+- **Stabilized Mud Blocks**: Low-energy, locally produced blocks using stabilized mud mortar.
+
+---
+
+### Yogeshwar Rao Residence (2005-004-YOG) _(Architecture)_
+Source: https://www.testingwaters.net/knowledge/projects/2005-004-yog/details.md
+
+Remodelled an old residence for Yogeshwar Rao in Secunderabad (2005).
+
+- **Project Code**: 2005-004-YOG
+- **Client**: Yogeshwar Rao
+- **Location**: Secunderabad
+- **Scope**: Residence remodelling
+
+---
+
+### School Campus Design Proposal (2006-001-WRL) _(Architecture)_
+Source: https://www.testingwaters.net/knowledge/projects/2006-001-wrl/details.md
+
+Design proposal for a school campus (2006).
+
+- **Project Code**: 2006-001-WRL
+- **Type**: Design proposal — School campus
+
+---
+
+### Dinesh AR Residence (2007-001-DIN) _(Architecture)_
+Source: https://www.testingwaters.net/knowledge/projects/2007-001-din/details.md
+
+Sculptural residence designed for Dinesh AR (2007).
+
+- **Project Code**: 2007-001-DIN
+- **Client**: Dinesh AR
+- **Character**: Sculptural residence
+
+---
+
+### Anumitha & Rajaram Residence (2008-012-RAJ) _(Alternate, Architecture)_
+Source: https://www.testingwaters.net/knowledge/projects/2008-012-raj/details.md
+
+Residence designed for **Anumitha and Rajaram** (2008), combining alternative low-carbon construction systems with passive climate sensitivity.
+
+- **Clients**: Anumitha & Rajaram
+- **Project Code**: 2008-012-RAJ
+- **Disciplines**: Alternate, Architecture
+- **Materials & Systems**: Compressed Stabilized Earth Blocks (CSEB), filler slabs, and encaustic (Athangudi) floor tiles
+
+---
+
+### RAise India Homes (2020) _(Architecture, Alternate, Ideas)_
+Source: https://www.testingwaters.net/knowledge/projects/2020-raise-india-homes/details.md
+
+Design competition entry for RAise India Homes (2020), proposing a modular building concept. Shortlisted among the top 20 entries.
+
+- **Year**: 2020
+- **Type**: Design competition — Modular building concept
+- **Recognition**: Shortlisted among the top 20
+
+---
+
+### Museum in Bamiyan, Afghanistan _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/projects/bamiyan-museum/details.md
+
+Design competition entry for a museum in Bamiyan, Afghanistan.
+
+- **Location**: Bamiyan, Afghanistan
+- **Type**: Design competition — Museum
+
+---
+
+### Street Pavement Tracks & Street Furniture Modules _(Architecture, Ideas, Planning)_
+Source: https://www.testingwaters.net/knowledge/projects/street-tracks-furniture/details.md
+
+Submission for an Urban Design Competition proposing reorganized street pavement tracks and stackable street furniture modules to enable emergency vehicles and improve accessibility.
+
+- **Type**: Urban Design Competition submission
+- **Problem**: Emergency vehicles (ambulances, fire tenders, and other first responders) are unable to reach destinations quickly when street traffic is dense and slow moving.
+- **Solution**: Reorganize existing pavement space so emergency vehicles can move smoothly along pavements while also improving accessibility for wheelchair-bound, differently-abled pedestrians.
+- **Street Pavement Tracks**:
+  - **Drain Track**: Storm water drain running along streets (not always covered).
+  - **Footway Track**: Path used by pedestrians (paved or unpaved).
+  - **Cycle Track**: Path dedicated to cyclists, usually unseparated from the carriageway.
+  - **Tree Track**: Stretch between trees, usually considered part of the pavement.
+- **Two-Point Agenda**:
+  1. Carve out an **Emergency Track** at least 3.5 m wide by reorganizing existing space and tracks.
+  2. Create a dedicated **Street Furniture Track** hosted by either the **Drain Track** or **Tree Track**.
+- **Street Furniture Modules**: A stackable modular post system (structural **Core** + non-structural **Cover** + **End Connectors**) rather than a one-size-fits-all design, allowing posts of varying heights to host different street furniture components across changing contexts.
+
+---
+
+### Swedavia Airport Noise Barrier _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/projects/swedavia-noise-barrier/details.md
+
+Design competition entry for a noise barrier for Swedavia Airport.
+
+- **Type**: Design competition — Noise barrier
+- **Client / Context**: Swedavia Airport
+
+## Studio & Discipline Q&A
+
+### Do you design sustainable, passive-climate, or off-grid homes? _(Alternate)_
+Source: https://www.testingwaters.net/knowledge/questions/alternate.md
+
+Yes. When conventional approaches don't fit, we design low-carbon and climate-responsive solutions:
+
+- Passive solar shading, cross-ventilation, and daylighting strategies to reduce cooling loads
+- Rainwater harvesting, recharge pits, and water-resilient site systems
+- Alternative, low-carbon, and locally sourced material assemblies
+
+---
+
+### Can you help design and build a new house on a plot of land? _(Architecture)_
+Source: https://www.testingwaters.net/knowledge/questions/architecture.md
+
+Yes. We handle end-to-end architectural design for new homes and buildings:
+
+- Site feasibility, zoning checks, and solar/wind orientation studies
+- Concept massing, floor plans, and 3D BIM models
+- Permit, tender, and Good for Construction (GFC) drawing sets
+- Consultant and site coordination through completion
+
+---
+
+### Do you design custom facades, bespoke furniture, or spatial graphics? _(Design)_
+Source: https://www.testingwaters.net/knowledge/questions/design.md
+
+Yes. Beyond full buildings and interiors, our Design practice tackles custom tectonic elements, furniture, and spatial identity where craft and engineering meet:
+
+- Custom facade assemblies and architectural detailing
+- Bespoke furniture and object prototyping
+- Wayfinding, signage, and spatial graphics
+
+---
+
+### Do you offer Revit, Dynamo, or BIM automation services? _(Digital)_
+Source: https://www.testingwaters.net/knowledge/questions/digital.md
+
+Yes. We provide computational design and BIM automation for complex projects and design teams:
+
+- Parametric and generative geometry modeling
+- Revit / Dynamo workflow automation and custom scripts
+- Multi-discipline 3D BIM coordination, clash detection, and fabrication-ready data
+
+---
+
+### Do you take on early-stage concepts, prototypes, or design competitions? _(Ideas)_
+Source: https://www.testingwaters.net/knowledge/questions/ideas.md
+
+Yes. Our Ideas studio focuses on early-stage design research, competitions, and prototypes when a brief calls for fresh, unconventional thinking:
+
+- Design charrettes and early feasibility/concept studies
+- Experimental spatial typologies and prototypes
+- Competition entries and pitch visualization
+
+---
+
+### Do you offer interior design and custom furniture or millwork? _(Interiors)_
+Source: https://www.testingwaters.net/knowledge/questions/interiors.md
+
+Yes. Our interiors work treats spatial proportion, natural and artificial light, and custom joinery as an extension of the architecture:
+
+- Space planning and cohesive material palettes
+- Lighting, fixture, and custom millwork/joinery detailing
+- Bespoke furniture, custom facade details, and wayfinding
+- Turnkey contractor coordination
+
+---
+
+### Do you handle master planning and landscape design? _(Landscape)_
+Source: https://www.testingwaters.net/knowledge/questions/landscape.md
+
+Yes. We integrate site planning, topography, water, and planting into one cohesive whole:
+
+- Site analysis, phasing, and circulation planning
+- Terrain grading and stormwater management
+- Courtyards, terraces, campus grounds, and native planting
+
+---
+
+### What plot sizes and site types do you work with? _(Planning)_
+Source: https://www.testingwaters.net/knowledge/questions/planning.md
+
+We work across all plot sizes and site conditions—from compact urban plots to large multi-acre campuses:
+
+- **Compact Urban Plots** (e.g., 20×30 ft, 30×40 ft, 40×60 ft): Careful daylighting, vertical volume, ventilation shafts, and space-efficient planning make small footprints feel generous.
+- **Larger Residential & Corner Plots** (50×80 ft and up): Greater flexibility for courtyards, indoor-outdoor transitions, setbacks, and landscape integration.
+- **Irregular, Narrow, or Sloped Sites**: Treated as design opportunities—using split levels, stepped foundations, and custom orientation rather than flattening the site.
+- **Multi-Acre & Campus Sites**: Phased master planning, road/pedestrian circulation, and stormwater/terrain strategy.
+
+---
+
+### Can you inspect a plot or existing property before I buy it? _(Planning)_
+Source: https://www.testingwaters.net/knowledge/questions/planning.md
+
+Yes. A pre-purchase feasibility check helps you avoid costly surprises before committing to a property:
+
+- Review usable buildable area after setbacks, road-widening, and local bye-laws
+- Check orientation, natural light, drainage/flooding risk, and access
+- For existing buildings, assess structural condition and realistic renovation vs rebuild potential
+
+---
+
+### Do you renovate or remodel existing homes and buildings? _(Revitalization)_
+Source: https://www.testingwaters.net/knowledge/questions/revitalization.md
+
+Yes. We specialize in adaptive reuse and structural transformation—giving existing buildings a second life without tearing them down:
+
+- Building audits and as-built 3D/BIM documentation
+- Layout reconfiguration, natural light improvements, and facade upgrades
+- Structural and MEP retrofit coordination
+- Phased renovations for occupied homes or offices
+
+---
+
+### How do I start a project or contact Testing Waters?
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+Testing Waters is based in Kalyan Nagar, Bangalore (est. 2004) and led by Principal Architect **Vikram Subbaiah**.
+
+- **Phone / WhatsApp**: +91 98864 02289
+- **Email**: vikram@testingwaters.net
+- **Office**: 821, 4th A Cross, 9th Main, 1st Block, Kalyan Nagar, Bangalore 560043
+
+To get started, share your site location, approximate plot or built-up area, project type (new build, renovation, interiors, or BIM/planning), and rough target timeline so we can schedule an initial conversation.
+
+---
+
+### What types of projects does Testing Waters take on?
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+Testing Waters works across the full lifecycle of a space—from early site feasibility and master planning to architecture, interiors, landscape, and custom detailing:
+
+- **Residential**: Independent homes, villas, multi-family apartments, and farmhouses.
+- **Commercial & Workspaces**: Offices, retail spaces, studios, hospitality, and mixed-use buildings.
+- **Renovations & Adaptive Reuse**: Upgrading or reconfiguring existing structures without unnecessary demolition.
+- **Interiors & Custom Design**: Space planning, lighting, bespoke furniture, and custom joinery.
+- **Master Planning & Landscape**: Site layout, phasing, terrain grading, stormwater, and native planting.
+- **BIM & Computational Design**: Revit/Dynamo automation, parametric geometry, and 3D coordination.
+
+---
+
+### What is the typical design and construction process from start to finish?
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+Every project moves through structured, transparent stages:
+
+1. **Discovery & Feasibility**: Review your brief, budget goals, site survey, soil/topography, and local zoning/bye-laws (setbacks, FAR, height limits).
+2. **Conceptualize (Concept Design)**: Explore massing, spatial flow, solar/wind orientation, and initial 3D views until the core direction is locked.
+3. **Realize (Design Development & BIM)**: Develop coordinated 3D BIM models, material palettes, structural and MEP (electrical, plumbing, HVAC) integration, and statutory/sanction drawings.
+4. **Materialize (Tender & GFC Documentation)**: Issue Good for Construction (GFC) working drawings, Bills of Quantities (BOQ), and specifications for contractor bidding.
+5. **Site Coordination**: Periodic site visits at key structural and finishing milestones to verify execution against design intent.
+
+---
+
+### How long does a project take? What are typical timelines?
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+Timelines vary by project scale, approvals, and site conditions, but typical ranges are:
+
+- **Concept & Feasibility**: 3 to 6 weeks depending on site complexity and iterations.
+- **Design Development, BIM & GFC Drawings**: 6 to 12 weeks for a typical residence; larger commercial or multi-unit projects take longer.
+- **Statutory / Plan Approvals**: Runs in parallel where possible; municipal processing times depend on the local authority.
+- **Construction**: Typically 10 to 18+ months for an independent home, and 4 to 8 months for standalone interior fit-outs.
+
+Clear, timely decisions during the concept and material-selection stages are the single biggest factor in keeping a project on schedule.
+
+---
+
+### How does your fee structure and pricing work?
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+Studio fees are structured transparently around scope, built-up area, and deliverables—never one-size-fits-all:
+
+- **Full-Scope Architecture / Interiors**: Typically structured either as a milestone-based fee per square foot or a percentage of estimated construction cost, billed across clear stages (Concept, Design Development/BIM, Tender/GFC, and Site Coordination).
+- **Focused / Advisory Scope**: Feasibility studies, pre-purchase site evaluations, competition concepts, or Revit/Dynamo BIM automation can be scoped as fixed-fee engagements.
+- **Third-Party Consultants**: Specialized surveys (topographic/total station), geotechnical soil testing, structural engineering, MEP consultants, and statutory liaison fees are separate from architectural fees unless bundled by agreement.
+
+Share your approximate area and scope by phone/WhatsApp (+91 98864 02289) or email (vikram@testingwaters.net) for a tailored proposal.
+
+---
+
+### How do site visits and construction supervision work?
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+Site visits happen at two distinct points:
+
+- **Pre-Design / Feasibility Visit**: We inspect the plot or existing building to assess access, neighbouring structures, sun path, breeze, vegetation, and visible constraints before designing.
+- **During Construction**: Testing Waters provides periodic milestone-based site visits (for example at foundation/plinth, slab/structural stages, masonry, MEP rough-in, and key interior finishes) to review progress and clarify drawings with the contractor.
+- **Day-to-Day Supervision**: Full-time daily site supervision is handled by your contractor's site engineer or an appointed Project Management Consultant (PMC); for projects outside Bangalore, we combine milestone visits with remote photo/video/BIM reviews.
+
+---
+
+### Do you handle municipal approvals, structural engineering, and MEP consultants?
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+Architectural design is coordinated closely with statutory and engineering requirements:
+
+- **Sanction / Permit Drawings**: We prepare architectural drawings formatted for local municipal submission; formal filing and liaison are typically handled with a local licensed liaison/engineer.
+- **Structural & MEP**: We work alongside structural, electrical, plumbing, and HVAC consultants (either your preferred engineers or trusted specialists we recommend) and integrate their inputs into our BIM model.
+- **Surveys & Soil Testing**: A topographic land survey and geotechnical soil report are recommended early so foundation and grading decisions are grounded in real site data.
+
+---
+
+### Do you also handle construction, or only design? What about contractors and BOQs?
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+Testing Waters is primarily a design and architectural practice, with structured support through execution:
+
+- **Design + Tender + Site Coordination**: We prepare detailed GFC drawings and Bills of Quantities (BOQ) so you can invite transparent, apples-to-apples quotes from contractors.
+- **Contractor Selection**: You can bring your own contractor or invite contractors we have worked with previously; we help review bids technically.
+- **Turnkey Interiors / Specialized Packages**: Select interior or custom-fabrication scopes can be coordinated with vetted execution partners on request.
+
+---
+
+### What deliverables do I receive (drawings, 3D views, BIM)?
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+Depending on your project scope, deliverables typically include:
+
+- **Concept Stage**: Site analysis, 2D spatial layouts, and 3D massing/concept views to visualize form and light.
+- **Design Development**: Coordinated 3D BIM views, material/finish schedules, and elevation/section studies.
+- **Execution Stage**: Dimensioned Good for Construction (GFC) architectural drawings, door/window schedules, joinery/millwork details, and BOQs for tendering.
+
+---
+
+### Where does Testing Waters take on projects?
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+Our studio is in **Kalyan Nagar, Bangalore**, where we handle full site-coordinated architecture, interiors, and landscape projects. For master planning, concept design, and Revit/BIM automation, we also collaborate remotely with clients and teams across India and internationally.
+
+---
+
+### What does "For Everything A Reason" mean at Testing Waters?
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+**For Everything A Reason (F.E.A.R.)** is our core design principle: every spatial layout, material choice, and structural detail should be grounded in site context, climate, human proportion, and construction logic rather than arbitrary ornament.
+
+---
+
+### Show me Testing Waters projects and photos
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+Browse Testing Waters' projects by discipline or select a project below to open its gallery. You can also ask about a specific client, location, or material (for example, *"CSEB"*, *"Bhopal"*, or *"Secunderabad"*).
+
+## Research, Computation & External Publications
+
+### Hywe Syntax as main Interface along with Slider Interface at bottom (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Below is the code in main.fs that includes both interfaces module Hywe.Client.Main open Elmish open Bolero open Bolero.Html open Hexel open Coxel open Shape open Bridge open Parse type Model = { shp1 : int sqn1 : int scl1 : int cxl0001 : int cxl0002 : int cxl0…
+- **Published:** 2024-07-29
+- **Post:** https://tstngwtrs.blogspot.com/2024/07/hywe-syntax-as-main-interface-along.html
+
+---
+
+### Prototype final (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+module Hexel = /// < summary > Hexel is a location representing an irregular hexagonal module. /// Collections of hexels in a hexagonal grid form Coxels. /// A hexel can have a maximum of six neighbouring/adjacent hexels. /// All neighbouring hexels share at l…
+- **Published:** 2024-03-28
+- **Post:** https://tstngwtrs.blogspot.com/2024/03/prototype-final.html
+
+---
+
+### Clusters with Labels (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+All known issues with clusters addressed in the current version. Hexel.fsx module Hexel [< Struct >] type Hxl = | OG of int * int [< Struct >] type Sqn = // Vertical,Horizontal,Clockwise,Anticlockwise,North,South,East,West | VCEE | VAEE | VCSE | VASE | VCSW | …
+- **Published:** 2023-08-13
+- **Post:** https://tstngwtrs.blogspot.com/2023/08/clusters-with-labels.html
+
+---
+
+### Introducing a Slider (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+The slider required additions to index.css /* Numeric Slider */ .slider { - webkit - appearance : none ; width : 100 % ; height : 4px ; border - radius : 2px ; background : # d3d3d3 ; outline : none ; opacity : 0 . 9 ; - webkit - transition : . 2s ; transition…
+- **Published:** 2022-08-18
+- **Post:** https://tstngwtrs.blogspot.com/2022/08/introducing-slider.html
+
+---
+
+### Multiple instances by translation in SVG (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Besides polygons replacing circles, a different approach to repetition module Hyve.Client.Main open Elmish open Bolero open Bolero.Html open Hexel type svC = Template < """ <polygon points="0,0,-10,10,-10,20,0,30,10,20,10,10" fill="blue" stroke="blue" transfor…
+- **Published:** 2022-08-16
+- **Post:** https://tstngwtrs.blogspot.com/2022/08/multiple-instances-by-translation-in-svg.html
+
+---
+
+### Multiple SVG Circles (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Creating multiple circles of constant radius at multiple points Functions defined in Hexel.fs referenced for placement coordinates module Hyve.Client.Main open Elmish open Bolero open Bolero.Html open Hexel type svC = Template < """ <circle cx="${cx}" cy="${cy…
+- **Published:** 2022-08-16
+- **Post:** https://tstngwtrs.blogspot.com/2022/08/multiple-svg-circles.html
+
+---
+
+### Two approaches to creating SVG Circle using Bolero (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Creating an svg circle first by creating a custom HTML element and custom attributes and then by using a HTML template. Also added a counter to control the radius. Same project as earlier post with alterations made only to Main.fs module Hyve.Client.Main open …
+- **Published:** 2022-08-07
+- **Post:** https://tstngwtrs.blogspot.com/2022/08/animating-svg-circle.html
+
+---
+
+### Create Scalable Vector Graphics (SVG) in Bolero (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Create a minimal Bolero project >dotnet new -o <project name> --minimal=true --server=false --pwa=true Open the solution using Visual Studio module Hyve.Client.Main open Elmish open Bolero open Bolero.Html type Model = { x : string } let initModel = { x = "" }…
+- **Published:** 2022-08-07
+- **Post:** https://tstngwtrs.blogspot.com/2022/08/svg-on-bolero.html
+
+---
+
+### Deploy Bolero to Github Pages (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Launch Visual Studio and choose Create a New Project Select the Bolero Hosted Application template Provide Project Name For client hosted application leave only html checked ... and click Create Click on the Play button to Debug and launch the web browser In C…
+- **Published:** 2022-08-03
+- **Post:** https://tstngwtrs.blogspot.com/2022/08/deploy-bolero-to-github-pages.html
+
+---
+
+### Area map (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Given a list of Room Areas, the extent of the square represent the total area of all rooms, while the sub-divisions represent the individual rooms. a is a list of specified Room areas sq01 = Math . Sqrt ( Math . Sum (a)); A list of room areas is represented gr…
+- **Published:** 2018-02-17
+- **Post:** https://tstngwtrs.blogspot.com/2018/02/area-map.html
+
+---
+
+### Grouping Curves (Design Script) (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Grouping a list of shuffled curves into closed or open loops. The process, in brief .... Checking for geometric intersections is avoided. First pair curves that share a vertex to form groups Curves are added if they share common start or end point. More curves…
+- **Published:** 2017-09-29
+- **Post:** https://tstngwtrs.blogspot.com/2017/09/grouping-curves-design-script.html
+
+---
+
+### Geomertic Pattern (Design Script) (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+//Length of smallest side side = 1 ; //Number of modules (X) nx = 8 ; //Number of modules (Y) ny = 8 ; //The module is a square with an inscribed regular Octagon and another smaller Octagon within //The dimension of the square side is equal to twice the Apothe…
+- **Published:** 2017-08-04
+- **Post:** https://tstngwtrs.blogspot.com/2017/08/geomertic-pattern-design-script.html
+
+---
+
+### National War Museum, India (Blog) _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+The Government of India has sanctioned the construction of Indian National War Museum in New Delhi. The Museum will come up in the Princess Park in the Lutyens Zone near India Gate. The Global Architectural Competition for the National War Museum will be condu…
+- **Published:** 2016-11-19
+- **Post:** https://tstngwtrs.blogspot.com/2016/11/national-war-museuml-india.html
+
+---
+
+### National War Memorial, India (Blog) _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+The Ministry of Defence, Government of India has conceived a National Memorial in order to honour the memory of all soldiers and their sacrifice. The selected site is located in the heart of New Delhi, within the C-Hexagon of New Delhi and lies in the close vi…
+- **Published:** 2016-11-06
+- **Post:** https://tstngwtrs.blogspot.com/2016/11/national-war-memorial-india_6.html
+
+---
+
+### Orange County Crime Victims’ Memorial (Blog) _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+“Victims of crime are other people, not me, not people I love or know. Right?” “Maybe.” “Then, how am I to empathize with a Crime Victims’ Memorial” “Alright, let’s commit a crime that affects you and me and make us victims too.” “Genocide?” “Obviously not. We…
+- **Published:** 2016-06-13
+- **Post:** https://tstngwtrs.blogspot.com/2016/06/orange-county-crime-victims-memorial.html
+
+---
+
+### Bamiyan Cultural Center (Blog) _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+On entering the Bamiyan Cultural Center premises, one is offered a breathtaking view over the vast valley and some of the remains of an ancient multi-cultural past along the Silk Road. The vantage the site affords is further enhanced by the proposed landscapin…
+- **Published:** 2015-06-15
+- **Post:** https://tstngwtrs.blogspot.com/2015/06/bamiyan-cultural-center.html
+
+---
+
+### Topography Gradient Analysis (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Analyzing the gradient of topography by assigning colors depending on the gradient of a cell. Steep being red and shallow being green. TopoMesh=TopoRev. Mesh ; TopoVer=TopoMesh. VertexPositions ; TopoInd=TopoMesh. FaceIndices ; MesVerA= List . GetItemAtIndex (…
+- **Published:** 2015-06-15
+- **Post:** https://tstngwtrs.blogspot.com/2015/06/topography-gradient-analysis.html
+
+---
+
+### Bauhaus Museum Dessau (Blog) _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+The proposed design of a museum building commemorating the centenary of the Bauhaus has two primary objectives. Create a physical manifestation of the idea of Bauhaus for the 21st century Contribute to urban repair in a fundamental area of the inner city physi…
+- **Published:** 2015-05-18
+- **Post:** https://tstngwtrs.blogspot.com/2015/05/bauhaus-museum-dessau.html
+
+---
+
+### Dynamo: Topography points (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Extracting vertices from a Revit topography mesh would allow analyzing points data in stand-alone Dynamo, without having to access Dynamo's Revit functionality. First open the file with the topography mesh in Revit and then l aunch Dynamo from Revit. Topograph…
+- **Published:** 2015-02-05
+- **Post:** https://tstngwtrs.blogspot.com/2015/02/dynamo-topography-points.html
+
+---
+
+### For Everything A Reason (Blog) _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+100% Dynamo generated mass, based on which the BIM was developed. An easy and seemingly 'inuitively correct' design process The focus is on generating functional interior spaces (floor layout), i nstead of limiting Dynamo to just generating/creating geometry .…
+- **Published:** 2014-12-13
+- **Post:** https://tstngwtrs.blogspot.com/2014/12/concept-to-competition-entry-100-dynamo.html
+
+---
+
+### Swedavia Airport Innovation Challenge 2014 (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Computational / Algorithmic approach to designing a noise barrier.
+- **Published:** 2014-11-18
+- **Post:** https://tstngwtrs.blogspot.com/2014/11/swedavia-airport-innovation-challenge.html
+
+---
+
+### Surfaces from images (Blog) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+This was the result of the the process that began as described below..... I've been seriously exploring Dynamo for a few weeks now, after wanting to do so ever since I first read about it many months (or years?) ago. There have been many short lived attempts e…
+- **Published:** 2013-09-13
+- **Post:** https://tstngwtrs.blogspot.com/2013/09/surfaces-from-images.html
+
+---
+
+### Packaged Hygiene Cabinet (Blog) _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+A compact bathroom concept
+- **Published:** 2013-06-16
+- **Post:** https://tstngwtrs.blogspot.com/2013/06/packaged-hygiene-cabinet.html
+
+---
+
+### Street Smart (Blog) _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Can any one issue be considered to be the root of most problems associated with our streets? Bias towards vehicles and disregard towards pedestrians should be on top of the list. That is an old and oft repeated complaint, how is that going to solve any of our …
+- **Published:** 2013-06-15
+- **Post:** https://tstngwtrs.blogspot.com/2013/06/street-smart.html
+
+---
+
+### RAISE India Homes 2020 (Blog) _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+
+Made it to the top 20 short list of this competition The panels ...
+- **Published:** 2013-06-15
+- **Post:** https://tstngwtrs.blogspot.com/2013/06/raise-india-homes-2020.html
+
+---
+
+### Testing Waters on Instagram _(Architecture, Interiors, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/curated-links.md
+
+Studio updates, sketches, and architectural photography.
+- **Link:** https://www.instagram.com/tstngwtrs/
+
+---
+
+### Vikram Subbaiah on LinkedIn _(Architecture, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/curated-links.md
+
+Professional profile, architecture practice, and BIM/design computation background.
+- **Link:** https://www.linkedin.com/in/vikramsubbaiah
+
+---
+
+### Testing Waters on X _(Architecture, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/curated-links.md
+
+Studio updates and design commentary.
+- **Link:** https://x.com/tstngwtrs
+
+---
+
+### Testing Waters on Facebook _(Architecture, Interiors)_
+Source: https://www.testingwaters.net/knowledge/external/curated-links.md
+
+Studio page and project updates.
+- **Link:** https://www.facebook.com/testingwaters.architecture
+
+---
+
+### Dynamo BIM & DesignScript Contributions (Vikram Subbaiah) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/discourse-forum-dynamobim-com.md
+
+Vikram Subbaiah is a longtime contributor on https://forum.dynamobim.com (https://forum.dynamobim.com/u/vikram_subbaiah/summary), with **3242 posts**, **531 accepted solutions**, and **3640 likes received**.
+### Notable Topics & Solutions
+- **'Snow flake' challenge**: https://forum.dynamobim.com/t/snow-flake-challenge/69795
+- **Dynamo Challenge 01: Redesign the Dynamo Logo with Dynamo**: https://forum.dynamobim.com/t/dynamo-challenge-01-redesign-the-dynamo-logo-with-dynamo/78887
+- **Grouping Curves with Design Script**: https://forum.dynamobim.com/t/grouping-curves-with-design-script/15122
+- **Design Script contest (4 final)**: https://forum.dynamobim.com/t/design-script-contest-4-final/59941
+- **Complex Geometry in Dynamo**: https://forum.dynamobim.com/t/complex-geometry-in-dynamo/18950
+- **IF Statement AND/OR**: https://forum.dynamobim.com/t/if-statement-and-or/18135
+
+---
+
+### Bamiyan Cultural Center (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Design Competition.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/bamiyan-cultural-center
+
+---
+
+### Bauhaus Museum (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Design Competition.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/bauhaus-museum
+
+---
+
+### Better Hebbal (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Urban Design Ideas Competition Entry.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/better-hebbal
+
+---
+
+### Bicycle Station (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+T-Splines.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/bicycle-station
+
+---
+
+### Cross Laminated Timber (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+CLT Structural Concept.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/cross-laminated-timber
+
+---
+
+### Facade (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Project documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/facade
+
+---
+
+### Flowing Fabrication (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Fabrication.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/flowing
+
+---
+
+### Form from Images (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Project documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/image_to_form
+
+---
+
+### Guggenheim Helsinki (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Project documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/guggenheimhelsinki
+
+---
+
+### National War Museum (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Design Competition Entry.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/national-war-museum
+
+---
+
+### National War Memorial (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Project documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/national-war-memorial
+
+---
+
+### Indflorescence (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Steel Sculpture Competition.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/indflorescence
+
+---
+
+### Rectangular Compartments (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Divide an irregular closed polygon into component Rectangles.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/rectangular-compartments
+
+---
+
+### Retail Space Layout (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Design Automation.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/retail-space-layout
+
+---
+
+### Noise Barrier : Swedevia Airport (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Noise Barrier.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/swedevia-airport
+
+---
+
+### Walden (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Project documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/walden
+
+---
+
+### Wilson Garden (Scrapbook) _(Architecture, Ideas, Digital)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Bengaluru Streets for People Challenge (February 2021).
+
+- **Source:** https://gitbook.testingwaters.in/projects-1/wilson-garden
+
+---
+
+### Computational Patterns — Testing Waters Scrapbook _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Studies and scripts from the Testing Waters Scrapbook (Patterns section): https://gitbook.testingwaters.in/patterns
+
+- **Area Graph** — Subdivide a Rectangle proportionately based on a list of numbers: https://gitbook.testingwaters.in/patterns/area-graph
+- **Array along Curve**: https://gitbook.testingwaters.in/patterns/array-along-curve
+- **Fibbonacci and Factorial** — Recursive functions in Design Script: https://gitbook.testingwaters.in/patterns/fibbonacci
+- **Gyroid**: https://gitbook.testingwaters.in/patterns/gyroid
+- **Hexagonal Pattern From Image** — Scaled triangles corresponding to pixel brightness within each hexagon that makes up a hexagonal grid stretching across the extents of an image: https://gitbook.testingwaters.in/patterns/hexagonal-pattern-from-image
+- **Hexagonal Grid**: https://gitbook.testingwaters.in/patterns/hexagonal-surface-panels
+- **Koch Star** — Pattern based on Koch curve: https://gitbook.testingwaters.in/patterns/koch-star
+- **Mandelbrot Set**: https://gitbook.testingwaters.in/patterns/mandelbrot-set
+- **Pattern**: https://gitbook.testingwaters.in/patterns/pattern
+- **Pattern**: https://gitbook.testingwaters.in/patterns/pattern-3
+- **Pattern**: https://gitbook.testingwaters.in/patterns/pattern-2
+- **Phyllotaxis**: https://gitbook.testingwaters.in/patterns/phyllotaxis
+- **Random Strip Widths**: https://gitbook.testingwaters.in/patterns/random-strip-widths
+- **Skewed Surface** — Pattern: https://gitbook.testingwaters.in/patterns/skewed-surface
+- **Staggered Checkerboard** — Pattern of Small and Large Squares: https://gitbook.testingwaters.in/patterns/pattern-1
+- **Triangle subdivision**: https://gitbook.testingwaters.in/patterns/triangle-subdivision
+- **Vector Field**: https://gitbook.testingwaters.in/patterns/vector-field
+- **Voronoi** — Density dependent on image brightness: https://gitbook.testingwaters.in/patterns/voronoi
+- **Waves**: https://gitbook.testingwaters.in/patterns/waves
+- **Weave** — Image based weave pattern: https://gitbook.testingwaters.in/patterns/weave
+
+---
+
+### Computational Geometry — Testing Waters Scrapbook _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Studies and scripts from the Testing Waters Scrapbook (Geometry section): https://gitbook.testingwaters.in/geometry-1
+
+- **Boundary Curve** — Closed curve connecting random points: https://gitbook.testingwaters.in/geometry-1/boundary-curve
+- **Bridging parallel curves** — Orthogonal Spacing of beams along Parallel two Curves: https://gitbook.testingwaters.in/geometry-1/orthogonal-spacing
+- **British Museum Great Court** — Roof Surface Geometry: https://gitbook.testingwaters.in/geometry-1/british-museum-great-court-roof
+- **Catenary**: https://gitbook.testingwaters.in/geometry-1/catenary
+- **Delete Adjacent**: https://gitbook.testingwaters.in/geometry-1/delete-adjacent
+- **Geodesic Sphere** — Geodesic Sphere based on an Icosahedron: https://gitbook.testingwaters.in/geometry-1/geodesic-sphere
+- **Group Branching Curves** — Triangular loops from branching curves: https://gitbook.testingwaters.in/geometry-1/group-branching-curves
+- **Group Circles**: https://gitbook.testingwaters.in/geometry-1/group-circles
+- **Group curves** — Design script definition that groups a list of shuffled curves into loops…: https://gitbook.testingwaters.in/geometry-1/group-curves
+- **K Mean** — K-Means is one of the most popular "clustering" algorithms: https://gitbook.testingwaters.in/geometry-1/k-mean
+- **Nurbs Surface Irregular** — Non Rectangular footprint: https://gitbook.testingwaters.in/geometry-1/nurbs-surface-irregular
+- **Overlapping Petals**: https://gitbook.testingwaters.in/geometry-1/overlapping-petals
+- **Pair Nearest** — Pair nearest while avoiding reverse pairing (unique pairs): https://gitbook.testingwaters.in/geometry-1/pair-nearest
+- **Parametric Shapes** — Geometry defined by equations: https://gitbook.testingwaters.in/geometry-1/hyperbolic-paraboloid
+- **Platonic Solids** — Regular Polyhedron: https://gitbook.testingwaters.in/geometry-1/platonic-solids
+- **Polyline to PolyArc** — Convert a series of lines to a series of tangential arcs: https://gitbook.testingwaters.in/geometry-1/polyline-to-polyarc
+- **Roman Surface** — Steiner Surface: https://gitbook.testingwaters.in/geometry-1/roman-surface
+- **Sagrada Familia Schools Roof** — Begin with a basic sine wave and incrementally alter lists of points to alter positions and profiles utilizing replication guides in Design Script (ver. 3.1): https://gitbook.testingwaters.in/geometry-1/sagrada-familia-schools-roof
+- **Sine Curve** — Sine Curve from equations: https://gitbook.testingwaters.in/geometry-1/sine-curve
+- **Sine Ribbon** — Create a form using an equation to modify the form of a sine wave: https://gitbook.testingwaters.in/geometry-1/sine-ribbon
+- **Spherical Transformations** — Transforming with equations: https://gitbook.testingwaters.in/geometry-1/spherical-transformations
+- **Split Rectangle** — Split rectangle by specifying number of divisions, minimum and maximum area: https://gitbook.testingwaters.in/geometry-1/split-rectangle
+- **Tangential Circle through Point** — Circle passing through a point and tangential to two curves: https://gitbook.testingwaters.in/geometry-1/tangential-circle-through-point
+- **Travelling Salesman Problem** — Connecting a list of points without self intersections: https://gitbook.testingwaters.in/geometry-1/travelling-salesman-problem
+- **Unaligned Bounding Box**: https://gitbook.testingwaters.in/geometry-1/unaligned-bounding-box
+
+---
+
+### Computational Lists — Testing Waters Scrapbook _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Studies and scripts from the Testing Waters Scrapbook (Lists section): https://gitbook.testingwaters.in/lists
+
+- **Alter by Boolean Sequence** — Chop list at indices where there is a change in value: https://gitbook.testingwaters.in/lists/chop-by-boolean-sequence
+- **Color by distance**: https://gitbook.testingwaters.in/lists/color-by-distance
+- **Consecutive Points** — Closest subsequent point in sequence: https://gitbook.testingwaters.in/lists/consecutive-points
+- **Distancing** — Occupying seats while maintaining minimum separation distance: https://gitbook.testingwaters.in/lists/distancing
+- **Divide Equally** — Sort a list of random numbers into three lists of similar sum: https://gitbook.testingwaters.in/lists/divide-equally
+- **Geometry from Image**: https://gitbook.testingwaters.in/lists/geometry-from-image
+- **Image based Point Density** — Higher concentration at darker colors: https://gitbook.testingwaters.in/lists/image-based-point-density
+- **Isovists**: https://gitbook.testingwaters.in/lists/isovists
+- **Reduce Color Palette**: https://gitbook.testingwaters.in/lists/reduce-color-palette
+- **Replace Consecutive**: https://gitbook.testingwaters.in/lists/replace-consecutive
+- **Replace Multiple** — Replace at a number of indices, a corresponding number of items: https://gitbook.testingwaters.in/lists/replace-multiple
+- **Replace Recurring** — Replace recurring item with count: https://gitbook.testingwaters.in/lists/replace-recurring
+- **Shadow Area**: https://gitbook.testingwaters.in/lists/shadow-area
+- **Shortest Path** — Shortest path from one point to another: https://gitbook.testingwaters.in/lists/shortest-path
+- **Solar Analysis**: https://gitbook.testingwaters.in/lists/solar-analysis
+- **Topography Analysis**: https://gitbook.testingwaters.in/lists/topography-analysis
+
+---
+
+### Computational Motion — Testing Waters Scrapbook _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Studies and scripts from the Testing Waters Scrapbook (Motion section): https://gitbook.testingwaters.in/motion
+
+- **Adjacency** — Space Adjacency: https://gitbook.testingwaters.in/motion/adjacency
+- **Animate Sphere** — Periodic Run: https://gitbook.testingwaters.in/motion/animate-sphere
+- **Cellular Automation** — Conway's Game of Life: https://gitbook.testingwaters.in/motion/cellular-automation
+- **Cloth** — Approximation of cloth draped over a surface: https://gitbook.testingwaters.in/motion/cloth
+- **Hypotrochoid**: https://gitbook.testingwaters.in/motion/hypotrochoid
+- **Manakin** — Human Stick Figure: https://gitbook.testingwaters.in/motion/manakin
+- **Rolling Spiral** — Sin and Cos: https://gitbook.testingwaters.in/motion/rolling-spiral
+- **Tan Curve** — Ascending Tan Curve: https://gitbook.testingwaters.in/motion/tan-curve-rising
+- **Trammel of Archemedes**: https://gitbook.testingwaters.in/motion/trammel-of-archemedes
+- **Image to Integer** — Basic Machine Learning in F# and Dynamo: https://gitbook.testingwaters.in/motion/image-to-integer
+
+---
+
+### A Conceptual Approach to Integrating Computational Methods in Early Stage Design (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Article documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/articles/a-conceptual-approach-to-integrating-computational-methods-in-early-stage-design
+
+---
+
+### Design Script's ambiguous and versatile Replication Guides <1> (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Article documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/articles/design-scripts-ambiguous-and-versatile-replication-guides-less-than-1-greater-than
+
+---
+
+### Design Script's ambiguous and versatile Replication Guides <2> (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+
+Article documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/articles/design-scripts-ambiguous-and-versatile-replication-guides-less-than-2-greater-than
+
+---
+
+### Hywe — Computational Spatial Design _(Digital, Ideas, Architecture)_
+Source: https://www.testingwaters.net/knowledge/external/github-vykrum.md
+
+A computational spatial design environment for generating and exploring architectural spatial configurations from relational graphs, rules, and constraints.
+
+*A computational spatial design environment for early-stage architecture.*
+
+[](LICENSE) [](https://fsharp.org/) [](https://www.nuget.org/packages/Hywe.Core) [](https://webassembly.org/) [](https://gpuweb.github.io/gpuweb/) [](https://doi.org/10.5281/zenodo.24472628) [](https://huggingface.co/datasets/vykrum/hywe-spatial-dataset)
+
+**[Launch HYWE (hywe.in)](https://hywe.in)** · **[Wiki & Research Reference](https://wiki.hywe.in)** · **[API Reference](https://hywe.in/api/)** · **[Spatial Dataset](h
+- **Repository:** https://github.com/vykrum/Hywe
+- **Website:** https://hywe.in/
+
+---
+
+### GitHub Open-Source & BIM Tools (vykrum) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/knowledge/external/github-vykrum.md
+
+Public repositories and computational design tools by Vikram Subbaiah (https://github.com/vykrum):
+
+- **Archregression** [F#] — Open-source browser-based architectural surrogate modeling and 3D spatial inspection lab. Features client-side ONNX inference (<2ms), Three.js WebGL spatial heatmaps, and F# Bolero WebAssembly.: https://github.com/vykrum/Archregression
+- **Peer-Review** [F#] — Serverless, zero-login architecture studio peer critique web app built with F# Bolero WebAssembly and Hugging Face Datasets sync.: https://github.com/vykrum/Peer-Review
+- **Hexel** [F#] — F# files: https://github.com/vykrum/Hexel
+- **vykrum**: https://github.com/vykrum/vykrum
