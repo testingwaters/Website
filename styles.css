@@ -7,10 +7,17 @@ body {
 body {
     height: 100%;
     background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(Images/cover.webp);
-    background-repeat:no-repeat;
-    background-color: transparent;
-    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-color: #101010;
+    background-size: cover;
+    background-position: center center;
     background-attachment: fixed;
+}
+.tw-stage-frame {
+    position: relative;
+    width: 712px;
+    min-height: 850px;
+    margin: 0;
 }
 .btn-arch {
     position: absolute;

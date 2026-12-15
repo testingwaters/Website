@@ -2,8 +2,9 @@
 
 .tw-chat-root {
   position: absolute;
-  left: 25px;
+  left: 50%;
   top: 840px;
+  transform: translateX(-50%);
   z-index: 60;
   width: 662px;
   max-width: calc(100vw - 50px);
@@ -751,6 +752,7 @@
     right: 12px;
     top: auto;
     bottom: max(12px, env(safe-area-inset-bottom));
+    transform: none;
     width: auto;
     max-width: none;
     gap: 8px;
