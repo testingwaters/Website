@@ -282,7 +282,34 @@
       ? startScreen.querySelector('[data-grp-id="ForEverythingAReason"]')
       : null;
 
-    const BG_SCRIM = "linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35))";
+    const bgStage = document.createElement("div");
+    bgStage.className = "tw-bg-stage";
+    bgStage.setAttribute("aria-hidden", "true");
+    const bgLayers = [document.createElement("div"), document.createElement("div")];
+    bgLayers[0].className = "tw-bg-layer is-visible";
+    bgLayers[0].style.backgroundImage = "url(Images/cover.webp)";
+    bgLayers[1].className = "tw-bg-layer";
+    const bgScrim = document.createElement("div");
+    bgScrim.className = "tw-bg-scrim";
+    bgStage.appendChild(bgLayers[0]);
+    bgStage.appendChild(bgLayers[1]);
+    bgStage.appendChild(bgScrim);
+    document.documentElement.insertBefore(bgStage, document.body);
+
+    let bgIndex = 0;
+    let currentBgUrl = "Images/cover.webp";
+    function setBackground(imageUrl) {
+      if (!imageUrl || imageUrl === currentBgUrl) return;
+      currentBgUrl = imageUrl;
+      const nextIdx = 1 - bgIndex;
+      const nextLayer = bgLayers[nextIdx];
+      const currLayer = bgLayers[bgIndex];
+      nextLayer.style.backgroundImage = `url(${imageUrl})`;
+      void nextLayer.offsetWidth;
+      nextLayer.classList.add("is-visible");
+      currLayer.classList.remove("is-visible");
+      bgIndex = nextIdx;
+    }
 
     // Cache DOM references once
     DISCIPLINES.forEach((item) => {
@@ -324,11 +351,7 @@
     function openDiscipline(item) {
       if (!item) return;
       activePanelId = item.panelId;
-      setStyles(document.body, {
-        transition: "all 0.5s ease-in-out",
-        backgroundImage: `${BG_SCRIM}, url(${item.image})`,
-        backgroundSize: "100% 100%"
-      });
+      setBackground(item.image);
       setStyles(startScreen, { transition: "all 0.5s ease-out", opacity: "0", pointerEvents: "none", zIndex: "1" });
       DISCIPLINES.forEach((other) => {
         const isTarget = other.panelId === item.panelId;
@@ -348,11 +371,7 @@
 
     function openStartScreen() {
       activePanelId = "TestingWaters";
-      setStyles(document.body, {
-        transition: "all 0.5s ease-in-out",
-        backgroundImage: `${BG_SCRIM}, url(Images/cover.webp)`,
-        backgroundSize: "100% 100%"
-      });
+      setBackground("Images/cover.webp");
       DISCIPLINES.forEach((item) => {
         setStyles(item._panel, { transition: "all 0.5s ease-out", opacity: "0", pointerEvents: "none", zIndex: "1" });
         setButtonHoverState(item, false);

@@ -1,3 +1,6 @@
+html {
+    background-color: #101010;
+}
 html,
 body {
     width: 100%;
@@ -5,12 +8,34 @@ body {
     margin: 0px;
 }
 body {
+    position: relative;
+    z-index: 1;
     height: 100%;
-    background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(Images/cover.webp);
+    background: transparent;
+}
+.tw-bg-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.tw-bg-layer {
+    position: absolute;
+    inset: 0;
     background-repeat: no-repeat;
-    background-color: #101010;
     background-size: 100% 100%;
-    background-attachment: fixed;
+    opacity: 0;
+    transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity;
+}
+.tw-bg-layer.is-visible {
+    opacity: 1;
+}
+.tw-bg-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(14, 14, 14, 0.52) 0%, rgba(14, 14, 14, 0.30) 52%, rgba(14, 14, 14, 0.14) 100%);
 }
 .tw-stage-frame {
     position: relative;
