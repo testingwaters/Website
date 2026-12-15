@@ -327,8 +327,7 @@
       setStyles(document.body, {
         transition: "all 0.5s ease-in-out",
         backgroundImage: `${BG_SCRIM}, url(${item.image})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center center"
+        backgroundSize: "100% 100%"
       });
       setStyles(startScreen, { transition: "all 0.5s ease-out", opacity: "0", pointerEvents: "none", zIndex: "1" });
       DISCIPLINES.forEach((other) => {
@@ -352,8 +351,7 @@
       setStyles(document.body, {
         transition: "all 0.5s ease-in-out",
         backgroundImage: `${BG_SCRIM}, url(Images/cover.webp)`,
-        backgroundSize: "cover",
-        backgroundPosition: "center center"
+        backgroundSize: "100% 100%"
       });
       DISCIPLINES.forEach((item) => {
         setStyles(item._panel, { transition: "all 0.5s ease-out", opacity: "0", pointerEvents: "none", zIndex: "1" });

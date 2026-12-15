@@ -9,8 +9,7 @@ body {
     background-image: linear-gradient(rgba(16, 16, 16, 0.35), rgba(16, 16, 16, 0.35)), url(Images/cover.webp);
     background-repeat: no-repeat;
     background-color: #101010;
-    background-size: cover;
-    background-position: center center;
+    background-size: 100% 100%;
     background-attachment: fixed;
 }
 .tw-stage-frame {
