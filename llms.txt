@@ -6,15 +6,35 @@
 
 - **Architecture**: End-to-end design for residences, villas, apartments, and commercial buildings—from site feasibility and zoning through 3D BIM and Good for Construction (GFC) drawings.
 - **Interiors & Custom Design**: Space planning, lighting, material palettes, bespoke furniture, custom joinery/millwork, and turnkey contractor coordination.
-- **Renovations & Adaptive Reuse**: Building audits, as-built BIM documentation, facade upgrades, and structural/MEP retrofits without unnecessary demolition.
+- **Revitalization & Adaptive Reuse**: Building audits, as-built BIM documentation, facade upgrades, and structural/MEP retrofits without unnecessary demolition.
 - **Master Planning & Landscape**: Site analysis, phasing, terrain grading, stormwater management, courtyards, and native planting.
-- **Sustainable & Off-Grid**: Passive solar/cooling, natural ventilation, rainwater harvesting, and low-carbon material assemblies.
-- **Digital & BIM**: Parametric geometry and Revit/Dynamo workflow automation.
+- **Alternate & Off-Grid**: Compressed stabilized earth blocks (CSEB), filler slabs, passive solar/cooling, natural ventilation, rainwater harvesting, and low-carbon assemblies.
+- **Digital & Design Computation**: Parametric geometry, Revit/Dynamo workflow automation, and computational spatial design ([Hywe](https://github.com/vykrum/Hywe)).
+
+## Projects
+
+- [Anumitha & Rajaram Residence (2008-012-RAJ)](https://www.testingwaters.net/knowledge/projects/2008-012-raj/details.md): Alternative / sustainable residence using CSEB, filler slabs, and Athangudi floor tiles.
+- [Yogeshwar Rao Residence (2005-004-YOG)](https://www.testingwaters.net/knowledge/projects/2005-004-yog/details.md): Remodelled old residence in Secunderabad.
+- [Dinesh AR Residence (2007-001-DIN)](https://www.testingwaters.net/knowledge/projects/2007-001-din/details.md): Sculptural residence design.
+- [Museum of Industrial Destruction, Bhopal (2005-002-BPL)](https://www.testingwaters.net/knowledge/projects/2005-002-bpl/details.md): Competition entry for a memorial complex and remediation masterplan at the former Union Carbide site.
+- [School Campus Design Proposal (2006-001-WRL)](https://www.testingwaters.net/knowledge/projects/2006-001-wrl/details.md): School campus architecture and master planning proposal.
+- [RAise India Homes (2020)](https://www.testingwaters.net/knowledge/projects/2020-raise-india-homes/details.md): Modular building concept shortlisted among the top 20.
+- [Street Pavement Tracks & Street Furniture Modules](https://www.testingwaters.net/knowledge/projects/street-tracks-furniture/details.md): Urban Design Competition submission for emergency vehicle pavement tracks and modular street furniture.
+- [Swedavia Airport Noise Barrier](https://www.testingwaters.net/knowledge/projects/swedavia-noise-barrier/details.md): Design competition entry for an acoustic noise barrier.
+- [Museum in Bamiyan, Afghanistan](https://www.testingwaters.net/knowledge/projects/bamiyan-museum/details.md): Cultural museum design competition entry.
 
 ## Knowledge & Structured Data
 
-- [Studio Q&A Knowledge Base](https://www.testingwaters.net/knowledge/questions/studio.md): Full client-facing Q&A covering process, timelines, fee structure, plot sizes, site visits, approvals, and deliverables.
-- [Structured Studio KB (JSON)](https://www.testingwaters.net/generated/studio-kb.json): Machine-readable index of studio Q&As, keywords, and media references.
+- [Complete Studio & Project Digest (llms-full.txt)](https://www.testingwaters.net/llms-full.txt): Full auto-generated Markdown digest of all projects, Q&As, and external publications.
+- [Studio Q&A Knowledge Base](https://www.testingwaters.net/knowledge/questions/studio.md): Process, timelines, fee structure, plot sizes, site visits, approvals, and deliverables.
+- [Structured Studio KB (JSON)](https://www.testingwaters.net/generated/studio-kb.json): Machine-readable index of studio Q&As, projects, keywords, and media references.
+
+## Research, Tools & Publications
+
+- [Hywe (GitHub)](https://github.com/vykrum/Hywe): Computational spatial design environment using relational graphs, rules, and constraints.
+- [Scrapbook (GitBook)](https://gitbook.testingwaters.in/): Design computation studies, DesignScript, Dynamo scripts, and competition entries.
+- [Testing Waters Blog](https://tstngwtrs.blogspot.com/): Essays on computational design, F#/Bolero, and architectural competitions.
+- [Dynamo BIM Forum Profile](https://forum.dynamobim.com/u/vikram_subbaiah/summary): 3,240+ posts and 530+ accepted solutions on Dynamo and DesignScript.
 
 ## Contact
 

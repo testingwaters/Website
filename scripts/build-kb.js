@@ -7,6 +7,7 @@ const path = require("path");
 const ROOT_DIR = path.resolve(__dirname, "..");
 const KNOWLEDGE_DIR = path.join(ROOT_DIR, "knowledge");
 const OUTPUT_PATH = path.join(ROOT_DIR, "generated", "studio-kb.json");
+const LLMS_FULL_PATH = path.join(ROOT_DIR, "llms-full.txt");
 
 const MEDIA_TYPES = new Map([
   [".jpg", "image"],
@@ -243,6 +244,33 @@ function main() {
   fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
   fs.writeFileSync(OUTPUT_PATH, JSON.stringify(kb, null, 2) + "\n", "utf8");
   console.log(`Generated ${OUTPUT_PATH} with ${entries.length} entries.`);
+
+  const projectEntries = entries.filter((e) => e.source.startsWith("knowledge/projects/"));
+  const questionEntries = entries.filter((e) => e.source.startsWith("knowledge/questions/"));
+  const externalEntries = entries.filter((e) => e.source.startsWith("knowledge/external/"));
+
+  function formatDigestSection(heading, list) {
+    if (!list.length) return "";
+    const items = list.map((e) => {
+      const meta = e.discipline ? ` _(${e.discipline})_` : "";
+      const body = (e.body || e.summary || "").trim();
+      return `### ${e.title}${meta}\nSource: https://www.testingwaters.net/${e.source}\n\n${body}`;
+    });
+    return `## ${heading}\n\n${items.join("\n\n---\n\n")}`;
+  }
+
+  const llmsFull = [
+    "# Testing Waters — Complete Knowledge & Project Digest",
+    "",
+    `> ${kb.studio.name} (est. 2004) — ${kb.studio.tagline}. Led by Vikram Subbaiah. ${kb.studio.location}. Phone: ${kb.studio.phone}. Email: ${kb.studio.email}. Website: https://www.testingwaters.net/`,
+    "",
+    formatDigestSection("Projects", projectEntries),
+    formatDigestSection("Studio & Discipline Q&A", questionEntries),
+    formatDigestSection("Research, Computation & External Publications", externalEntries)
+  ].filter(Boolean).join("\n\n") + "\n";
+
+  fs.writeFileSync(LLMS_FULL_PATH, llmsFull, "utf8");
+  console.log(`Generated ${LLMS_FULL_PATH} (${entries.length} entries).`);
 }
 
 main();
