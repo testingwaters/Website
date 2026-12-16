@@ -25,22 +25,21 @@
   ]);
 
   const QUICK_PROMPTS = [
-    "Build a home or building",
-    "Renovate an existing space",
+    "Build or renovate",
     "Projects & photos",
     "How to start & contact"
   ];
 
   const DISCIPLINE_PROMPTS = {
-    Architecture: ["Build a home or building", "Process & timelines", "Fee structure", "How to start & contact"],
-    Interiors: ["Interiors & custom work", "Turnkey & contractors", "Fee structure", "How to start & contact"],
-    Design: ["Interiors & custom work", "Deliverables & 3D views", "Fee structure", "How to start & contact"],
-    Planning: ["Master planning & landscape", "Plot sizes & feasibility", "Pre-purchase check", "How to start & contact"],
-    Revitalization: ["Renovate an existing space", "Site visits & supervision", "Fee structure", "How to start & contact"],
-    Ideas: ["Process & timelines", "Projects & photos", "Pre-purchase check", "How to start & contact"],
-    Alternate: ["Sustainable & off-grid homes", "Plot sizes & feasibility", "Process & timelines", "How to start & contact"],
-    Digital: ["Revit & BIM automation", "Deliverables & 3D views", "Fee structure", "How to start & contact"],
-    Landscape: ["Master planning & landscape", "Sustainable & off-grid homes", "Site visits & supervision", "How to start & contact"]
+    Architecture: ["Build a home or building", "Process & timelines", "How to start & contact"],
+    Interiors: ["Interiors & custom work", "Fee structure", "How to start & contact"],
+    Design: ["Interiors & custom work", "Deliverables & 3D views", "How to start & contact"],
+    Planning: ["Master planning & landscape", "Pre-purchase check", "How to start & contact"],
+    Revitalization: ["Renovate an existing space", "Site visits & supervision", "How to start & contact"],
+    Ideas: ["Process & timelines", "Projects & photos", "How to start & contact"],
+    Alternate: ["Sustainable & off-grid homes", "Process & timelines", "How to start & contact"],
+    Digital: ["Revit & BIM automation", "Deliverables & 3D views", "How to start & contact"],
+    Landscape: ["Master planning & landscape", "Sustainable & off-grid homes", "How to start & contact"]
   };
 
   const SYNONYMS = {
@@ -748,34 +747,70 @@
       `;
 
       const actions = el.querySelector(".tw-msg-actions");
+      const shownProjectIds = new Set();
+      function appendProjectThumb(proj) {
+        if (!proj || !proj.id || shownProjectIds.has(proj.id)) return;
+        const btn = createProjectThumbButton(proj);
+        if (btn) {
+          shownProjectIds.add(proj.id);
+          actions.appendChild(btn);
+        }
+      }
+
       if (entry.id === "show-me-testing-waters-projects-and-photos") {
         const activeFilter = result.requestedDiscipline || state.activeDiscipline;
-        let projects = getProjectEntries(state.kb, activeFilter);
-        if (!projects.length && activeFilter) {
-          projects = getProjectEntries(state.kb, "");
-        }
-        projects.forEach((proj) => {
-          const projBtn = createProjectThumbButton(proj);
-          if (projBtn) actions.appendChild(projBtn);
-        });
+        const allProjects = getProjectEntries(state.kb, "");
         if (activeFilter) {
-          const allProjects = getProjectEntries(state.kb, "");
-          if (allProjects.length > projects.length) {
+          let projects = getProjectEntries(state.kb, activeFilter);
+          if (!projects.length) projects = allProjects;
+          projects.slice(0, 3).forEach(appendProjectThumb);
+          if (allProjects.length > Math.min(3, projects.length)) {
             const allBtn = document.createElement("button");
             allBtn.type = "button";
             allBtn.className = "tw-action-btn";
-            allBtn.textContent = `Show all projects (${allProjects.length})`;
+            allBtn.textContent = `Show all (${allProjects.length})`;
             allBtn.addEventListener("click", () => {
               allBtn.remove();
-              allProjects
-                .filter((p) => !projects.includes(p))
-                .forEach((proj) => {
-                  const projBtn = createProjectThumbButton(proj);
-                  if (projBtn) actions.appendChild(projBtn);
-                });
+              allProjects.forEach(appendProjectThumb);
             });
             actions.appendChild(allBtn);
           }
+        } else {
+          const interestGroups = [
+            { label: "Residences", match: (p) => /residence|home|house/i.test(`${p.title} ${p.summary} ${(p.tags || []).join(" ")}`) },
+            { label: "Cultural & Public", match: (p) => /museum|school|campus|public|airport/i.test(`${p.title} ${p.summary} ${(p.tags || []).join(" ")}`) },
+            { label: "Computational & Urban", match: (p) => /digital|parametric|noise|street|furniture|urban|computational/i.test(`${p.title} ${p.summary} ${(p.tags || []).join(" ")}`) }
+          ];
+          const summaryEl = el.querySelector(".tw-msg-summary");
+          if (summaryEl) {
+            summaryEl.textContent = "We share project photos on request. Pick an interest below—or describe what you have in mind—to reveal matching work:";
+          }
+          const renderAllBtn = () => {
+            const allBtn = document.createElement("button");
+            allBtn.type = "button";
+            allBtn.className = "tw-action-btn";
+            allBtn.textContent = `Show all (${allProjects.length})`;
+            allBtn.addEventListener("click", () => {
+              actions.innerHTML = "";
+              shownProjectIds.clear();
+              allProjects.forEach(appendProjectThumb);
+            });
+            actions.appendChild(allBtn);
+          };
+          interestGroups.forEach((grp) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "tw-action-btn";
+            btn.textContent = grp.label;
+            btn.addEventListener("click", () => {
+              actions.innerHTML = "";
+              shownProjectIds.clear();
+              const matched = allProjects.filter(grp.match);
+              (matched.length ? matched : allProjects).slice(0, 3).forEach(appendProjectThumb);
+              renderAllBtn();
+            });
+            actions.appendChild(btn);
+          });
         }
       }
 
@@ -840,17 +875,15 @@
       }
 
       if (Array.isArray(result.recommendedProjects) && result.recommendedProjects.length > 0) {
-        result.recommendedProjects.forEach((proj) => {
-          const pBtn = createProjectThumbButton(proj);
-          if (pBtn) actions.appendChild(pBtn);
-        });
+        result.recommendedProjects.slice(0, 3).forEach(appendProjectThumb);
       }
 
       if (Array.isArray(related) && related.length > 0) {
-        related.forEach((rel) => {
+        related.slice(0, 2).forEach((rel) => {
           if ((rel.source || "").startsWith("knowledge/projects/")) {
-            const relThumbBtn = createProjectThumbButton(rel);
-            if (relThumbBtn) actions.appendChild(relThumbBtn);
+            if (entry.id !== "show-me-testing-waters-projects-and-photos") {
+              appendProjectThumb(rel);
+            }
             return;
           }
           const relBtn = document.createElement("button");
