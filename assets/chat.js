@@ -659,6 +659,37 @@
       scrollToBottom();
     }
 
+    function createProjectThumbButton(proj) {
+      const items = getMediaItems(proj);
+      if (!items.length) return null;
+      const thumbItem = items.find((m) => m && m.path && (m.type === "image" || !m.type));
+      if (!thumbItem) {
+        const fallbackBtn = document.createElement("button");
+        fallbackBtn.type = "button";
+        fallbackBtn.className = "tw-action-btn";
+        fallbackBtn.textContent = `Gallery (${items.length})`;
+        fallbackBtn.addEventListener("click", () => openGallery(proj, 0));
+        return fallbackBtn;
+      }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tw-project-thumb-btn";
+      btn.setAttribute("aria-label", `Open project photos (${items.length})`);
+      const img = document.createElement("img");
+      img.src = thumbItem.path;
+      img.alt = "";
+      img.loading = "lazy";
+      btn.appendChild(img);
+      if (items.length > 1) {
+        const badge = document.createElement("span");
+        badge.className = "tw-project-thumb-count";
+        badge.textContent = String(items.length);
+        btn.appendChild(badge);
+      }
+      btn.addEventListener("click", () => openGallery(proj, 0));
+      return btn;
+    }
+
     function appendBotResult(result) {
       const el = document.createElement("div");
       el.className = "tw-msg tw-msg--bot";
@@ -667,12 +698,21 @@
         el.innerHTML = `
           <div class="tw-msg-title">How Can We Help?</div>
           <p class="tw-msg-summary">Tell me a bit about your project—for example whether you're building on a plot, renovating an existing space, or looking for interiors or BIM support—or pick a topic below:</p>
-          <div class="tw-msg-actions">
-            ${result.alternatives.map((a) => `<button type="button" class="tw-action-btn" data-query="${escapeHtml(a.title)}">${escapeHtml(a.title)}</button>`).join("")}
-          </div>
+          <div class="tw-msg-actions"></div>
         `;
-        el.querySelectorAll("[data-query]").forEach((btn) => {
-          btn.addEventListener("click", () => handleQuery(btn.dataset.query));
+        const altActions = el.querySelector(".tw-msg-actions");
+        (result.alternatives || []).forEach((a) => {
+          if ((a.source || "").startsWith("knowledge/projects/")) {
+            const thumbBtn = createProjectThumbButton(a);
+            if (thumbBtn) altActions.appendChild(thumbBtn);
+            return;
+          }
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tw-action-btn";
+          btn.textContent = a.title;
+          btn.addEventListener("click", () => handleQuery(a.title));
+          altActions.appendChild(btn);
         });
         ui.messages.appendChild(el);
         scrollToBottom();
@@ -705,13 +745,8 @@
           projects = getProjectEntries(state.kb, "");
         }
         projects.forEach((proj) => {
-          const count = getMediaItems(proj).length;
-          const projBtn = document.createElement("button");
-          projBtn.type = "button";
-          projBtn.className = "tw-action-btn";
-          projBtn.textContent = `${proj.title} (${count})`;
-          projBtn.addEventListener("click", () => openGallery(proj, 0));
-          actions.appendChild(projBtn);
+          const projBtn = createProjectThumbButton(proj);
+          if (projBtn) actions.appendChild(projBtn);
         });
         if (activeFilter) {
           const allProjects = getProjectEntries(state.kb, "");
@@ -725,13 +760,8 @@
               allProjects
                 .filter((p) => !projects.includes(p))
                 .forEach((proj) => {
-                  const count = getMediaItems(proj).length;
-                  const projBtn = document.createElement("button");
-                  projBtn.type = "button";
-                  projBtn.className = "tw-action-btn";
-                  projBtn.textContent = `${proj.title} (${count})`;
-                  projBtn.addEventListener("click", () => openGallery(proj, 0));
-                  actions.appendChild(projBtn);
+                  const projBtn = createProjectThumbButton(proj);
+                  if (projBtn) actions.appendChild(projBtn);
                 });
             });
             actions.appendChild(allBtn);
@@ -801,17 +831,18 @@
 
       if (Array.isArray(result.recommendedProjects) && result.recommendedProjects.length > 0) {
         result.recommendedProjects.forEach((proj) => {
-          const pBtn = document.createElement("button");
-          pBtn.type = "button";
-          pBtn.className = "tw-action-btn";
-          pBtn.textContent = proj.title;
-          pBtn.addEventListener("click", () => openGallery(proj, 0));
-          actions.appendChild(pBtn);
+          const pBtn = createProjectThumbButton(proj);
+          if (pBtn) actions.appendChild(pBtn);
         });
       }
 
       if (Array.isArray(related) && related.length > 0) {
         related.forEach((rel) => {
+          if ((rel.source || "").startsWith("knowledge/projects/")) {
+            const relThumbBtn = createProjectThumbButton(rel);
+            if (relThumbBtn) actions.appendChild(relThumbBtn);
+            return;
+          }
           const relBtn = document.createElement("button");
           relBtn.type = "button";
           relBtn.className = "tw-action-btn";
