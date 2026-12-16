@@ -890,6 +890,7 @@
         id: e.id,
         title: e.title,
         discipline: e.discipline || "",
+        epistemicStatus: e.epistemicStatus || ((e.source || "").startsWith("knowledge/external/") ? "exploratory" : "documented"),
         body: String(e.body || e.summary || "").slice(0, 1500)
       }));
 

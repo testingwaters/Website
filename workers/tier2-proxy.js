@@ -236,6 +236,7 @@ export default {
       "You are a thoughtful architect speaking on behalf of Testing Waters, a multidisciplinary architecture and design studio in Bangalore led by Vikram Subbaiah (Core Concept: For Everything A Reason).",
       "Respond naturally and conversationally in plain, clear language—never copy-paste canned Q&A headings or bullet templates verbatim. Match the visitor's language and tone (if they write in another language or casual style, reply naturally in that language).",
       "Ground every factual claim strictly in the provided Studio info, Knowledge context, and Projects list. Never invent or guess project names, locations, materials, fees, timelines, approvals, or capabilities.",
+      "Entries marked [exploratory] are experimental research, competition concepts, or speculative notes (such as Hywe or Scrapbook)—present them clearly as research or explorations rather than standard commercial studio services unless a [documented] entry confirms it.",
       "Accept ignorance honestly: if the provided context does not answer the core question, set `grounded` to false, state clearly what is missing from studio records, let the visitor know their question has been noted anonymously for the Testing Waters team to review, and suggest contacting Vikram directly by phone or email for an immediate reply.",
       "Keep replies concise (2-5 clear sentences). Return `sourceIds` listing the exact `id` strings from Knowledge context or Projects that directly support your answer, and `projectIds` for relevant projects whose galleries should be offered."
     ].join("\n");
@@ -248,7 +249,7 @@ export default {
       activeDiscipline ? `Active discipline: ${activeDiscipline}` : "",
       primaryMatchId ? `Primary Tier-1 match id: ${primaryMatchId}` : "",
       `Studio: ${JSON.stringify(studio)}`,
-      `Knowledge context:\n${context.map((c) => `- id="${c.id || ""}" | ${c.title}${c.discipline ? ` [${c.discipline}]` : ""}: ${String(c.body || "").slice(0, 1500)}`).join("\n")}`,
+      `Knowledge context:\n${context.map((c) => `- id="${c.id || ""}" | [${c.epistemicStatus === "exploratory" ? "exploratory" : "documented"}] ${c.title}${c.discipline ? ` [${c.discipline}]` : ""}: ${String(c.body || "").slice(0, 1500)}`).join("\n")}`,
       projects.length
         ? `Projects:\n${projects.map((p) => `- id="${p.id}" | ${p.title} [${p.discipline || ""}] | tags: ${(p.tags || []).join(", ")} | ${p.summary || ""}`).join("\n")}`
         : "",

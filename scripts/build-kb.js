@@ -158,7 +158,7 @@ function parseTopicsFromMarkdown(filePath) {
     for (const line of block.lines) {
       if (inMetaHeader) {
         if (!line.trim()) continue;
-        const kv = line.match(/^(Summary|Tags|MediaFolder|HeroImage|Id|Discipline)\s*:\s*(.*)$/i);
+        const kv = line.match(/^(Summary|Tags|MediaFolder|HeroImage|Id|Discipline|EpistemicStatus|Epistemic_Status)\s*:\s*(.*)$/i);
         if (kv) {
           meta[kv[1].toLowerCase()] = kv[2].trim();
           continue;
@@ -185,10 +185,16 @@ function parseTopicsFromMarkdown(filePath) {
       sections.map((s) => `${s.heading} ${s.content}`).join(" ")
     ].join(" "));
 
+    const rawStatus = (meta.epistemicstatus || meta.epistemic_status || "").toLowerCase();
+    const epistemicStatus = rawStatus === "exploratory" || rawStatus === "documented"
+      ? rawStatus
+      : (source.startsWith("knowledge/external/") ? "exploratory" : "documented");
+
     return {
       id: meta.id || slugify(block.title),
       title: block.title,
       discipline: meta.discipline || "",
+      epistemicStatus,
       heroImage: meta.heroimage || "",
       mediaFolder,
       media: collectMediaFiles(mediaFolder),
