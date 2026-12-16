@@ -400,6 +400,11 @@
   text-align: center;
 }
 
+.tw-chat-panel.is-terminated .tw-chat-chips,
+.tw-chat-panel.is-terminated .tw-chat-form {
+  display: none;
+}
+
 .tw-chat-chips {
   display: flex;
   flex-wrap: wrap;

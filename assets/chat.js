@@ -969,14 +969,13 @@
     function terminateChatSession() {
       state.terminated = true;
       stopVoice();
-      if (ui.input) {
-        ui.input.disabled = true;
-        ui.input.placeholder = "Chat closed due to repeated abusive language.";
-      }
+      if (ui.panel) ui.panel.classList.add("is-terminated");
+      if (ui.input) ui.input.disabled = true;
       const sendBtn = ui.form && ui.form.querySelector(".tw-chat-send");
       if (sendBtn) sendBtn.disabled = true;
       if (ui.micBtn) ui.micBtn.disabled = true;
       if (ui.chips) ui.chips.hidden = true;
+      if (ui.form) ui.form.hidden = true;
     }
 
     async function handleQuery(rawText) {

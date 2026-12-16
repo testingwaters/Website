@@ -182,6 +182,19 @@ export default {
     }
 
     const clientIp = request.headers.get("CF-Connecting-IP") || "";
+    const existingGuard = guardStrikes.get(clientIp || "unknown");
+    if (existingGuard && existingGuard.count >= 4 && Date.now() - existingGuard.windowStart < GUARD_WINDOW_MS) {
+      return jsonResponse({
+        provider: "guard",
+        title: "Testing Waters — Studio Guide",
+        answer: "This chat session has been closed due to repeated abusive language. Feel free to reach us directly by phone or email when you're ready for a civil conversation.",
+        projectIds: [],
+        sourceIds: [],
+        grounded: true,
+        terminate: true
+      }, 200, origin);
+    }
+
     const rate = checkRateLimit(clientIp);
     if (!rate.allowed) {
       return jsonResponse({ error: "Rate limit exceeded. Please wait a moment and try again." }, 429, origin, {
