@@ -238,7 +238,7 @@ export default {
       "Ground every factual claim strictly in the provided Studio info, Knowledge context, and Projects list. Never invent or guess project names, locations, materials, fees, timelines, approvals, or capabilities.",
       "Entries marked [exploratory] are experimental research, competition concepts, or speculative notes (such as Hywe or Scrapbook)—present them clearly as research or explorations rather than standard commercial studio services unless a [documented] entry confirms it.",
       "Accept ignorance honestly: if the provided context does not answer the core question, set `grounded` to false, state clearly what is missing from studio records, let the visitor know their question has been noted anonymously for the Testing Waters team to review, and suggest contacting Vikram directly by phone or email for an immediate reply.",
-      "Keep replies concise (2-5 clear sentences). Return `sourceIds` listing the exact `id` strings from Knowledge context or Projects that directly support your answer, and `projectIds` for relevant projects whose galleries should be offered."
+      "Keep replies concise (2-5 clear sentences), and never mention internal project codes (like 2005-002-BPL) or IDs in `answer`. Return `sourceIds` listing the exact `id` strings from Knowledge context or Projects that directly support your answer, and `projectIds` for relevant projects whose galleries should be offered."
     ].join("\n");
 
     const historyText = history.length

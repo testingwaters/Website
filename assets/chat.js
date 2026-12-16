@@ -599,6 +599,10 @@
       });
     }
 
+    function cleanDisplayTitle(title) {
+      return String(title || "").replace(/\s*\(\d{4}-\d{3}-[A-Z0-9]+\)\s*/g, " ").trim();
+    }
+
     function openGallery(entry, startIndex = 0, customItems = null, customTitle = "") {
       const allItems = getMediaItems(entry);
       const visualItems = allItems.filter((m) => !isDrawingOrDoc(m) && !isModelItem(m) && !isPanoItem(m));
@@ -606,7 +610,7 @@
         ? customItems
         : (visualItems.length ? visualItems : allItems);
       if (!items.length) return;
-      galleryState.title = customTitle || entry.title || "Testing Waters Media";
+      galleryState.title = cleanDisplayTitle(customTitle || entry.title) || "Testing Waters Media";
       galleryState.items = items;
       galleryState.index = Math.max(0, Math.min(startIndex, items.length - 1));
 
@@ -735,7 +739,7 @@
           sections.slice(0, 2).map((sec) => `<div class="tw-msg-section"><div class="tw-msg-section-h">${escapeHtml(sec.heading)}</div>${renderSectionContent(sec.content)}</div>`).join("");
 
       el.innerHTML = `
-        <div class="tw-msg-title">${escapeHtml(entry.title)}</div>
+        <div class="tw-msg-title">${escapeHtml(cleanDisplayTitle(entry.title))}</div>
         ${bodyHtml}
         <div class="tw-msg-actions"></div>
       `;
