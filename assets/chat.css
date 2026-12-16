@@ -320,18 +320,6 @@
   outline: none;
 }
 
-.tw-project-thumb-count {
-  position: absolute;
-  right: 3px;
-  bottom: 3px;
-  padding: 1px 4px;
-  font-size: 9px;
-  line-height: 1.2;
-  background: rgba(14, 14, 14, 0.82);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-
 .tw-media-strip {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

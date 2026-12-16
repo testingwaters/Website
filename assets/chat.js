@@ -676,25 +676,19 @@
         const fallbackBtn = document.createElement("button");
         fallbackBtn.type = "button";
         fallbackBtn.className = "tw-action-btn";
-        fallbackBtn.textContent = `Gallery (${items.length})`;
+        fallbackBtn.textContent = "Open gallery";
         fallbackBtn.addEventListener("click", () => openGallery(proj, 0));
         return fallbackBtn;
       }
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tw-project-thumb-btn";
-      btn.setAttribute("aria-label", `Open project photos (${items.length})`);
+      btn.setAttribute("aria-label", "Open project photos");
       const img = document.createElement("img");
       img.src = thumbItem.path;
       img.alt = "";
       img.loading = "lazy";
       btn.appendChild(img);
-      if (items.length > 1) {
-        const badge = document.createElement("span");
-        badge.className = "tw-project-thumb-count";
-        badge.textContent = String(items.length);
-        btn.appendChild(badge);
-      }
       btn.addEventListener("click", () => openGallery(proj, 0));
       return btn;
     }
