@@ -455,6 +455,7 @@ export default {
       }
     }
 
-    return jsonResponse({ error: "Upstream model error", status: 502, errors }, 502, origin);
+    console.error(JSON.stringify({ event: "upstream_error", errors }));
+    return jsonResponse({ error: "Service temporarily unavailable. Please try again shortly." }, 502, origin);
   }
 };
