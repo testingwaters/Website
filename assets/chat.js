@@ -422,6 +422,7 @@
           </button>
           <button type="submit" class="tw-chat-send">Ask</button>
         </form>
+        <p class="tw-chat-privacy">Unanswered questions may be noted anonymously to improve this guide.</p>
         </section>
       </div>
       <div class="tw-gallery-modal" id="tw-gallery-modal" hidden role="dialog" aria-modal="true" aria-label="Project media gallery">
@@ -934,6 +935,9 @@
           id: e.id,
           title: e.title,
           discipline: e.discipline || "",
+          projectStatus: e.projectStatus || "",
+          year: e.year || "",
+          location: e.location || "",
           tags: Array.isArray(e.tags) ? e.tags.slice(0, 12) : [],
           summary: (e.body || e.summary || "").slice(0, 280)
         }));
@@ -1134,7 +1138,19 @@
           welcome.innerHTML = `
             <div class="tw-msg-title">Testing Waters — ${escapeHtml(clean)}</div>
             <p class="tw-msg-summary">Looking to discuss ${article} <strong>${escapeHtml(clean)}</strong> project? Reach us directly above, or ask about our process, timelines, or fees below.</p>
+            <div class="tw-msg-actions"></div>
           `;
+          const welcomeActions = welcome.querySelector(".tw-msg-actions");
+          loadKB()
+            .then((kb) => {
+              if (state.activeDiscipline !== clean || !welcome.isConnected) return;
+              const matches = getProjectEntries(kb, clean).slice(0, 3);
+              matches.forEach((proj) => {
+                const btn = createProjectThumbButton(proj);
+                if (btn) welcomeActions.appendChild(btn);
+              });
+            })
+            .catch(() => {});
         } else {
           welcome.innerHTML = `
             <div class="tw-msg-title">Testing Waters — Studio Guide</div>

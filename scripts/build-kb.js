@@ -158,7 +158,7 @@ function parseTopicsFromMarkdown(filePath) {
     for (const line of block.lines) {
       if (inMetaHeader) {
         if (!line.trim()) continue;
-        const kv = line.match(/^(Summary|Tags|MediaFolder|HeroImage|Id|Discipline|EpistemicStatus|Epistemic_Status)\s*:\s*(.*)$/i);
+        const kv = line.match(/^(Summary|Tags|MediaFolder|HeroImage|Id|Discipline|EpistemicStatus|Epistemic_Status|ProjectStatus|Status|Year|Location)\s*:\s*(.*)$/i);
         if (kv) {
           meta[kv[1].toLowerCase()] = kv[2].trim();
           continue;
@@ -190,11 +190,27 @@ function parseTopicsFromMarkdown(filePath) {
       ? rawStatus
       : (source.startsWith("knowledge/external/") ? "exploratory" : "documented");
 
+    const isProject = source.startsWith("knowledge/projects/");
+    const combinedMetaText = `${block.title} ${tags.join(" ")} ${body.slice(0, 600)}`;
+    let projectStatus = meta.projectstatus || meta.status || "";
+    if (!projectStatus && isProject) {
+      if (/\bcompetition\b/i.test(combinedMetaText)) projectStatus = "Competition";
+      else if (/\b(proposal|proposed)\b/i.test(combinedMetaText)) projectStatus = "Proposal";
+      else if (/\bresearch\b/i.test(combinedMetaText)) projectStatus = "Research";
+    }
+    const yearMatch = (meta.year || "").match(/\b(19\d{2}|20\d{2})\b/) || `${block.title} ${body.slice(0, 400)}`.match(/\b(19\d{2}|20\d{2})\b/);
+    const year = yearMatch ? yearMatch[1] : "";
+    const locMatch = body.match(/-\s*\*\*Location\*\*\s*:\s*([^\n]+)/i);
+    const location = meta.location || (locMatch ? locMatch[1].trim() : "");
+
     return {
       id: meta.id || slugify(block.title),
       title: block.title,
       discipline: meta.discipline || "",
       epistemicStatus,
+      projectStatus,
+      year,
+      location,
       heroImage: meta.heroimage || "",
       mediaFolder,
       media: collectMediaFiles(mediaFolder),
@@ -214,7 +230,7 @@ function collectMarkdownFiles(dir) {
     .sort((a, b) => a.name.localeCompare(b.name));
 
   for (const entry of entries) {
-    if (entry.name.startsWith(".")) continue;
+    if (entry.name.startsWith(".") || entry.name.startsWith("_")) continue;
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       results.push(...collectMarkdownFiles(fullPath));
@@ -252,6 +268,23 @@ function main() {
   console.log(`Generated ${OUTPUT_PATH} with ${entries.length} entries.`);
 
   const projectEntries = entries.filter((e) => e.source.startsWith("knowledge/projects/"));
+  const allowedStatuses = new Set(["Built", "Competition", "Proposal", "Research"]);
+  const validationErrors = [];
+  for (const proj of projectEntries) {
+    if (!proj.discipline) validationErrors.push(`${proj.source}: missing Discipline`);
+    if (!allowedStatuses.has(proj.projectStatus)) {
+      validationErrors.push(`${proj.source}: ProjectStatus must be Built | Competition | Proposal | Research (got "${proj.projectStatus || ""}")`);
+    }
+    if (!proj.heroImage) {
+      validationErrors.push(`${proj.source}: missing HeroImage`);
+    } else if (!fs.existsSync(path.resolve(ROOT_DIR, proj.heroImage))) {
+      validationErrors.push(`${proj.source}: HeroImage not found at ${proj.heroImage}`);
+    }
+    if (!proj.tags || !proj.tags.length) validationErrors.push(`${proj.source}: missing Tags`);
+  }
+  if (validationErrors.length) {
+    throw new Error(`Project template compliance failed:\n- ${validationErrors.join("\n- ")}`);
+  }
   const questionEntries = entries.filter((e) => e.source.startsWith("knowledge/questions/"));
   const externalEntries = entries.filter((e) => e.source.startsWith("knowledge/external/"));
 

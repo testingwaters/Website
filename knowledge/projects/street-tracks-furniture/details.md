@@ -1,5 +1,6 @@
 # Street Pavement Tracks & Street Furniture Modules
 Discipline: Architecture, Ideas, Planning
+ProjectStatus: Competition
 HeroImage: knowledge/projects/street-tracks-furniture/sheet-6-emergency-track-render.webp
 Tags: urban design, urban design competition, competition, street tracks, street furniture, street smart, emergency track, pavement, sidewalk, footpath, drain track, footway track, cycle track, tree track, modular, accessibility, differently abled, project, photos, images, gallery, architecture, ideas, planning
 

@@ -251,7 +251,7 @@ export default {
       `Studio: ${JSON.stringify(studio)}`,
       `Knowledge context:\n${context.map((c) => `- id="${c.id || ""}" | [${c.epistemicStatus === "exploratory" ? "exploratory" : "documented"}] ${c.title}${c.discipline ? ` [${c.discipline}]` : ""}: ${String(c.body || "").slice(0, 1500)}`).join("\n")}`,
       projects.length
-        ? `Projects:\n${projects.map((p) => `- id="${p.id}" | ${p.title} [${p.discipline || ""}] | tags: ${(p.tags || []).join(", ")} | ${p.summary || ""}`).join("\n")}`
+        ? `Projects:\n${projects.map((p) => `- id="${p.id}" | ${p.title} [${p.discipline || ""}]${p.projectStatus ? ` | status: ${p.projectStatus}` : ""}${p.year ? ` | year: ${p.year}` : ""}${p.location ? ` | location: ${p.location}` : ""} | tags: ${(p.tags || []).join(", ")} | ${p.summary || ""}`).join("\n")}`
         : "",
       historyText,
       `Visitor question: ${query}`

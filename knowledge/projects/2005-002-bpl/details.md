@@ -1,5 +1,8 @@
 # Museum of Industrial Destruction, Bhopal (2005-002-BPL)
 Discipline: Architecture, Ideas
+ProjectStatus: Competition
+Year: 2005
+Location: Bhopal, Madhya Pradesh
 HeroImage: knowledge/projects/2005-002-bpl/bhopal-memorial-complex.webp
 Tags: 2005-002-bpl, bpl, bhopal, bhopal gas tragedy, union carbide, museum, museum of industrial destruction, industrial destruction, memorial, last gasp, remediation, ground zero, competition, competition entry, project, photos, images, gallery, architecture, ideas, flyash concrete, strawboard, stabilized mud blocks
 
