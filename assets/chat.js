@@ -446,17 +446,12 @@
 
     const studioBar = document.getElementById("studio-bar");
     const studioFooterRow = document.getElementById("studio-footer-row");
-    document.documentElement.appendChild(root);
-    if (studioBar) {
-      root.appendChild(studioBar);
-    }
-    if (studioFooterRow) {
-      root.appendChild(studioFooterRow);
-    }
-    return {
+    const backdrop = root.querySelector("#tw-chat-backdrop");
+    const galleryModal = root.querySelector("#tw-gallery-modal");
+    const uiRefs = {
       root,
       launcher: root.querySelector("#tw-chat-launcher"),
-      backdrop: root.querySelector("#tw-chat-backdrop"),
+      backdrop,
       panel: root.querySelector("#tw-chat-panel"),
       closeBtn: root.querySelector("#tw-chat-close"),
       mailtoLink: root.querySelector("#tw-chat-mailto"),
@@ -465,7 +460,7 @@
       form: root.querySelector("#tw-chat-form"),
       input: root.querySelector("#tw-chat-input"),
       micBtn: root.querySelector("#tw-chat-mic"),
-      galleryModal: root.querySelector("#tw-gallery-modal"),
+      galleryModal,
       galleryTitle: root.querySelector("#tw-gallery-title"),
       galleryCounter: root.querySelector("#tw-gallery-counter"),
       galleryClose: root.querySelector("#tw-gallery-close"),
@@ -475,6 +470,21 @@
       galleryCaption: root.querySelector("#tw-gallery-caption"),
       galleryThumbs: root.querySelector("#tw-gallery-thumbs")
     };
+
+    document.documentElement.appendChild(root);
+    if (backdrop) {
+      document.documentElement.appendChild(backdrop);
+    }
+    if (galleryModal) {
+      document.documentElement.appendChild(galleryModal);
+    }
+    if (studioBar) {
+      root.appendChild(studioBar);
+    }
+    if (studioFooterRow) {
+      root.appendChild(studioFooterRow);
+    }
+    return uiRefs;
   }
 
   function initChat() {
