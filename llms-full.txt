@@ -148,6 +148,13 @@ Yes. We handle end-to-end architectural design for new homes and buildings:
 
 ---
 
+### Where can visitors follow Testing Waters updates?
+Source: https://www.testingwaters.net/knowledge/questions/custom-qa.md
+
+You can explore Testing Waters' ongoing work, spatial experiments, and open-source tools across our links in the studio bar below the guide—including Instagram, X, LinkedIn, GitHub (`vykrum`), and our architectural scrapbook.
+
+---
+
 ### Do you design custom facades, bespoke furniture, or spatial graphics? _(Design)_
 Source: https://www.testingwaters.net/knowledge/questions/design.md
 
