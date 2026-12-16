@@ -930,6 +930,7 @@
           query,
           activeDiscipline: state.activeDiscipline,
           primaryMatchId,
+          guardStrikes: state.guardStrikes || 0,
           history: conversationHistory.slice(-6),
           studio: kb.studio || {},
           context: contextPayload,
@@ -945,11 +946,16 @@
         .map((id) => entries.find((e) => e.id === id))
         .filter(Boolean);
 
+      if (data.provider === "guard") {
+        state.guardStrikes = (state.guardStrikes || 0) + 1;
+      }
+
       return {
         tier: 2,
         matched: true,
         wantsMedia: false,
         grounded: data.grounded !== false,
+        terminate: Boolean(data.terminate),
         sourceIds: Array.isArray(data.sourceIds) ? data.sourceIds : [],
         recommendedProjects,
         entry: {
@@ -960,7 +966,21 @@
       };
     }
 
+    function terminateChatSession() {
+      state.terminated = true;
+      stopVoice();
+      if (ui.input) {
+        ui.input.disabled = true;
+        ui.input.placeholder = "Chat closed due to repeated abusive language.";
+      }
+      const sendBtn = ui.form && ui.form.querySelector(".tw-chat-send");
+      if (sendBtn) sendBtn.disabled = true;
+      if (ui.micBtn) ui.micBtn.disabled = true;
+      if (ui.chips) ui.chips.hidden = true;
+    }
+
     async function handleQuery(rawText) {
+      if (state.terminated) return;
       const query = String(rawText || "").trim();
       if (!query) return;
       appendUserMessage(query);
@@ -986,6 +1006,9 @@
           thinkingEl = null;
         }
         appendBotResult(result, query);
+        if (result && result.terminate) {
+          terminateChatSession();
+        }
         conversationHistory.push({ role: "user", text: query });
         if (result && result.entry) {
           conversationHistory.push({

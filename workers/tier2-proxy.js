@@ -8,6 +8,23 @@ const MAX_BODY_BYTES = 65536;
 const RATE_WINDOW_MS = 60000;
 const RATE_MAX_REQUESTS = 20;
 const rateBuckets = new Map();
+const guardStrikes = new Map();
+const GUARD_WINDOW_MS = 900000;
+
+function recordGuardStrike(ip, clientStrikes) {
+  const key = ip || "unknown";
+  const now = Date.now();
+  const entry = guardStrikes.get(key);
+  let count = 1;
+  if (entry && now - entry.windowStart < GUARD_WINDOW_MS) {
+    count = entry.count + 1;
+    entry.count = count;
+  } else {
+    if (guardStrikes.size > 500) guardStrikes.clear();
+    guardStrikes.set(key, { windowStart: now, count: 1 });
+  }
+  return Math.max(count, Number(clientStrikes || 0) + 1);
+}
 
 function checkRateLimit(ip) {
   const key = ip || "unknown";
@@ -205,18 +222,27 @@ export default {
 
     const UNACCEPTABLE_LANGUAGE_RE = /\b(fuck(?:ing|ed|er|s)?|shit(?:ty|ting|s)?|bitch(?:es|ing)?|asshole(?:s)?|bastard(?:s)?|cunt(?:s)?|dickhead(?:s)?|motherfucker(?:s)?|chutiya|madarchod|behenchod|bhosdike|harami|kamina|slut(?:s)?|whore(?:s)?|nigger(?:s)?|faggot(?:s)?|retard(?:ed|s)?|kill\s+yourself|kys|bomb\s+making|hack\s+into|ddos|phishing)\b/i;
     if (UNACCEPTABLE_LANGUAGE_RE.test(query)) {
+      const strikes = recordGuardStrike(clientIp, payload?.guardStrikes);
       const civilReplies = [
         "Our studio's structural calculations are built for heavy masonry, not heavy language! Shall we keep things parliamentary and start fresh—what are you hoping to design or build?",
         "We're far better equipped for blueprints and courtyards than unparliamentary phrasing. Let's keep the conversation civil—feel free to ask about our architecture, interiors, or a project you have in mind."
       ];
-      const reply = civilReplies[query.length % civilReplies.length];
+      let reply = civilReplies[query.length % civilReplies.length];
+      let terminate = false;
+      if (strikes === 3) {
+        reply = "We've tried keeping things light, but this conversation requires civil, parliamentary language. One more abusive message will close this chat session.";
+      } else if (strikes >= 4) {
+        reply = "This chat session has been closed due to repeated abusive language. Feel free to reach us directly by phone or email when you're ready for a civil conversation.";
+        terminate = true;
+      }
       return jsonResponse({
         provider: "guard",
         title: "Testing Waters — Studio Guide",
         answer: reply,
         projectIds: [],
         sourceIds: [],
-        grounded: true
+        grounded: true,
+        terminate
       }, 200, origin);
     }
 
