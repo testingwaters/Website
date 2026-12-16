@@ -382,8 +382,12 @@
 
     root.innerHTML = `
       <button type="button" class="tw-chat-launcher" id="tw-chat-launcher" aria-expanded="false" aria-controls="tw-chat-backdrop">
-        <span class="tw-chat-dot" aria-hidden="true"></span>
-        <span>Ask Testing Waters</span>
+        <span class="tw-chat-launcher-head">
+          <span class="tw-chat-dot" aria-hidden="true"></span>
+          <span class="tw-chat-launcher-title">Dive right in</span>
+        </span>
+        <span class="tw-chat-launcher-copy">Prefer to test the waters without wading through the dense conceptual islands above?</span>
+        <span class="tw-chat-launcher-cta">Every path flows here anyway. Ask us directly.</span>
       </button>
       <div class="tw-chat-backdrop" id="tw-chat-backdrop" hidden>
         <section class="tw-chat-panel" id="tw-chat-panel" role="dialog" aria-modal="true" aria-label="Testing Waters Studio Guide">
@@ -1154,7 +1158,8 @@
         } else {
           welcome.innerHTML = `
             <div class="tw-msg-title">Testing Waters — Studio Guide</div>
-            <p class="tw-msg-summary">Ask about our services, process, or how to start a project—or pick a question below.</p>
+            <p class="tw-msg-summary"><strong>Testing Waters</strong> (est. 2004, Bangalore) is an architecture and design practice led by Vikram Subbaiah—working across architecture, interiors, planning, alternate construction, and computational design, guided by the philosophy <em>For Everything A Reason</em>.</p>
+            <p class="tw-msg-summary">Pick a topic below, or ask anything about our work, process, or starting a project.</p>
           `;
         }
         ui.messages.appendChild(welcome);

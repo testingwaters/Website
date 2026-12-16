@@ -421,6 +421,12 @@
       }
 
       twaLogo.addEventListener("click", openStartScreen);
+      twaLogo.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openStartScreen();
+        }
+      });
     }
 
     // Bind Start Screen FEAR caption (hover on desktop, visible by default on touchscreens)

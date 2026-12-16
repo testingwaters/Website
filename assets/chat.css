@@ -21,31 +21,62 @@
 }
 
 .tw-chat-launcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   box-sizing: border-box;
   width: 662px;
   max-width: calc(100vw - 50px);
-  height: 44px;
-  padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  height: auto;
+  padding: 13px 16px;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 0;
-  background: rgba(51, 51, 51, 0.72);
+  background: rgba(14, 14, 14, 0.34);
+  backdrop-filter: blur(4px);
   color: #ffffff;
   font-family: inherit;
-  font-size: 14px;
-  letter-spacing: 0.02em;
+  font-size: 13px;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  box-shadow: none;
   transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tw-chat-launcher-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.tw-chat-launcher-title {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.tw-chat-launcher-copy {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #dcdcdc;
+}
+
+.tw-chat-launcher-cta {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #f3a688;
 }
 
 .tw-chat-launcher:hover,
 .tw-chat-launcher:focus-visible {
   border-color: #d0582a;
-  background: rgba(42, 42, 42, 0.94);
-  transform: translateX(4px);
+  background: rgba(14, 14, 14, 0.56);
+  transform: translateY(-2px);
   outline: none;
 }
 
@@ -798,8 +829,9 @@
     width: 100%;
     max-width: 100%;
     border-radius: 0;
-    height: 46px;
-    font-size: 15px;
+    height: auto;
+    padding: 12px 14px;
+    font-size: 13px;
   }
 
   .tw-chat-backdrop {
@@ -890,5 +922,17 @@
 @media (hover: none) {
   .tw-chat-launcher:hover {
     transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-chat-launcher,
+  .tw-action-btn,
+  .tw-project-thumb-btn,
+  .tw-chat-mic,
+  .tw-gallery-nav,
+  .tw-gallery-thumb {
+    transition: none;
+    animation: none;
   }
 }

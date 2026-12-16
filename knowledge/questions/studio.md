@@ -123,6 +123,13 @@ Tags: philosophy, fear, for everything a reason, core concept, approach, ethos, 
 
 ---
 
+# What does "Just Getting Started. Again." mean?
+Tags: tagline, just getting started, again, philosophy, approach, ethos, clean slate, mindset, process
+
+**Just Getting Started. Again.** is Testing Waters' studio tagline. It reflects our commitment to approaching every new project with a clean slate—as if for the first time—rather than recycling preset formulas. We are willing to question assumptions and risk reinventing the wheel whenever a site, brief, or context calls for a fresh answer.
+
+---
+
 # Show me Testing Waters projects and photos
 Tags: photos, images, pictures, gallery, portfolio, examples, showcase, work, projects, renders, drawings, slideshow
 

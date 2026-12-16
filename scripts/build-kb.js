@@ -178,13 +178,6 @@ function parseTopicsFromMarkdown(filePath) {
     const sections = parseSubSections(bodyLines);
     const body = bodyLines.filter((l) => l.trim() !== "---").join("\n").trim();
 
-    const keywords = tokenize([
-      block.title,
-      meta.summary || "",
-      tags.join(" "),
-      sections.map((s) => `${s.heading} ${s.content}`).join(" ")
-    ].join(" "));
-
     const rawStatus = (meta.epistemicstatus || meta.epistemic_status || "").toLowerCase();
     const epistemicStatus = rawStatus === "exploratory" || rawStatus === "documented"
       ? rawStatus
@@ -202,6 +195,16 @@ function parseTopicsFromMarkdown(filePath) {
     const year = yearMatch ? yearMatch[1] : "";
     const locMatch = body.match(/-\s*\*\*Location\*\*\s*:\s*([^\n]+)/i);
     const location = meta.location || (locMatch ? locMatch[1].trim() : "");
+
+    const keywords = tokenize([
+      block.title,
+      meta.summary || "",
+      projectStatus,
+      year,
+      location,
+      tags.join(" "),
+      sections.map((s) => `${s.heading} ${s.content}`).join(" ")
+    ].join(" "));
 
     return {
       id: meta.id || slugify(block.title),
