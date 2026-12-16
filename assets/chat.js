@@ -871,9 +871,11 @@
 
     const conversationHistory = [];
 
-    async function tryTier2Fallback(query, kb, topContext) {
+    async function tryTier2Fallback(query, kb, tier1Result) {
       if (!state.tier2Endpoint) return null;
       const entries = (kb && Array.isArray(kb.entries)) ? kb.entries : [];
+      const topContext = (tier1Result && Array.isArray(tier1Result.topContext)) ? tier1Result.topContext : [];
+      const primaryMatchId = (tier1Result && tier1Result.matched && tier1Result.entry) ? tier1Result.entry.id : "";
       const projects = entries
         .filter((e) => (e.source || "").startsWith("knowledge/projects/"))
         .map((e) => ({
@@ -884,6 +886,13 @@
           summary: (e.body || e.summary || "").slice(0, 280)
         }));
 
+      const contextPayload = topContext.slice(0, 6).map((e) => ({
+        id: e.id,
+        title: e.title,
+        discipline: e.discipline || "",
+        body: String(e.body || e.summary || "").slice(0, 1500)
+      }));
+
       const res = await fetch(state.tier2Endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -891,13 +900,10 @@
         body: JSON.stringify({
           query,
           activeDiscipline: state.activeDiscipline,
+          primaryMatchId,
           history: conversationHistory.slice(-6),
           studio: kb.studio || {},
-          context: (topContext || []).slice(0, 5).map((e) => ({
-            title: e.title,
-            discipline: e.discipline || "",
-            body: e.body || e.summary || ""
-          })),
+          context: contextPayload,
           projects
         })
       });
@@ -914,6 +920,8 @@
         tier: 2,
         matched: true,
         wantsMedia: false,
+        grounded: data.grounded !== false,
+        sourceIds: Array.isArray(data.sourceIds) ? data.sourceIds : [],
         recommendedProjects,
         entry: {
           title: data.title || "Testing Waters — Studio Guide",
@@ -942,7 +950,7 @@
           ui.messages.appendChild(thinkingEl);
           scrollToBottom();
           try {
-            const tier2 = await tryTier2Fallback(query, kb, result.topContext);
+            const tier2 = await tryTier2Fallback(query, kb, result);
             if (tier2) result = tier2;
           } catch (_) {}
           if (thinkingEl && thinkingEl.parentNode) thinkingEl.remove();
