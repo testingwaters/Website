@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Testing Waters Logo">
+  <style>
+    .tw-mark { fill: #111111; }
+    @media (prefers-color-scheme: dark) {
+      .tw-mark { fill: #f2f2f2; }
+    }
+  </style>
+  <g class="tw-mark">
+    <!-- Left perspective ribs -->
+    <path d="M6 6 H76.5 V15 H15 V145 L6 154 Z"/>
+    <path d="M20 20 H76.5 V29 H29 V131 L20 140 Z"/>
+    <path d="M34 34 H76.5 V43 H43 V117 L34 126 Z"/>
+    <path d="M48 48 H76.5 V57 H57 V103 L48 112 Z"/>
+    <path d="M62 62 H76.5 V71 H71 V89 L62 98 Z"/>
+    <!-- Right perspective ribs -->
+    <path d="M83.5 6 H154 V154 L145 145 V15 H83.5 Z"/>
+    <path d="M83.5 20 H140 V140 L131 131 V29 H83.5 Z"/>
+    <path d="M83.5 34 H126 V126 L117 117 V43 H83.5 Z"/>
+    <path d="M83.5 48 H112 V112 L103 103 V57 H83.5 Z"/>
+    <path d="M83.5 62 H98 V98 L89 89 V71 H83.5 Z"/>
+    <!-- Center keystone & ground triangle -->
+    <path d="M76 75 H84 V83 L80 79 L76 83 Z"/>
+    <path d="M14 154 L80 88 L146 154 Z"/>
+  </g>
+</svg>
