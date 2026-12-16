@@ -281,6 +281,7 @@
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.04);
   color: #ffffff;
+  text-decoration: none;
   cursor: pointer;
   transition: border-color 150ms ease, background 150ms ease;
 }

@@ -27,3 +27,12 @@ Discipline: Architecture, Interiors
 Tags: external, link, testing waters on facebook
 Studio page and project updates.
 - **Link:** https://www.facebook.com/testingwaters.architecture
+
+---
+
+# Testing Waters with Vikram Subbaiah (Talk)
+Discipline: Architecture, Digital, Ideas
+Tags: external, link, youtube, talk, interview, vikram subbaiah, designscript, architectural pedagogy, scaling down
+EpistemicStatus: documented
+Video conversation covering Vikram Subbaiah's background in scaling down, DesignScript, architectural pedagogy, and the thinking behind Testing Waters.
+- **Link:** https://www.youtube.com/watch?v=6JMd3xPbvVU
