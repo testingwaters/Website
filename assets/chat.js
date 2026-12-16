@@ -673,22 +673,6 @@
       const el = document.createElement("div");
       el.className = "tw-msg tw-msg--user";
       el.textContent = text;
-      const needsInquiryHandoff = result.grounded === false ||
-        /\b(fee|fees|cost|pricing|budget|timeline|schedule|start|commission|hire|available|availability|consult|contact|quote|estimate)\b/i.test(userQuery || "");
-      if (needsInquiryHandoff && userQuery) {
-        const mailLink = document.createElement("a");
-        mailLink.className = "tw-action-btn";
-        const subj = encodeURIComponent(
-          state.activeDiscipline
-            ? `Testing Waters — ${state.activeDiscipline} Inquiry`
-            : "Testing Waters — Project Inquiry"
-        );
-        const bodyText = encodeURIComponent(`Hi Vikram,\n\nI was asking on the Testing Waters website:\n"${userQuery}"\n\n`);
-        mailLink.href = `mailto:vikram@testingwaters.net?subject=${subj}&body=${bodyText}`;
-        mailLink.textContent = "Email Vikram about this →";
-        actions.appendChild(mailLink);
-      }
-
       ui.messages.appendChild(el);
       scrollToBottom();
     }
@@ -742,23 +726,7 @@
           btn.addEventListener("click", () => handleQuery(a.title));
           altActions.appendChild(btn);
         });
-        const needsInquiryHandoff = result.grounded === false ||
-        /\b(fee|fees|cost|pricing|budget|timeline|schedule|start|commission|hire|available|availability|consult|contact|quote|estimate)\b/i.test(userQuery || "");
-      if (needsInquiryHandoff && userQuery) {
-        const mailLink = document.createElement("a");
-        mailLink.className = "tw-action-btn";
-        const subj = encodeURIComponent(
-          state.activeDiscipline
-            ? `Testing Waters — ${state.activeDiscipline} Inquiry`
-            : "Testing Waters — Project Inquiry"
-        );
-        const bodyText = encodeURIComponent(`Hi Vikram,\n\nI was asking on the Testing Waters website:\n"${userQuery}"\n\n`);
-        mailLink.href = `mailto:vikram@testingwaters.net?subject=${subj}&body=${bodyText}`;
-        mailLink.textContent = "Email Vikram about this →";
-        actions.appendChild(mailLink);
-      }
-
-      ui.messages.appendChild(el);
+        ui.messages.appendChild(el);
         scrollToBottom();
         return;
       }
