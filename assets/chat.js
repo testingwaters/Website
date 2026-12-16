@@ -764,17 +764,6 @@
           let projects = getProjectEntries(state.kb, activeFilter);
           if (!projects.length) projects = allProjects;
           projects.slice(0, 3).forEach(appendProjectThumb);
-          if (allProjects.length > Math.min(3, projects.length)) {
-            const allBtn = document.createElement("button");
-            allBtn.type = "button";
-            allBtn.className = "tw-action-btn";
-            allBtn.textContent = `Show all (${allProjects.length})`;
-            allBtn.addEventListener("click", () => {
-              allBtn.remove();
-              allProjects.forEach(appendProjectThumb);
-            });
-            actions.appendChild(allBtn);
-          }
         } else {
           const interestGroups = [
             { label: "Residences", match: (p) => /residence|home|house/i.test(`${p.title} ${p.summary} ${(p.tags || []).join(" ")}`) },
@@ -785,18 +774,6 @@
           if (summaryEl) {
             summaryEl.textContent = "We share project photos on request. Pick an interest below—or describe what you have in mind—to reveal matching work:";
           }
-          const renderAllBtn = () => {
-            const allBtn = document.createElement("button");
-            allBtn.type = "button";
-            allBtn.className = "tw-action-btn";
-            allBtn.textContent = `Show all (${allProjects.length})`;
-            allBtn.addEventListener("click", () => {
-              actions.innerHTML = "";
-              shownProjectIds.clear();
-              allProjects.forEach(appendProjectThumb);
-            });
-            actions.appendChild(allBtn);
-          };
           interestGroups.forEach((grp) => {
             const btn = document.createElement("button");
             btn.type = "button";
@@ -807,7 +784,6 @@
               shownProjectIds.clear();
               const matched = allProjects.filter(grp.match);
               (matched.length ? matched : allProjects).slice(0, 3).forEach(appendProjectThumb);
-              renderAllBtn();
             });
             actions.appendChild(btn);
           });
