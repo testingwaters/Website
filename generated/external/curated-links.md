@@ -62,12 +62,12 @@ Podcast episode featuring Vikram Subbaiah on DesignScript, Dynamo, and scripting
 
 # Design Scripting is meant to be inside water (Podcast)
 Discipline: Digital, Ideas, Architecture
-Tags: external, link, podcast, a-ves, designscript, scripting, testing waters, computational design, vikram subbaiah
+Tags: external, link, podcast, apple podcasts, computational design, designscript, scripting, testing waters, vikram subbaiah
 EpistemicStatus: documented
 
-Podcast episode featuring Vikram Subbaiah discussing design scripting, computational workflows, and Testing Waters.
+Computational Design podcast episode featuring Vikram Subbaiah discussing design scripting, computational workflows, and Testing Waters (also available at a-ves.mx).
 
-- **Link:** https://www.a-ves.mx/podcast/episode/1da2fab2/design-scripting-is-meant-to-be-inside-water
+- **Link:** https://podcasts.apple.com/us/podcast/design-scripting-is-meant-to-be-inside-water/id1540140778?i=1000538475024
 
 ---
 

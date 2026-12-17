@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T07:50:48.659Z",
+  "generatedAt": "2026-12-17T07:53:25.747Z",
   "studio": {
     "name": "Testing Waters",
     "tagline": "For Everything A Reason",
@@ -5631,21 +5631,21 @@
         "external",
         "link",
         "podcast",
-        "a-ves",
+        "apple podcasts",
+        "computational design",
         "designscript",
         "scripting",
         "testing waters",
-        "computational design",
         "vikram subbaiah"
       ],
       "summary": "",
       "sections": [
         {
           "heading": "Details",
-          "content": "Podcast episode featuring Vikram Subbaiah discussing design scripting, computational workflows, and Testing Waters.\n\n- **Link:** https://www.a-ves.mx/podcast/episode/1da2fab2/design-scripting-is-meant-to-be-inside-water"
+          "content": "Computational Design podcast episode featuring Vikram Subbaiah discussing design scripting, computational workflows, and Testing Waters (also available at a-ves.mx).\n\n- **Link:** https://podcasts.apple.com/us/podcast/design-scripting-is-meant-to-be-inside-water/id1540140778?i=1000538475024"
         }
       ],
-      "body": "Podcast episode featuring Vikram Subbaiah discussing design scripting, computational workflows, and Testing Waters.\n\n- **Link:** https://www.a-ves.mx/podcast/episode/1da2fab2/design-scripting-is-meant-to-be-inside-water",
+      "body": "Computational Design podcast episode featuring Vikram Subbaiah discussing design scripting, computational workflows, and Testing Waters (also available at a-ves.mx).\n\n- **Link:** https://podcasts.apple.com/us/podcast/design-scripting-is-meant-to-be-inside-water/id1540140778?i=1000538475024",
       "keywords": [
         "design",
         "scripting",
@@ -5655,11 +5655,12 @@
         "podcast",
         "external",
         "link",
-        "a-ves",
+        "apple",
+        "podcasts",
+        "computational",
         "designscript",
         "testing",
         "waters",
-        "computational",
         "vikram",
         "subbaiah",
         "details",
@@ -5667,11 +5668,16 @@
         "featuring",
         "discussing",
         "workflows",
-        "https",
-        "www",
+        "also",
+        "available",
+        "a-ves",
         "mx",
-        "1da2fab2",
-        "design-scripting-is-meant-to-be-inside-water"
+        "https",
+        "com",
+        "us",
+        "design-scripting-is-meant-to-be-inside-water",
+        "id1540140778",
+        "1000538475024"
       ],
       "source": "generated/external/curated-links.md"
     },
