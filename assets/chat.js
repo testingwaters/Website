@@ -1065,6 +1065,52 @@
       };
     }
 
+    async function tryBrowserLlmFallback(query, kb, tier1Result) {
+      const lm = typeof window !== "undefined" ? (window.LanguageModel || (window.ai && window.ai.languageModel)) : null;
+      if (!lm || typeof lm.create !== "function") return null;
+      try {
+        if (typeof lm.availability === "function") {
+          const status = await lm.availability();
+          if (status !== "available") return null;
+        } else if (typeof lm.capabilities === "function") {
+          const caps = await lm.capabilities();
+          if (!caps || caps.available !== "readily") return null;
+        }
+        const topContext = (tier1Result && Array.isArray(tier1Result.topContext)) ? tier1Result.topContext : [];
+        const ctxText = topContext
+          .slice(0, 4)
+          .map((e) => `- ${e.title}: ${String(e.body || e.summary || "").slice(0, 700)}`)
+          .join("\n");
+        const session = await lm.create({
+          systemPrompt: "You speak for Testing Waters, an architecture and design studio in Bangalore led by Vikram Subbaiah. Answer in 2-4 clear sentences using only the provided studio context. If the context lacks the answer, say so and suggest contacting vikram@testingwaters.net or +91 98864 02289."
+        });
+        try {
+          const prompt = `Studio: ${JSON.stringify((kb && kb.studio) || {})}\n\nContext:\n${ctxText}\n\nQuestion: ${query}`;
+          const answer = String(await session.prompt(prompt) || "").trim();
+          if (!answer) return null;
+          return {
+            tier: 2,
+            matched: true,
+            wantsMedia: false,
+            grounded: topContext.length > 0 && Boolean(tier1Result && tier1Result.matched),
+            sourceIds: [],
+            sourceMediaEntries: [],
+            sourceExternalPodcasts: [],
+            recommendedProjects: [],
+            entry: {
+              title: (tier1Result && tier1Result.entry && tier1Result.entry.title) || "Testing Waters — Studio Guide",
+              body: answer,
+              media: []
+            }
+          };
+        } finally {
+          if (session && typeof session.destroy === "function") session.destroy();
+        }
+      } catch (_) {
+        return null;
+      }
+    }
+
     function terminateChatSession() {
       state.terminated = true;
       stopVoice();
@@ -1126,9 +1172,17 @@
           ui.messages.appendChild(thinkingEl);
           scrollToBottom();
           try {
-            const tier2 = await tryTier2Fallback(query, kb, result);
+            let tier2 = await tryTier2Fallback(query, kb, result);
+            if (!tier2 && !result.rateLimited) {
+              tier2 = await tryBrowserLlmFallback(query, kb, result);
+            }
             if (tier2) result = tier2;
-          } catch (_) {}
+          } catch (_) {
+            if (!result.rateLimited) {
+              const localAi = await tryBrowserLlmFallback(query, kb, result);
+              if (localAi) result = localAi;
+            }
+          }
           if (thinkingEl && thinkingEl.parentNode) thinkingEl.remove();
           thinkingEl = null;
         }
