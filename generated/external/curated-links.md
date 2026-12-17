@@ -40,10 +40,10 @@ Studio page and project updates.
 
 # Testing Waters with Vikram Subbaiah | AG 32 (Podcast)
 Discipline: Architecture, Digital, Ideas
-Tags: external, link, podcast, youtube, talk, interview, ag 32, vikram subbaiah, designscript, architectural pedagogy, scaling down
+Tags: external, link, podcast, youtube, talk, interview, ag 32, archgyan, bmsce, vikram subbaiah, designscript, architectural pedagogy, scaling down
 EpistemicStatus: documented
 
-Video conversation covering Vikram Subbaiah's background in scaling down, DesignScript, architectural pedagogy, and the thinking behind Testing Waters.
+Archgyan Podcast Episode 32 featuring Vikram Subbaiah (B.Arch BMSCE 2001): computational design, parametric residential projects, Revit/Dynamo/DesignScript in India, and scaling down rather than scaling up (show notes: https://archgyan.com/testing-waters-with-vikram-subbaiah/).
 
 - **Link:** https://www.youtube.com/watch?v=6JMd3xPbvVU
 
@@ -79,3 +79,58 @@ EpistemicStatus: documented
 Resource for retail space automation and turning ideas into practical deliverables using AI workflows.
 
 - **Link:** https://www.youtube.com/watch?v=YSydgEtCy64
+
+---
+
+# A Conceptual Approach to Integrating Computational Methods in Early Stage Design (Dynamo BIM)
+Discipline: Digital, Architecture, Ideas
+Tags: external, link, article, dynamobim, designscript, early stage design, massing, computational design, vikram subbaiah
+EpistemicStatus: documented
+
+Article by Vikram Subbaiah on the official Dynamo BIM blog (April 2, 2024) demonstrating DesignScript for early-stage architectural massing and coastal view analysis.
+
+- **Link:** https://dynamobim.org/a-conceptual-approach-to-integrating-computational-methods-in-early-stage-design/
+
+---
+
+# HYWE Spatial Dataset (Hugging Face)
+Discipline: Digital, Ideas
+Tags: external, link, hywe, dataset, huggingface, spatial design, computational design
+EpistemicStatus: exploratory
+
+Open spatial configuration dataset published for the HYWE computational spatial design research project.
+
+- **Link:** https://huggingface.co/datasets/vykrum/hywe-spatial-dataset
+
+---
+
+# HYWE Research Archive (Zenodo)
+Discipline: Digital, Ideas
+Tags: external, link, hywe, zenodo, doi, research, computational design
+EpistemicStatus: exploratory
+
+Archival Zenodo DOI record for the HYWE computational spatial design research project.
+
+- **Link:** https://doi.org/10.5281/zenodo.24472628
+
+---
+
+# Hywe.Core Package (NuGet)
+Discipline: Digital
+Tags: external, link, hywe, nuget, fsharp, library, computational design
+EpistemicStatus: exploratory
+
+Published .NET / F# core package for HYWE spatial configuration generation.
+
+- **Link:** https://www.nuget.org/packages/Hywe.Core
+
+---
+
+# UltraTech IndiaNext Competition Recognition
+Discipline: Architecture, Ideas, Alternate
+Tags: external, link, competition, award, winner, ultratech, indianext, modular future, lego play of housing, parametric papaya, aqueous communes, village 2047, vikram subbaiah
+EpistemicStatus: documented
+
+National architectural competition wins by Vikram Subbaiah / Testing Waters in UltraTech IndiaNext past editions, including 'The Modular Future - Lego Play of Housing' (with Ashok Kumar), 'Parametric Papaya' (with Prakash Bajaj), and Edition 04 'Village 2047: Aqueous Communes' (with Kalpit Ashar, Mayuri Sisodia, and Ashok Kumar).
+
+- **Link:** https://www.ultratechindianext.com/about/past-editions
