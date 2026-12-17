@@ -43,9 +43,9 @@
       "title": "Testing Waters with Vikram Subbaiah | AG 32 (Podcast)",
       "url": "https://www.youtube.com/watch?v=6JMd3xPbvVU",
       "discipline": "Architecture, Digital, Ideas",
-      "tags": "external, link, podcast, youtube, talk, interview, ag 32, vikram subbaiah, designscript, architectural pedagogy, scaling down",
+      "tags": "external, link, podcast, youtube, talk, interview, ag 32, archgyan, bmsce, vikram subbaiah, designscript, architectural pedagogy, scaling down",
       "epistemicStatus": "documented",
-      "notes": "Video conversation covering Vikram Subbaiah's background in scaling down, DesignScript, architectural pedagogy, and the thinking behind Testing Waters."
+      "notes": "Archgyan Podcast Episode 32 featuring Vikram Subbaiah (B.Arch BMSCE 2001): computational design, parametric residential projects, Revit/Dynamo/DesignScript in India, and scaling down rather than scaling up (show notes: https://archgyan.com/testing-waters-with-vikram-subbaiah/)."
     },
     {
       "title": "16 - Design Script(ing) all the things (Podcast)",
@@ -70,6 +70,46 @@
       "tags": "external, link, youtube, talk, ai, chatgpt, retail, retail space, automation, deliverables, workflows, vikram subbaiah",
       "epistemicStatus": "documented",
       "notes": "Resource for retail space automation and turning ideas into practical deliverables using AI workflows."
+    },
+    {
+      "title": "A Conceptual Approach to Integrating Computational Methods in Early Stage Design (Dynamo BIM)",
+      "url": "https://dynamobim.org/a-conceptual-approach-to-integrating-computational-methods-in-early-stage-design/",
+      "discipline": "Digital, Architecture, Ideas",
+      "tags": "external, link, article, dynamobim, designscript, early stage design, massing, computational design, vikram subbaiah",
+      "epistemicStatus": "documented",
+      "notes": "Article by Vikram Subbaiah on the official Dynamo BIM blog (April 2, 2024) demonstrating DesignScript for early-stage architectural massing and coastal view analysis."
+    },
+    {
+      "title": "HYWE Spatial Dataset (Hugging Face)",
+      "url": "https://huggingface.co/datasets/vykrum/hywe-spatial-dataset",
+      "discipline": "Digital, Ideas",
+      "tags": "external, link, hywe, dataset, huggingface, spatial design, computational design",
+      "epistemicStatus": "exploratory",
+      "notes": "Open spatial configuration dataset published for the HYWE computational spatial design research project."
+    },
+    {
+      "title": "HYWE Research Archive (Zenodo)",
+      "url": "https://doi.org/10.5281/zenodo.24472628",
+      "discipline": "Digital, Ideas",
+      "tags": "external, link, hywe, zenodo, doi, research, computational design",
+      "epistemicStatus": "exploratory",
+      "notes": "Archival Zenodo DOI record for the HYWE computational spatial design research project."
+    },
+    {
+      "title": "Hywe.Core Package (NuGet)",
+      "url": "https://www.nuget.org/packages/Hywe.Core",
+      "discipline": "Digital",
+      "tags": "external, link, hywe, nuget, fsharp, library, computational design",
+      "epistemicStatus": "exploratory",
+      "notes": "Published .NET / F# core package for HYWE spatial configuration generation."
+    },
+    {
+      "title": "UltraTech IndiaNext Competition Recognition",
+      "url": "https://www.ultratechindianext.com/about/past-editions",
+      "discipline": "Architecture, Ideas, Alternate",
+      "tags": "external, link, competition, award, winner, ultratech, indianext, modular future, lego play of housing, parametric papaya, aqueous communes, village 2047, vikram subbaiah",
+      "epistemicStatus": "documented",
+      "notes": "National architectural competition wins by Vikram Subbaiah / Testing Waters in UltraTech IndiaNext past editions, including 'The Modular Future - Lego Play of Housing' (with Ashok Kumar), 'Parametric Papaya' (with Prakash Bajaj), and Edition 04 'Village 2047: Aqueous Communes' (with Kalpit Ashar, Mayuri Sisodia, and Ashok Kumar)."
     }
   ]
 }
