@@ -734,9 +734,13 @@
       el.className = "tw-msg tw-msg--bot";
 
       if (!result.matched) {
+        const heading = result.rateLimited ? "Please Wait a Moment" : "How Can We Help?";
+        const summary = result.rateLimited
+          ? "Too many questions were sent in a short span. Please wait a minute to ask the live guide again, pick a topic below, or email Vikram directly."
+          : "Tell me a bit about your project—for example whether you're building on a plot, renovating an existing space, or looking for interiors or BIM support—or pick a topic below:";
         el.innerHTML = `
-          <div class="tw-msg-title">How Can We Help?</div>
-          <p class="tw-msg-summary">Tell me a bit about your project—for example whether you're building on a plot, renovating an existing space, or looking for interiors or BIM support—or pick a topic below:</p>
+          <div class="tw-msg-title">${heading}</div>
+          <p class="tw-msg-summary">${summary}</p>
           <div class="tw-msg-actions"></div>
         `;
         const altActions = el.querySelector(".tw-msg-actions");
@@ -901,7 +905,14 @@
         });
       }
 
-      const needsInquiryHandoff = result.grounded === false ||
+      if (result.rateLimited) {
+        const note = document.createElement("p");
+        note.className = "tw-msg-summary";
+        note.textContent = "Too many questions in a short span—showing quick studio notes instead. Wait a minute to ask the live guide again, or contact Vikram directly above.";
+        el.insertBefore(note, actions);
+      }
+
+      const needsInquiryHandoff = result.grounded === false || result.rateLimited ||
         /\b(fee|fees|cost|pricing|budget|timeline|schedule|start|commission|hire|available|availability|consult|contact|quote|estimate)\b/i.test(userQuery || "");
       if (needsInquiryHandoff && userQuery) {
         const mailLink = document.createElement("a");
@@ -964,6 +975,10 @@
           projects
         })
       });
+      if (res.status === 429) {
+        if (tier1Result) tier1Result.rateLimited = true;
+        return null;
+      }
       if (!res.ok) return null;
       const data = await res.json();
       if (!data || !data.answer) return null;

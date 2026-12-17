@@ -6,9 +6,16 @@ const ALLOWED_ORIGINS = new Set([
 
 const MAX_BODY_BYTES = 65536;
 const RATE_WINDOW_MS = 60000;
-const RATE_MAX_REQUESTS = 20;
+const RATE_MAX_REQUESTS = 10;
+const HOURLY_WINDOW_MS = 3600000;
+const HOURLY_MAX_REQUESTS = 40;
+const GLOBAL_HOURLY_MAX = 200;
+const CACHE_TTL_MS = 300000;
 const rateBuckets = new Map();
+const hourlyBuckets = new Map();
 const guardStrikes = new Map();
+const responseCache = new Map();
+let globalHourly = { windowStart: Date.now(), count: 0 };
 const GUARD_WINDOW_MS = 900000;
 
 function recordGuardStrike(ip, clientStrikes) {
@@ -29,6 +36,29 @@ function recordGuardStrike(ip, clientStrikes) {
 function checkRateLimit(ip) {
   const key = ip || "unknown";
   const now = Date.now();
+
+  if (now - globalHourly.windowStart >= HOURLY_WINDOW_MS) {
+    globalHourly = { windowStart: now, count: 1 };
+  } else {
+    globalHourly.count += 1;
+    if (globalHourly.count > GLOBAL_HOURLY_MAX) {
+      const retryAfter = Math.max(1, Math.ceil((globalHourly.windowStart + HOURLY_WINDOW_MS - now) / 1000));
+      return { allowed: false, retryAfter };
+    }
+  }
+
+  const hEntry = hourlyBuckets.get(key);
+  if (!hEntry || now - hEntry.windowStart >= HOURLY_WINDOW_MS) {
+    if (hourlyBuckets.size > 500) hourlyBuckets.clear();
+    hourlyBuckets.set(key, { windowStart: now, count: 1 });
+  } else {
+    hEntry.count += 1;
+    if (hEntry.count > HOURLY_MAX_REQUESTS) {
+      const retryAfter = Math.max(1, Math.ceil((hEntry.windowStart + HOURLY_WINDOW_MS - now) / 1000));
+      return { allowed: false, retryAfter };
+    }
+  }
+
   const entry = rateBuckets.get(key);
   if (!entry || now - entry.windowStart >= RATE_WINDOW_MS) {
     if (rateBuckets.size > 500) rateBuckets.clear();
@@ -177,7 +207,7 @@ export default {
       return jsonResponse({ error: "Method not allowed" }, 405, origin);
     }
 
-    if (origin && !isAllowedOrigin(origin)) {
+    if (!isAllowedOrigin(origin)) {
       return jsonResponse({ error: "Origin not allowed" }, 403, origin);
     }
 
@@ -297,13 +327,23 @@ export default {
       ? `Recent conversation:\n${history.map((h) => `${h.role === "assistant" ? "Studio" : "Visitor"}: ${String(h.text || "").slice(0, 300)}`).join("\n")}`
       : "";
 
+    const cacheKey = history.length === 0 && !forceProvider
+      ? `${query.toLowerCase().replace(/\s+/g, " ")}|${activeDiscipline}|${primaryMatchId}`
+      : "";
+    if (cacheKey) {
+      const cached = responseCache.get(cacheKey);
+      if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
+        return jsonResponse(cached.result, 200, origin);
+      }
+    }
+
     const userPrompt = [
       activeDiscipline ? `Active discipline: ${activeDiscipline}` : "",
       primaryMatchId ? `Primary Tier-1 match id: ${primaryMatchId}` : "",
-      `Studio: ${JSON.stringify(studio)}`,
-      `Knowledge context:\n${context.map((c) => `- id="${c.id || ""}" | [${c.epistemicStatus === "exploratory" ? "exploratory" : "documented"}] ${c.title}${c.discipline ? ` [${c.discipline}]` : ""}: ${String(c.body || "").slice(0, 1500)}`).join("\n")}`,
+      `Studio: ${JSON.stringify(studio).slice(0, 600)}`,
+      `Knowledge context:\n${context.map((c) => `- id="${c.id || ""}" | [${c.epistemicStatus === "exploratory" ? "exploratory" : "documented"}] ${String(c.title || "").slice(0, 140)}${c.discipline ? ` [${c.discipline}]` : ""}: ${String(c.body || "").slice(0, 1500)}`).join("\n")}`,
       projects.length
-        ? `Projects:\n${projects.map((p) => `- id="${p.id}" | ${p.title} [${p.discipline || ""}]${p.projectStatus ? ` | status: ${p.projectStatus}` : ""}${p.year ? ` | year: ${p.year}` : ""}${p.location ? ` | location: ${p.location}` : ""} | tags: ${(p.tags || []).join(", ")} | ${p.summary || ""}`).join("\n")}`
+        ? `Projects:\n${projects.map((p) => `- id="${p.id}" | ${String(p.title || "").slice(0, 120)} [${p.discipline || ""}]${p.projectStatus ? ` | status: ${p.projectStatus}` : ""}${p.year ? ` | year: ${p.year}` : ""}${p.location ? ` | location: ${p.location}` : ""} | tags: ${(Array.isArray(p.tags) ? p.tags.slice(0, 12) : []).join(", ")} | ${String(p.summary || "").slice(0, 300)}`).join("\n")}`
         : "",
       historyText,
       `Visitor question: ${query}`
@@ -374,6 +414,10 @@ export default {
     }
 
     function finalizeResponse(result) {
+      if (cacheKey && result.grounded) {
+        if (responseCache.size >= 50) responseCache.clear();
+        responseCache.set(cacheKey, { ts: Date.now(), result });
+      }
       if (!result.grounded) {
         const task = recordUnansweredQuestion(env, {
           query,
