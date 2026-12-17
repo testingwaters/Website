@@ -35,6 +35,14 @@
       "url": "https://www.facebook.com/testingwaters.architecture",
       "discipline": "Architecture, Interiors",
       "notes": "Studio page and project updates."
+    },
+    {
+      "title": "Testing Waters with Vikram Subbaiah (Talk)",
+      "url": "https://www.youtube.com/watch?v=6JMd3xPbvVU",
+      "discipline": "Architecture, Digital, Ideas",
+      "tags": "external, link, youtube, talk, interview, vikram subbaiah, designscript, architectural pedagogy, scaling down",
+      "epistemicStatus": "documented",
+      "notes": "Video conversation covering Vikram Subbaiah's background in scaling down, DesignScript, architectural pedagogy, and the thinking behind Testing Waters."
     }
   ]
 }

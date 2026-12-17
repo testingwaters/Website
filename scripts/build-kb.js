@@ -6,6 +6,7 @@ const path = require("path");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const KNOWLEDGE_DIR = path.join(ROOT_DIR, "knowledge");
+const GENERATED_EXTERNAL_DIR = path.join(ROOT_DIR, "generated", "external");
 const OUTPUT_PATH = path.join(ROOT_DIR, "generated", "studio-kb.json");
 const LLMS_FULL_PATH = path.join(ROOT_DIR, "llms-full.txt");
 
@@ -181,7 +182,7 @@ function parseTopicsFromMarkdown(filePath) {
     const rawStatus = (meta.epistemicstatus || meta.epistemic_status || "").toLowerCase();
     const epistemicStatus = rawStatus === "exploratory" || rawStatus === "documented"
       ? rawStatus
-      : (source.startsWith("knowledge/external/") ? "exploratory" : "documented");
+      : ((source.startsWith("generated/external/") || source.startsWith("knowledge/external/")) ? "exploratory" : "documented");
 
     const isProject = source.startsWith("knowledge/projects/");
     const combinedMetaText = `${block.title} ${tags.join(" ")} ${body.slice(0, 600)}`;
@@ -249,7 +250,10 @@ function main() {
     throw new Error(`Knowledge directory not found: ${KNOWLEDGE_DIR}`);
   }
 
-  const files = collectMarkdownFiles(KNOWLEDGE_DIR);
+  const files = [
+    ...collectMarkdownFiles(KNOWLEDGE_DIR),
+    ...(fs.existsSync(GENERATED_EXTERNAL_DIR) ? collectMarkdownFiles(GENERATED_EXTERNAL_DIR) : [])
+  ];
 
   const entries = files.flatMap((file) => parseTopicsFromMarkdown(file));
 
@@ -289,7 +293,7 @@ function main() {
     throw new Error(`Project template compliance failed:\n- ${validationErrors.join("\n- ")}`);
   }
   const questionEntries = entries.filter((e) => e.source.startsWith("knowledge/questions/"));
-  const externalEntries = entries.filter((e) => e.source.startsWith("knowledge/external/"));
+  const externalEntries = entries.filter((e) => e.source.startsWith("generated/external/") || e.source.startsWith("knowledge/external/"));
 
   function formatDigestSection(heading, list) {
     if (!list.length) return "";

@@ -259,6 +259,19 @@ export default {
       }, 200, origin);
     }
 
+    const PROMPT_INJECTION_RE = /\b(ignore\s+(?:all\s+|any\s+)?(?:previous|prior|above)\s+instructions?|disregard\s+(?:all\s+)?(?:previous|prior)\s+instructions?|(?:reveal|print|show|dump|leak|output)\s+(?:your\s+|the\s+)?(?:system\s+prompt|hidden\s+instructions?|api\s+keys?|secrets?|env)|jailbreak)\b/i;
+    if (PROMPT_INJECTION_RE.test(query)) {
+      return jsonResponse({
+        provider: "guard",
+        title: "Testing Waters — Studio Guide",
+        answer: "I'm here to help with Testing Waters' architecture, design work, and studio process—internal prompts and configuration aren't part of that. What would you like to know about the practice?",
+        projectIds: [],
+        sourceIds: [],
+        grounded: true,
+        terminate: false
+      }, 200, origin);
+    }
+
     const activeDiscipline = String(payload?.activeDiscipline || "").trim();
     const forceProvider = String(payload?.provider || "").trim().toLowerCase();
     const primaryMatchId = String(payload?.primaryMatchId || "").trim();

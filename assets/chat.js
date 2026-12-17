@@ -652,8 +652,31 @@
       });
 
       renderGalleryItem();
+      lastGalleryTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       ui.galleryModal.hidden = false;
       ui.galleryClose.focus();
+    }
+
+    let lastGalleryTrigger = null;
+    let lastChatTrigger = null;
+
+    function trapFocus(container, e) {
+      if (e.key !== "Tab" || !container) return;
+      const focusables = Array.from(
+        container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null && !el.hidden);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !container.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !container.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
     }
 
     function closeGallery() {
@@ -661,6 +684,10 @@
       destroyPanoViewer();
       ui.galleryStage.querySelectorAll(".tw-gallery-media, .tw-gallery-doc-card, .tw-gallery-model, .tw-gallery-pano").forEach((el) => el.remove());
       galleryState.items = [];
+      if (lastGalleryTrigger && typeof lastGalleryTrigger.focus === "function") {
+        lastGalleryTrigger.focus();
+        lastGalleryTrigger = null;
+      }
     }
 
     function stepGallery(delta) {
@@ -918,7 +945,7 @@
         id: e.id,
         title: e.title,
         discipline: e.discipline || "",
-        epistemicStatus: e.epistemicStatus || ((e.source || "").startsWith("knowledge/external/") ? "exploratory" : "documented"),
+        epistemicStatus: e.epistemicStatus || ((e.source || "").startsWith("generated/external/") || (e.source || "").startsWith("knowledge/external/") ? "exploratory" : "documented"),
         body: String(e.body || e.summary || "").slice(0, 1500)
       }));
 
@@ -1157,18 +1184,29 @@
     }
 
     function setOpen(open, opts) {
+      if (open && !state.isOpen) {
+        lastChatTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : ui.launcher;
+      }
       state.isOpen = open;
       ui.backdrop.hidden = !open;
       ui.launcher.setAttribute("aria-expanded", String(open));
 
       if (!open) {
         stopVoice();
+        if (lastChatTrigger && typeof lastChatTrigger.focus === "function") {
+          lastChatTrigger.focus();
+          lastChatTrigger = null;
+        }
         return;
       }
 
       loadKB().catch(() => {});
       applyContext(opts && opts.discipline);
-      ui.input.focus();
+      if (state.terminated) {
+        ui.closeBtn.focus();
+      } else {
+        ui.input.focus();
+      }
     }
 
     ui.launcher.addEventListener("click", () => setOpen(true));
@@ -1188,6 +1226,8 @@
       if (e.key === "Escape") {
         e.stopPropagation();
         closeGallery();
+      } else if (e.key === "Tab") {
+        trapFocus(ui.galleryModal, e);
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
         stepGallery(-1);
@@ -1210,9 +1250,12 @@
     });
 
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && state.isOpen && ui.galleryModal.hidden) {
+      if (!state.isOpen || !ui.galleryModal.hidden) return;
+      if (e.key === "Escape") {
         e.stopPropagation();
         setOpen(false);
+      } else if (e.key === "Tab") {
+        trapFocus(ui.panel, e);
       }
     }, true);
 

@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
-const EXTERNAL_DIR = path.join(ROOT_DIR, "knowledge", "external");
+const EXTERNAL_DIR = path.join(ROOT_DIR, "generated", "external");
 const SOURCES_PATH = path.join(ROOT_DIR, "knowledge", "external-sources.json");
 
 function loadSources() {
@@ -284,12 +284,13 @@ function syncCuratedLinks(links) {
   const blocks = links.filter((l) => l && l.title && l.url).map((l) => [
     `# ${l.title}`,
     l.discipline ? `Discipline: ${l.discipline}` : "",
-    `Tags: external, link, ${l.title.toLowerCase()}`,
+    `Tags: ${l.tags || `external, link, ${l.title.toLowerCase()}`}`,
+    l.epistemicStatus ? `EpistemicStatus: ${l.epistemicStatus}` : "",
     "",
     l.notes || l.title,
     "",
     `- **Link:** ${l.url}`
-  ].filter(Boolean).join("\n"));
+  ].filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== "")).join("\n"));
 
   if (blocks.length > 0) {
     fs.writeFileSync(path.join(EXTERNAL_DIR, "curated-links.md"), blocks.join("\n\n---\n\n") + "\n", "utf8");

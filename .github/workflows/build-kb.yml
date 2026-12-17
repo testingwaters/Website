@@ -37,13 +37,13 @@ jobs:
 
       - name: Commit updated KB & synced sources
         run: |
-          if git diff --quiet generated/studio-kb.json knowledge/external llms-full.txt && [ -z "$(git ls-files --others --exclude-standard generated/studio-kb.json knowledge/external llms-full.txt)" ]; then
-            echo "No changes to generated/studio-kb.json, knowledge/external, or llms-full.txt"
+          if git diff --quiet generated/studio-kb.json generated/external llms-full.txt && [ -z "$(git ls-files --others --exclude-standard generated/studio-kb.json generated/external llms-full.txt)" ]; then
+            echo "No changes to generated/studio-kb.json, generated/external, or llms-full.txt"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add generated/studio-kb.json knowledge/external llms-full.txt
+          git add generated/studio-kb.json generated/external llms-full.txt
           git commit -m "chore(kb): sync external sources and rebuild studio-kb.json [skip ci]"
           git push
 
