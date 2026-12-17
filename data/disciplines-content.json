@@ -108,8 +108,7 @@
                                ],
                      "rollover":  "So far, so good",
                      "guide":  {
-                                   "summary":  "PLANNING
-
+                                   "summary":  "
 Lots of space available? Let's put something up here (or there) and adapt as we go along. Or, if you'd rather think ahead and plan for carefully considered phases of development, get in touch.",
                                    "cta":  "Discuss a Planning project"
                                },
@@ -183,7 +182,7 @@ Lots of space available? Let's put something up here (or there) and adapt as we 
                             ],
                   "rollover":  "Thought behind the dot",
                   "guide":  {
-                                "summary":  "It's something that could become just about anything, but aren't quite sure who to approach or where to begin. Give us a shout and let's see what we can make of it together.",
+                                       "summary":  "It's something that could become just about anything, but aren't quite sure who to approach or where to begin. Give us a shout and let's see what we can make of it together.",
                                 "cta":  "Discuss an Ideas project"
                             },
                   "glossary":  [
@@ -237,7 +236,7 @@ Lots of space available? Let's put something up here (or there) and adapt as we 
                               ],
                     "rollover":  "Forfeit intelligence",
                     "guide":  {
-                                  "summary":  "Trying to put a number on the unquantifiable? We use mathematics, code and computation to uncover patterns and relationships in the supposedly ephemeral. Always happy to involve willing participants in the explorations.",
+                                  "summary":  "Trying to put a number on the unquantifiable? We use math, code and computation to uncover patterns in the supposedly ephemeral. Always happy to involve willing participants in the explorations.",
                                   "cta":  "Discuss a Digital project"
                               },
                     "glossary":  [
@@ -272,7 +271,7 @@ Lots of space available? Let's put something up here (or there) and adapt as we 
                                 ],
                       "rollover":  "Curb flora freedom",
                       "guide":  {
-                                    "summary":  "Your surroundings frame your project. Or perhaps they are the project. The distinction isn't always clear-cut. And while the grass may look greener on the other side, we're happy to explore either side of the hedge.",
+                                    "summary":  "Your surroundings frame your project. Or perhaps they are the project, not necessarily distinct. And while the grass may look greener on the other side, we're happy to explore either side of the hedge.",
                                     "cta":  "Discuss a Landscape project"
                                 },
                       "glossary":  [
