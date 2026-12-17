@@ -14,6 +14,7 @@ function loadSources() {
       gitbook: ["https://gitbook.testingwaters.in/llms.txt"],
       blogspot: ["https://tstngwtrs.blogspot.com/"],
       githubUsers: ["vykrum"],
+      githubWikis: ["vykrum/Hywe"],
       discourseUsers: ["https://forum.dynamobim.com/u/vikram_subbaiah/summary"],
       links: []
     };
@@ -225,6 +226,66 @@ async function syncGitHub(username) {
   }
 }
 
+async function syncGitHubWiki(repoSlug) {
+  const cleanRepo = String(repoSlug || "").replace(/^https?:\/\/github\.com\//i, "").replace(/\/wiki\/?$/i, "").trim();
+  if (!cleanRepo) return;
+  const headers = { "User-Agent": "TestingWaters-KB-Sync" };
+  const rawBase = `https://raw.githubusercontent.com/wiki/${cleanRepo}`;
+  const pages = ["Home"];
+  const seen = new Set(pages);
+
+  try {
+    const sb = await fetch(`${rawBase}/_Sidebar.md`, { headers });
+    if (sb.ok) {
+      const sbText = await sb.text();
+      const matches = sbText.matchAll(/\[\[([^\]]+)\]\]/g);
+      for (const m of matches) {
+        const rawTarget = m[1].split("|")[0].trim().replace(/\s+/g, "-");
+        if (rawTarget && !seen.has(rawTarget) && pages.length < 30) {
+          seen.add(rawTarget);
+          pages.push(rawTarget);
+        }
+      }
+    }
+  } catch (_) {}
+
+  const blocks = [];
+  for (const page of pages) {
+    try {
+      const res = await fetch(`${rawBase}/${encodeURIComponent(page)}.md`, { headers });
+      if (!res.ok) continue;
+      const raw = await res.text();
+      const cleaned = raw
+        .replace(/\r\n/g, "\n")
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+        .replace(/<[^>]+>/g, "")
+        .replace(/^#+\s*/gm, "")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim()
+        .slice(0, 1200);
+      if (!cleaned) continue;
+      const title = page.replace(/-/g, " ");
+      const wikiUrl = `https://github.com/${cleanRepo}/wiki/${encodeURIComponent(page)}`;
+      blocks.push([
+        `# Hywe Wiki — ${title}`,
+        "Discipline: Digital, Ideas",
+        `Tags: hywe, wiki, ${title.toLowerCase()}, computational spatial design, architecture, digital`,
+        "EpistemicStatus: exploratory",
+        "",
+        cleaned,
+        "",
+        `- **Wiki Page:** ${wikiUrl}`
+      ].join("\n"));
+    } catch (_) {}
+  }
+
+  if (blocks.length > 0) {
+    const fileSlug = cleanRepo.split("/").pop().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    fs.writeFileSync(path.join(EXTERNAL_DIR, `${fileSlug}-wiki.md`), blocks.join("\n\n---\n\n") + "\n", "utf8");
+    console.log(`Synced GitHub Wiki ${cleanRepo} (${blocks.length} pages)`);
+  }
+}
+
 async function syncBlogspot(blogUrl) {
   const base = String(blogUrl || "").replace(/\/+$/, "");
   const feedUrl = `${base}/feeds/posts/default?alt=json&max-results=50`;
@@ -305,6 +366,7 @@ async function main() {
 
   for (const url of sources.gitbook || []) tasks.push([`GitBook (${url})`, () => syncGitBook(url)]);
   for (const user of sources.githubUsers || []) tasks.push([`GitHub (${user})`, () => syncGitHub(user)]);
+  for (const repo of sources.githubWikis || []) tasks.push([`GitHub Wiki (${repo})`, () => syncGitHubWiki(repo)]);
   for (const url of sources.blogspot || []) tasks.push([`Blogspot (${url})`, () => syncBlogspot(url)]);
   for (const url of sources.discourseUsers || []) tasks.push([`Discourse (${url})`, () => syncDiscourse(url)]);
 

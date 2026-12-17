@@ -8,6 +8,9 @@
   "githubUsers": [
     "vykrum"
   ],
+  "githubWikis": [
+    "vykrum/Hywe"
+  ],
   "discourseUsers": [
     "https://forum.dynamobim.com/u/vikram_subbaiah/summary"
   ],
@@ -37,12 +40,36 @@
       "notes": "Studio page and project updates."
     },
     {
-      "title": "Testing Waters with Vikram Subbaiah (Talk)",
+      "title": "Testing Waters with Vikram Subbaiah | AG 32 (Podcast)",
       "url": "https://www.youtube.com/watch?v=6JMd3xPbvVU",
       "discipline": "Architecture, Digital, Ideas",
-      "tags": "external, link, youtube, talk, interview, vikram subbaiah, designscript, architectural pedagogy, scaling down",
+      "tags": "external, link, podcast, youtube, talk, interview, ag 32, vikram subbaiah, designscript, architectural pedagogy, scaling down",
       "epistemicStatus": "documented",
       "notes": "Video conversation covering Vikram Subbaiah's background in scaling down, DesignScript, architectural pedagogy, and the thinking behind Testing Waters."
+    },
+    {
+      "title": "16 - Design Script(ing) all the things (Podcast)",
+      "url": "https://www.youtube.com/watch?v=SndGdDpeY84",
+      "discipline": "Digital, Ideas",
+      "tags": "external, link, podcast, youtube, designscript, dynamo, computational design, scripting, vikram subbaiah, bim",
+      "epistemicStatus": "documented",
+      "notes": "Podcast episode featuring Vikram Subbaiah on DesignScript, Dynamo, and scripting workflows in computational architectural design."
+    },
+    {
+      "title": "Design Scripting is meant to be inside water (Podcast)",
+      "url": "https://www.a-ves.mx/podcast/episode/1da2fab2/design-scripting-is-meant-to-be-inside-water",
+      "discipline": "Digital, Ideas, Architecture",
+      "tags": "external, link, podcast, a-ves, designscript, scripting, testing waters, computational design, vikram subbaiah",
+      "epistemicStatus": "documented",
+      "notes": "Podcast episode featuring Vikram Subbaiah discussing design scripting, computational workflows, and Testing Waters."
+    },
+    {
+      "title": "ChatGPT Mastery: Turn Ideas into Deliverables",
+      "url": "https://www.youtube.com/watch?v=YSydgEtCy64",
+      "discipline": "Digital, Ideas",
+      "tags": "external, link, youtube, talk, ai, chatgpt, retail, retail space, automation, deliverables, workflows, vikram subbaiah",
+      "epistemicStatus": "documented",
+      "notes": "Resource for retail space automation and turning ideas into practical deliverables using AI workflows."
     }
   ]
 }
