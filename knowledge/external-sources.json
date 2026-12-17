@@ -110,6 +110,30 @@
       "tags": "external, link, competition, award, winner, ultratech, indianext, modular future, lego play of housing, parametric papaya, aqueous communes, village 2047, vikram subbaiah",
       "epistemicStatus": "documented",
       "notes": "National architectural competition wins by Vikram Subbaiah / Testing Waters in UltraTech IndiaNext past editions, including 'The Modular Future - Lego Play of Housing' (with Ashok Kumar), 'Parametric Papaya' (with Prakash Bajaj), and Edition 04 'Village 2047: Aqueous Communes' (with Kalpit Ashar, Mayuri Sisodia, and Ashok Kumar)."
+    },
+    {
+      "title": "Computational Architecture Workshop Series — BMSCA",
+      "url": "https://bmsca.org/computational-architecture-workshop-series.html",
+      "discipline": "Digital, Architecture, Ideas",
+      "tags": "external, link, workshop, teaching, pedagogy, bmsca, bms college of architecture, computational architecture, vikram subbaiah",
+      "epistemicStatus": "documented",
+      "notes": "Computational Architecture workshop series conducted by Ar. Vikram Subbaiah as resource person at BMS College of Architecture (BMSCA), Bangalore."
+    },
+    {
+      "title": "Ramaiah Institute of Technology (MSRIT) Workshop Mention — Sampige Bulletin",
+      "url": "https://s3-us-west-2.amazonaws.com/msrit-bucket/Reports/Quaterly+News+Bulletin+-+Sampige/Sampige+Vol.6+N0.1+March+2018.pdf",
+      "discipline": "Digital, Architecture, Ideas",
+      "tags": "external, link, workshop, teaching, pedagogy, ramaiah, msrit, computational design, parametric, vikram subbaiah",
+      "epistemicStatus": "documented",
+      "notes": "Ramaiah Institute of Technology (MSRIT) quarterly bulletin (Sampige Vol. 6 No. 1, March 2018) documenting Vikram Subbaiah's computational and parametric design workshop."
+    },
+    {
+      "title": "Dynamo Nodes Community Script Feature (May 2016)",
+      "url": "https://dynamonodes.com/2016/05/",
+      "discipline": "Digital",
+      "tags": "external, link, dynamo, dynamonodes, designscript, revit, room renumbering, community, credit, vikram subbaiah",
+      "epistemicStatus": "documented",
+      "notes": "Dynamo Nodes blog post featuring and crediting Vikram Subbaiah's Dynamo community solution for automated room renumbering with level detection."
     }
   ]
 }
