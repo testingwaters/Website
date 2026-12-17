@@ -386,7 +386,7 @@ Browse Testing Waters' projects by discipline or select a project below to open 
 ## Research, Computation & External Publications
 
 ### Hywe Syntax as main Interface along with Slider Interface at bottom (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Below is the code in main.fs that includes both interfaces module Hywe.Client.Main open Elmish open Bolero open Bolero.Html open Hexel open Coxel open Shape open Bridge open Parse type Model = { shp1 : int sqn1 : int scl1 : int cxl0001 : int cxl0002 : int cxl0…
 - **Published:** 2024-07-29
@@ -395,7 +395,7 @@ Below is the code in main.fs that includes both interfaces module Hywe.Client.Ma
 ---
 
 ### Prototype final (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 module Hexel = /// < summary > Hexel is a location representing an irregular hexagonal module. /// Collections of hexels in a hexagonal grid form Coxels. /// A hexel can have a maximum of six neighbouring/adjacent hexels. /// All neighbouring hexels share at l…
 - **Published:** 2024-03-28
@@ -404,7 +404,7 @@ module Hexel = /// < summary > Hexel is a location representing an irregular hex
 ---
 
 ### Clusters with Labels (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 All known issues with clusters addressed in the current version. Hexel.fsx module Hexel [< Struct >] type Hxl = | OG of int * int [< Struct >] type Sqn = // Vertical,Horizontal,Clockwise,Anticlockwise,North,South,East,West | VCEE | VAEE | VCSE | VASE | VCSW | …
 - **Published:** 2023-08-13
@@ -413,7 +413,7 @@ All known issues with clusters addressed in the current version. Hexel.fsx modul
 ---
 
 ### Introducing a Slider (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 The slider required additions to index.css /* Numeric Slider */ .slider { - webkit - appearance : none ; width : 100 % ; height : 4px ; border - radius : 2px ; background : # d3d3d3 ; outline : none ; opacity : 0 . 9 ; - webkit - transition : . 2s ; transition…
 - **Published:** 2022-08-18
@@ -422,7 +422,7 @@ The slider required additions to index.css /* Numeric Slider */ .slider { - webk
 ---
 
 ### Multiple instances by translation in SVG (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Besides polygons replacing circles, a different approach to repetition module Hyve.Client.Main open Elmish open Bolero open Bolero.Html open Hexel type svC = Template < """ <polygon points="0,0,-10,10,-10,20,0,30,10,20,10,10" fill="blue" stroke="blue" transfor…
 - **Published:** 2022-08-16
@@ -431,7 +431,7 @@ Besides polygons replacing circles, a different approach to repetition module Hy
 ---
 
 ### Multiple SVG Circles (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Creating multiple circles of constant radius at multiple points Functions defined in Hexel.fs referenced for placement coordinates module Hyve.Client.Main open Elmish open Bolero open Bolero.Html open Hexel type svC = Template < """ <circle cx="${cx}" cy="${cy…
 - **Published:** 2022-08-16
@@ -440,7 +440,7 @@ Creating multiple circles of constant radius at multiple points Functions define
 ---
 
 ### Two approaches to creating SVG Circle using Bolero (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Creating an svg circle first by creating a custom HTML element and custom attributes and then by using a HTML template. Also added a counter to control the radius. Same project as earlier post with alterations made only to Main.fs module Hyve.Client.Main open …
 - **Published:** 2022-08-07
@@ -449,7 +449,7 @@ Creating an svg circle first by creating a custom HTML element and custom attrib
 ---
 
 ### Create Scalable Vector Graphics (SVG) in Bolero (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Create a minimal Bolero project >dotnet new -o <project name> --minimal=true --server=false --pwa=true Open the solution using Visual Studio module Hyve.Client.Main open Elmish open Bolero open Bolero.Html type Model = { x : string } let initModel = { x = "" }…
 - **Published:** 2022-08-07
@@ -458,7 +458,7 @@ Create a minimal Bolero project >dotnet new -o <project name> --minimal=true --s
 ---
 
 ### Deploy Bolero to Github Pages (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Launch Visual Studio and choose Create a New Project Select the Bolero Hosted Application template Provide Project Name For client hosted application leave only html checked ... and click Create Click on the Play button to Debug and launch the web browser In C…
 - **Published:** 2022-08-03
@@ -467,7 +467,7 @@ Launch Visual Studio and choose Create a New Project Select the Bolero Hosted Ap
 ---
 
 ### Area map (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Given a list of Room Areas, the extent of the square represent the total area of all rooms, while the sub-divisions represent the individual rooms. a is a list of specified Room areas sq01 = Math . Sqrt ( Math . Sum (a)); A list of room areas is represented gr…
 - **Published:** 2018-02-17
@@ -476,7 +476,7 @@ Given a list of Room Areas, the extent of the square represent the total area of
 ---
 
 ### Grouping Curves (Design Script) (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Grouping a list of shuffled curves into closed or open loops. The process, in brief .... Checking for geometric intersections is avoided. First pair curves that share a vertex to form groups Curves are added if they share common start or end point. More curves…
 - **Published:** 2017-09-29
@@ -485,7 +485,7 @@ Grouping a list of shuffled curves into closed or open loops. The process, in br
 ---
 
 ### Geomertic Pattern (Design Script) (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 //Length of smallest side side = 1 ; //Number of modules (X) nx = 8 ; //Number of modules (Y) ny = 8 ; //The module is a square with an inscribed regular Octagon and another smaller Octagon within //The dimension of the square side is equal to twice the Apothe…
 - **Published:** 2017-08-04
@@ -494,7 +494,7 @@ Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blog
 ---
 
 ### National War Museum, India (Blog) _(Architecture, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 The Government of India has sanctioned the construction of Indian National War Museum in New Delhi. The Museum will come up in the Princess Park in the Lutyens Zone near India Gate. The Global Architectural Competition for the National War Museum will be condu…
 - **Published:** 2016-11-19
@@ -503,7 +503,7 @@ The Government of India has sanctioned the construction of Indian National War M
 ---
 
 ### National War Memorial, India (Blog) _(Architecture, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 The Ministry of Defence, Government of India has conceived a National Memorial in order to honour the memory of all soldiers and their sacrifice. The selected site is located in the heart of New Delhi, within the C-Hexagon of New Delhi and lies in the close vi…
 - **Published:** 2016-11-06
@@ -512,7 +512,7 @@ The Ministry of Defence, Government of India has conceived a National Memorial i
 ---
 
 ### Orange County Crime Victims’ Memorial (Blog) _(Architecture, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 “Victims of crime are other people, not me, not people I love or know. Right?” “Maybe.” “Then, how am I to empathize with a Crime Victims’ Memorial” “Alright, let’s commit a crime that affects you and me and make us victims too.” “Genocide?” “Obviously not. We…
 - **Published:** 2016-06-13
@@ -521,7 +521,7 @@ Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blog
 ---
 
 ### Bamiyan Cultural Center (Blog) _(Architecture, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 On entering the Bamiyan Cultural Center premises, one is offered a breathtaking view over the vast valley and some of the remains of an ancient multi-cultural past along the Silk Road. The vantage the site affords is further enhanced by the proposed landscapin…
 - **Published:** 2015-06-15
@@ -530,7 +530,7 @@ On entering the Bamiyan Cultural Center premises, one is offered a breathtaking 
 ---
 
 ### Topography Gradient Analysis (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Analyzing the gradient of topography by assigning colors depending on the gradient of a cell. Steep being red and shallow being green. TopoMesh=TopoRev. Mesh ; TopoVer=TopoMesh. VertexPositions ; TopoInd=TopoMesh. FaceIndices ; MesVerA= List . GetItemAtIndex (…
 - **Published:** 2015-06-15
@@ -539,7 +539,7 @@ Analyzing the gradient of topography by assigning colors depending on the gradie
 ---
 
 ### Bauhaus Museum Dessau (Blog) _(Architecture, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 The proposed design of a museum building commemorating the centenary of the Bauhaus has two primary objectives. Create a physical manifestation of the idea of Bauhaus for the 21st century Contribute to urban repair in a fundamental area of the inner city physi…
 - **Published:** 2015-05-18
@@ -548,7 +548,7 @@ The proposed design of a museum building commemorating the centenary of the Bauh
 ---
 
 ### Dynamo: Topography points (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Extracting vertices from a Revit topography mesh would allow analyzing points data in stand-alone Dynamo, without having to access Dynamo's Revit functionality. First open the file with the topography mesh in Revit and then l aunch Dynamo from Revit. Topograph…
 - **Published:** 2015-02-05
@@ -557,7 +557,7 @@ Extracting vertices from a Revit topography mesh would allow analyzing points da
 ---
 
 ### For Everything A Reason (Blog) _(Architecture, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 100% Dynamo generated mass, based on which the BIM was developed. An easy and seemingly 'inuitively correct' design process The focus is on generating functional interior spaces (floor layout), i nstead of limiting Dynamo to just generating/creating geometry .…
 - **Published:** 2014-12-13
@@ -566,7 +566,7 @@ Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blog
 ---
 
 ### Swedavia Airport Innovation Challenge 2014 (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Computational / Algorithmic approach to designing a noise barrier.
 - **Published:** 2014-11-18
@@ -575,7 +575,7 @@ Computational / Algorithmic approach to designing a noise barrier.
 ---
 
 ### Surfaces from images (Blog) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 This was the result of the the process that began as described below..... I've been seriously exploring Dynamo for a few weeks now, after wanting to do so ever since I first read about it many months (or years?) ago. There have been many short lived attempts e…
 - **Published:** 2013-09-13
@@ -584,7 +584,7 @@ This was the result of the the process that began as described below..... I've b
 ---
 
 ### Packaged Hygiene Cabinet (Blog) _(Architecture, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 A compact bathroom concept
 - **Published:** 2013-06-16
@@ -593,7 +593,7 @@ A compact bathroom concept
 ---
 
 ### Street Smart (Blog) _(Architecture, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Can any one issue be considered to be the root of most problems associated with our streets? Bias towards vehicles and disregard towards pedestrians should be on top of the list. That is an old and oft repeated complaint, how is that going to solve any of our …
 - **Published:** 2013-06-15
@@ -602,7 +602,7 @@ Can any one issue be considered to be the root of most problems associated with 
 ---
 
 ### RAISE India Homes 2020 (Blog) _(Architecture, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/blogspot-tstngwtrs-blogspot-com.md
+Source: https://www.testingwaters.net/generated/external/blogspot-tstngwtrs-blogspot-com.md
 
 Made it to the top 20 short list of this competition The panels ...
 - **Published:** 2013-06-15
@@ -611,39 +611,52 @@ Made it to the top 20 short list of this competition The panels ...
 ---
 
 ### Testing Waters on Instagram _(Architecture, Interiors, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/curated-links.md
+Source: https://www.testingwaters.net/generated/external/curated-links.md
 
 Studio updates, sketches, and architectural photography.
+
 - **Link:** https://www.instagram.com/tstngwtrs/
 
 ---
 
 ### Vikram Subbaiah on LinkedIn _(Architecture, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/curated-links.md
+Source: https://www.testingwaters.net/generated/external/curated-links.md
 
 Professional profile, architecture practice, and BIM/design computation background.
+
 - **Link:** https://www.linkedin.com/in/vikramsubbaiah
 
 ---
 
 ### Testing Waters on X _(Architecture, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/curated-links.md
+Source: https://www.testingwaters.net/generated/external/curated-links.md
 
 Studio updates and design commentary.
+
 - **Link:** https://x.com/tstngwtrs
 
 ---
 
 ### Testing Waters on Facebook _(Architecture, Interiors)_
-Source: https://www.testingwaters.net/knowledge/external/curated-links.md
+Source: https://www.testingwaters.net/generated/external/curated-links.md
 
 Studio page and project updates.
+
 - **Link:** https://www.facebook.com/testingwaters.architecture
 
 ---
 
+### Testing Waters with Vikram Subbaiah (Talk) _(Architecture, Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/curated-links.md
+
+Video conversation covering Vikram Subbaiah's background in scaling down, DesignScript, architectural pedagogy, and the thinking behind Testing Waters.
+
+- **Link:** https://www.youtube.com/watch?v=6JMd3xPbvVU
+
+---
+
 ### Dynamo BIM & DesignScript Contributions (Vikram Subbaiah) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/discourse-forum-dynamobim-com.md
+Source: https://www.testingwaters.net/generated/external/discourse-forum-dynamobim-com.md
 
 Vikram Subbaiah is a longtime contributor on https://forum.dynamobim.com (https://forum.dynamobim.com/u/vikram_subbaiah/summary), with **3242 posts**, **531 accepted solutions**, and **3640 likes received**.
 ### Notable Topics & Solutions
@@ -657,7 +670,7 @@ Vikram Subbaiah is a longtime contributor on https://forum.dynamobim.com (https:
 ---
 
 ### Bamiyan Cultural Center (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Design Competition.
 
@@ -666,7 +679,7 @@ Design Competition.
 ---
 
 ### Bauhaus Museum (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Design Competition.
 
@@ -675,7 +688,7 @@ Design Competition.
 ---
 
 ### Better Hebbal (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Urban Design Ideas Competition Entry.
 
@@ -684,7 +697,7 @@ Urban Design Ideas Competition Entry.
 ---
 
 ### Bicycle Station (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 T-Splines.
 
@@ -693,7 +706,7 @@ T-Splines.
 ---
 
 ### Cross Laminated Timber (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 CLT Structural Concept.
 
@@ -702,7 +715,7 @@ CLT Structural Concept.
 ---
 
 ### Facade (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Project documented in Testing Waters Scrapbook.
 
@@ -711,7 +724,7 @@ Project documented in Testing Waters Scrapbook.
 ---
 
 ### Flowing Fabrication (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Fabrication.
 
@@ -720,7 +733,7 @@ Fabrication.
 ---
 
 ### Form from Images (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Project documented in Testing Waters Scrapbook.
 
@@ -729,7 +742,7 @@ Project documented in Testing Waters Scrapbook.
 ---
 
 ### Guggenheim Helsinki (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Project documented in Testing Waters Scrapbook.
 
@@ -738,7 +751,7 @@ Project documented in Testing Waters Scrapbook.
 ---
 
 ### National War Museum (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Design Competition Entry.
 
@@ -747,7 +760,7 @@ Design Competition Entry.
 ---
 
 ### National War Memorial (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Project documented in Testing Waters Scrapbook.
 
@@ -756,7 +769,7 @@ Project documented in Testing Waters Scrapbook.
 ---
 
 ### Indflorescence (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Steel Sculpture Competition.
 
@@ -765,7 +778,7 @@ Steel Sculpture Competition.
 ---
 
 ### Rectangular Compartments (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Divide an irregular closed polygon into component Rectangles.
 
@@ -774,7 +787,7 @@ Divide an irregular closed polygon into component Rectangles.
 ---
 
 ### Retail Space Layout (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Design Automation.
 
@@ -783,7 +796,7 @@ Design Automation.
 ---
 
 ### Noise Barrier : Swedevia Airport (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Noise Barrier.
 
@@ -792,7 +805,7 @@ Noise Barrier.
 ---
 
 ### Walden (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Project documented in Testing Waters Scrapbook.
 
@@ -801,7 +814,7 @@ Project documented in Testing Waters Scrapbook.
 ---
 
 ### Wilson Garden (Scrapbook) _(Architecture, Ideas, Digital)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Bengaluru Streets for People Challenge (February 2021).
 
@@ -810,7 +823,7 @@ Bengaluru Streets for People Challenge (February 2021).
 ---
 
 ### Computational Patterns — Testing Waters Scrapbook _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Studies and scripts from the Testing Waters Scrapbook (Patterns section): https://gitbook.testingwaters.in/patterns
 
@@ -838,7 +851,7 @@ Studies and scripts from the Testing Waters Scrapbook (Patterns section): https:
 ---
 
 ### Computational Geometry — Testing Waters Scrapbook _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Studies and scripts from the Testing Waters Scrapbook (Geometry section): https://gitbook.testingwaters.in/geometry-1
 
@@ -871,7 +884,7 @@ Studies and scripts from the Testing Waters Scrapbook (Geometry section): https:
 ---
 
 ### Computational Lists — Testing Waters Scrapbook _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Studies and scripts from the Testing Waters Scrapbook (Lists section): https://gitbook.testingwaters.in/lists
 
@@ -895,7 +908,7 @@ Studies and scripts from the Testing Waters Scrapbook (Lists section): https://g
 ---
 
 ### Computational Motion — Testing Waters Scrapbook _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Studies and scripts from the Testing Waters Scrapbook (Motion section): https://gitbook.testingwaters.in/motion
 
@@ -913,7 +926,7 @@ Studies and scripts from the Testing Waters Scrapbook (Motion section): https://
 ---
 
 ### A Conceptual Approach to Integrating Computational Methods in Early Stage Design (Scrapbook) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Article documented in Testing Waters Scrapbook.
 
@@ -922,7 +935,7 @@ Article documented in Testing Waters Scrapbook.
 ---
 
 ### Design Script's ambiguous and versatile Replication Guides <1> (Scrapbook) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Article documented in Testing Waters Scrapbook.
 
@@ -931,7 +944,7 @@ Article documented in Testing Waters Scrapbook.
 ---
 
 ### Design Script's ambiguous and versatile Replication Guides <2> (Scrapbook) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/gitbook-gitbook-testingwaters-in.md
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
 Article documented in Testing Waters Scrapbook.
 
@@ -940,7 +953,7 @@ Article documented in Testing Waters Scrapbook.
 ---
 
 ### Hywe — Computational Spatial Design _(Digital, Ideas, Architecture)_
-Source: https://www.testingwaters.net/knowledge/external/github-vykrum.md
+Source: https://www.testingwaters.net/generated/external/github-vykrum.md
 
 A computational spatial design environment for generating and exploring architectural spatial configurations from relational graphs, rules, and constraints.
 
@@ -955,7 +968,7 @@ A computational spatial design environment for generating and exploring architec
 ---
 
 ### GitHub Open-Source & BIM Tools (vykrum) _(Digital, Ideas)_
-Source: https://www.testingwaters.net/knowledge/external/github-vykrum.md
+Source: https://www.testingwaters.net/generated/external/github-vykrum.md
 
 Public repositories and computational design tools by Vikram Subbaiah (https://github.com/vykrum):
 
