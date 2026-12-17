@@ -721,7 +721,7 @@ Published .NET / F# core package for HYWE spatial configuration generation.
 ### UltraTech IndiaNext Competition Recognition _(Architecture, Ideas, Alternate)_
 Source: https://www.testingwaters.net/generated/external/curated-links.md
 
-National architectural competition wins by Vikram Subbaiah / Testing Waters in UltraTech IndiaNext past editions, including 'The Modular Future - Lego Play of Housing' (with Ashok Kumar), 'Parametric Papaya' (with Prakash Bajaj), and Edition 04 'Village 2047: Aqueous Communes' (with Kalpit Ashar, Mayuri Sisodia, and Ashok Kumar).
+National architectural competition wins by Vikram Subbaiah / Testing Waters in UltraTech IndiaNext past editions, including 'The Modular Future - Lego Play of Housing' and 'Parametric Papaya'.
 
 - **Link:** https://www.ultratechindianext.com/about/past-editions
 
