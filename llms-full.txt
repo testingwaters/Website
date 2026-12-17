@@ -727,6 +727,33 @@ National architectural competition wins by Vikram Subbaiah / Testing Waters in U
 
 ---
 
+### Computational Architecture Workshop Series — BMSCA _(Digital, Architecture, Ideas)_
+Source: https://www.testingwaters.net/generated/external/curated-links.md
+
+Computational Architecture workshop series conducted by Ar. Vikram Subbaiah as resource person at BMS College of Architecture (BMSCA), Bangalore.
+
+- **Link:** https://bmsca.org/computational-architecture-workshop-series.html
+
+---
+
+### Ramaiah Institute of Technology (MSRIT) Workshop Mention — Sampige Bulletin _(Digital, Architecture, Ideas)_
+Source: https://www.testingwaters.net/generated/external/curated-links.md
+
+Ramaiah Institute of Technology (MSRIT) quarterly bulletin (Sampige Vol. 6 No. 1, March 2018) documenting Vikram Subbaiah's computational and parametric design workshop.
+
+- **Link:** https://s3-us-west-2.amazonaws.com/msrit-bucket/Reports/Quaterly+News+Bulletin+-+Sampige/Sampige+Vol.6+N0.1+March+2018.pdf
+
+---
+
+### Dynamo Nodes Community Script Feature (May 2016) _(Digital)_
+Source: https://www.testingwaters.net/generated/external/curated-links.md
+
+Dynamo Nodes blog post featuring and crediting Vikram Subbaiah's Dynamo community solution for automated room renumbering with level detection.
+
+- **Link:** https://dynamonodes.com/2016/05/
+
+---
+
 ### Dynamo BIM & DesignScript Contributions (Vikram Subbaiah) _(Digital, Ideas)_
 Source: https://www.testingwaters.net/generated/external/discourse-forum-dynamobim-com.md
 

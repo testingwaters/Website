@@ -134,3 +134,36 @@ EpistemicStatus: documented
 National architectural competition wins by Vikram Subbaiah / Testing Waters in UltraTech IndiaNext past editions, including 'The Modular Future - Lego Play of Housing' (with Ashok Kumar), 'Parametric Papaya' (with Prakash Bajaj), and Edition 04 'Village 2047: Aqueous Communes' (with Kalpit Ashar, Mayuri Sisodia, and Ashok Kumar).
 
 - **Link:** https://www.ultratechindianext.com/about/past-editions
+
+---
+
+# Computational Architecture Workshop Series — BMSCA
+Discipline: Digital, Architecture, Ideas
+Tags: external, link, workshop, teaching, pedagogy, bmsca, bms college of architecture, computational architecture, vikram subbaiah
+EpistemicStatus: documented
+
+Computational Architecture workshop series conducted by Ar. Vikram Subbaiah as resource person at BMS College of Architecture (BMSCA), Bangalore.
+
+- **Link:** https://bmsca.org/computational-architecture-workshop-series.html
+
+---
+
+# Ramaiah Institute of Technology (MSRIT) Workshop Mention — Sampige Bulletin
+Discipline: Digital, Architecture, Ideas
+Tags: external, link, workshop, teaching, pedagogy, ramaiah, msrit, computational design, parametric, vikram subbaiah
+EpistemicStatus: documented
+
+Ramaiah Institute of Technology (MSRIT) quarterly bulletin (Sampige Vol. 6 No. 1, March 2018) documenting Vikram Subbaiah's computational and parametric design workshop.
+
+- **Link:** https://s3-us-west-2.amazonaws.com/msrit-bucket/Reports/Quaterly+News+Bulletin+-+Sampige/Sampige+Vol.6+N0.1+March+2018.pdf
+
+---
+
+# Dynamo Nodes Community Script Feature (May 2016)
+Discipline: Digital
+Tags: external, link, dynamo, dynamonodes, designscript, revit, room renumbering, community, credit, vikram subbaiah
+EpistemicStatus: documented
+
+Dynamo Nodes blog post featuring and crediting Vikram Subbaiah's Dynamo community solution for automated room renumbering with level detection.
+
+- **Link:** https://dynamonodes.com/2016/05/
