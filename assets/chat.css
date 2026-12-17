@@ -669,6 +669,14 @@
   background: #1e1e1e;
 }
 
+.tw-gallery-youtube {
+  width: min(100%, 960px);
+  aspect-ratio: 16 / 9;
+  max-height: 100%;
+  border: 0;
+  background: #000000;
+}
+
 .tw-gallery-model,
 .tw-gallery-pano {
   width: 100%;

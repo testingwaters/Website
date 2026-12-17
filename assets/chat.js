@@ -333,6 +333,23 @@
       }
     }
 
+    const bodyText = String(entry.body || "");
+    const ytMatches = bodyText.matchAll(/https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,15})/gi);
+    for (const m of ytMatches) {
+      const videoId = m[1];
+      const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+      if (!seen.has(embedUrl)) {
+        seen.add(embedUrl);
+        items.push({
+          path: embedUrl,
+          thumb: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+          type: "youtube",
+          videoId,
+          caption: entry.title
+        });
+      }
+    }
+
     return items;
   }
 
@@ -518,7 +535,7 @@
       if (!item) return;
 
       destroyPanoViewer();
-      ui.galleryStage.querySelectorAll(".tw-gallery-media, .tw-gallery-doc-card, .tw-gallery-model, .tw-gallery-pano").forEach((el) => el.remove());
+      ui.galleryStage.querySelectorAll(".tw-gallery-media, .tw-gallery-doc-card, .tw-gallery-model, .tw-gallery-pano, .tw-gallery-youtube").forEach((el) => el.remove());
 
       if (isModelItem(item)) {
         const wrap = document.createElement("div");
@@ -563,6 +580,14 @@
           .catch(() => {
             pano.textContent = "Unable to load 360° viewer.";
           });
+      } else if (item.type === "youtube") {
+        const frame = document.createElement("iframe");
+        frame.className = "tw-gallery-youtube";
+        frame.src = item.path;
+        frame.title = item.caption || title;
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        frame.allowFullscreen = true;
+        ui.galleryStage.insertBefore(frame, ui.galleryNext);
       } else if (item.type === "video") {
         const video = document.createElement("video");
         video.className = "tw-gallery-media";
@@ -634,6 +659,8 @@
           thumb.title = item.caption || item.name || "360° View";
           const label = item.caption || "360°";
           thumb.textContent = label.length > 14 ? label.slice(0, 13) + "…" : label;
+        } else if (item.type === "youtube") {
+          thumb.innerHTML = `<img src="${escapeHtml(item.thumb || "")}" loading="lazy" alt="" />`;
         } else if (item.type === "video") {
           thumb.innerHTML = `<video src="${escapeHtml(item.path)}" preload="metadata" muted></video>`;
         } else if (item.type === "document") {
@@ -682,7 +709,7 @@
     function closeGallery() {
       ui.galleryModal.hidden = true;
       destroyPanoViewer();
-      ui.galleryStage.querySelectorAll(".tw-gallery-media, .tw-gallery-doc-card, .tw-gallery-model, .tw-gallery-pano").forEach((el) => el.remove());
+      ui.galleryStage.querySelectorAll(".tw-gallery-media, .tw-gallery-doc-card, .tw-gallery-model, .tw-gallery-pano, .tw-gallery-youtube").forEach((el) => el.remove());
       galleryState.items = [];
       if (lastGalleryTrigger && typeof lastGalleryTrigger.focus === "function") {
         lastGalleryTrigger.focus();
@@ -707,7 +734,7 @@
     function createProjectThumbButton(proj) {
       const items = getMediaItems(proj);
       if (!items.length) return null;
-      const thumbItem = items.find((m) => m && m.path && (m.type === "image" || !m.type));
+      const thumbItem = items.find((m) => m && (m.thumb || m.path) && (m.type === "image" || m.type === "youtube" || !m.type));
       if (!thumbItem) {
         const fallbackBtn = document.createElement("button");
         fallbackBtn.type = "button";
@@ -719,9 +746,9 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tw-project-thumb-btn";
-      btn.setAttribute("aria-label", "Open project photos");
+      btn.setAttribute("aria-label", thumbItem.type === "youtube" ? "Play video" : "Open project photos");
       const img = document.createElement("img");
-      img.src = thumbItem.path;
+      img.src = thumbItem.thumb || thumbItem.path;
       img.alt = "";
       img.loading = "lazy";
       btn.appendChild(img);
@@ -888,6 +915,10 @@
         result.recommendedProjects.slice(0, 3).forEach(appendProjectThumb);
       }
 
+      if (Array.isArray(result.sourceMediaEntries) && result.sourceMediaEntries.length > 0) {
+        result.sourceMediaEntries.slice(0, 3).forEach(appendProjectThumb);
+      }
+
       if (Array.isArray(related) && related.length > 0) {
         related.slice(0, 2).forEach((rel) => {
           if ((rel.source || "").startsWith("knowledge/projects/")) {
@@ -992,13 +1023,19 @@
         state.guardStrikes = (state.guardStrikes || 0) + 1;
       }
 
+      const sourceIds = Array.isArray(data.sourceIds) ? data.sourceIds : [];
+      const sourceMediaEntries = sourceIds
+        .map((id) => entries.find((e) => e.id === id))
+        .filter((e) => e && getMediaItems(e).some((m) => m.type === "youtube"));
+
       return {
         tier: 2,
         matched: true,
         wantsMedia: false,
         grounded: data.grounded !== false,
         terminate: Boolean(data.terminate),
-        sourceIds: Array.isArray(data.sourceIds) ? data.sourceIds : [],
+        sourceIds,
+        sourceMediaEntries,
         recommendedProjects,
         entry: {
           title: data.title || "Testing Waters — Studio Guide",
