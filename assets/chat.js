@@ -36,9 +36,9 @@
     Design: ["Interiors & custom work", "Deliverables & 3D views", "How to start & contact"],
     Planning: ["Master planning & landscape", "Pre-purchase check", "How to start & contact"],
     Revitalization: ["Renovate an existing space", "Site visits & supervision", "How to start & contact"],
-    Ideas: ["Process & timelines", "Projects & photos", "How to start & contact"],
+    Ideas: ["Process & timelines", "Podcasts & talks", "How to start & contact"],
     Alternate: ["Sustainable & off-grid homes", "Process & timelines", "How to start & contact"],
-    Digital: ["Revit & BIM automation", "Deliverables & 3D views", "How to start & contact"],
+    Digital: ["Revit & BIM automation", "Podcasts & talks", "How to start & contact"],
     Landscape: ["Master planning & landscape", "Sustainable & off-grid homes", "How to start & contact"]
   };
 
@@ -916,7 +916,19 @@
       }
 
       if (Array.isArray(result.sourceMediaEntries) && result.sourceMediaEntries.length > 0) {
-        result.sourceMediaEntries.slice(0, 3).forEach(appendProjectThumb);
+        result.sourceMediaEntries.slice(0, 4).forEach(appendProjectThumb);
+      }
+
+      if (Array.isArray(result.sourceExternalPodcasts) && result.sourceExternalPodcasts.length > 0) {
+        result.sourceExternalPodcasts.slice(0, 3).forEach((item) => {
+          const linkBtn = document.createElement("a");
+          linkBtn.className = "tw-action-btn";
+          linkBtn.href = item.url;
+          linkBtn.target = "_blank";
+          linkBtn.rel = "noopener noreferrer";
+          linkBtn.textContent = `${item.title} ↗`;
+          actions.appendChild(linkBtn);
+        });
       }
 
       if (Array.isArray(related) && related.length > 0) {
@@ -1023,10 +1035,17 @@
         state.guardStrikes = (state.guardStrikes || 0) + 1;
       }
 
+      function toExternalPodcast(e) {
+        if (!e || getMediaItems(e).some((m) => m.type === "youtube")) return null;
+        if (!Array.isArray(e.tags) || !e.tags.some((t) => /^(podcast|talk)$/i.test(t))) return null;
+        const m = String(e.body || "").match(/https?:\/\/[^\s)]+/);
+        return m ? { title: cleanDisplayTitle(e.title), url: m[0] } : null;
+      }
+
       const sourceIds = Array.isArray(data.sourceIds) ? data.sourceIds : [];
-      const sourceMediaEntries = sourceIds
-        .map((id) => entries.find((e) => e.id === id))
-        .filter((e) => e && getMediaItems(e).some((m) => m.type === "youtube"));
+      const sourceEntries = sourceIds.map((id) => entries.find((e) => e.id === id)).filter(Boolean);
+      const sourceMediaEntries = sourceEntries.filter((e) => getMediaItems(e).some((m) => m.type === "youtube"));
+      const sourceExternalPodcasts = sourceEntries.map(toExternalPodcast).filter(Boolean);
 
       return {
         tier: 2,
@@ -1036,6 +1055,7 @@
         terminate: Boolean(data.terminate),
         sourceIds,
         sourceMediaEntries,
+        sourceExternalPodcasts,
         recommendedProjects,
         entry: {
           title: data.title || "Testing Waters — Studio Guide",
@@ -1066,10 +1086,39 @@
       let thinkingEl = null;
       try {
         const kb = await loadKB();
-        let result = routeQuery(query, kb);
+        const isPodcastDirectory = /^podcasts?\s*&\s*talks?$/i.test(query);
+        let result;
+        if (isPodcastDirectory) {
+          const allTalks = (kb.entries || []).filter((e) =>
+            Array.isArray(e.tags) && e.tags.some((t) => /^(podcast|talk)$/i.test(t))
+          );
+          const ytTalks = allTalks.filter((e) => getMediaItems(e).some((m) => m.type === "youtube"));
+          const extTalks = allTalks
+            .filter((e) => !getMediaItems(e).some((m) => m.type === "youtube"))
+            .map((e) => {
+              const m = String(e.body || "").match(/https?:\/\/[^\s)]+/);
+              return m ? { title: cleanDisplayTitle(e.title), url: m[0] } : null;
+            })
+            .filter(Boolean);
+          result = {
+            tier: 1,
+            matched: true,
+            wantsMedia: false,
+            grounded: true,
+            sourceMediaEntries: ytTalks,
+            sourceExternalPodcasts: extTalks,
+            entry: {
+              title: "Testing Waters — Podcasts & Talks",
+              body: "Conversations on architectural pedagogy, DesignScript, computational design, and retail space automation. Select a thumbnail to watch in the viewer, or open external episodes below.",
+              media: []
+            }
+          };
+        } else {
+          result = routeQuery(query, kb);
+        }
         const isProjectDirectory = result.matched && result.entry && result.entry.id === "show-me-testing-waters-projects-and-photos";
         const isDirectMediaRequest = result.matched && result.wantsMedia && result.entry && getMediaItems(result.entry).length > 0;
-        const shouldUseTier2 = state.tier2Endpoint && !isProjectDirectory && !isDirectMediaRequest;
+        const shouldUseTier2 = state.tier2Endpoint && !isPodcastDirectory && !isProjectDirectory && !isDirectMediaRequest;
         if (shouldUseTier2) {
           thinkingEl = document.createElement("div");
           thinkingEl.className = "tw-msg tw-msg--bot";
