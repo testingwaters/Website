@@ -60,7 +60,7 @@ Tags: approvals, sanction, permit, bbmp, bda, structural, mep, electrical, plumb
 
 Architectural design is coordinated closely with statutory and engineering requirements:
 
-- **Sanction / Permit Drawings**: We prepare architectural drawings formatted for local municipal submission; formal filing and liaison are typically handled with a local licensed liaison/engineer.
+- **Sanction / Permit Drawings**: We prepare architectural drawings; formal filing and liaison are typically handled with a local licensed liaison/engineer.
 - **Structural & MEP**: We work alongside structural, electrical, plumbing, and HVAC consultants (either your preferred engineers or trusted specialists we recommend) and integrate their inputs into our BIM model.
 - **Surveys & Soil Testing**: A topographic land survey and geotechnical soil report are recommended early so foundation and grading decisions are grounded in real site data.
 
@@ -69,11 +69,7 @@ Architectural design is coordinated closely with statutory and engineering requi
 # Do you also handle construction, or only design? What about contractors and BOQs?
 Tags: contractor, construction, turnkey, build, execution, boq, tender, builder, design only, management
 
-Testing Waters is primarily a design and architectural practice, with structured support through execution:
-
-- **Design + Tender + Site Coordination**: We prepare detailed GFC drawings and Bills of Quantities (BOQ) so you can invite transparent, apples-to-apples quotes from contractors.
-- **Contractor Selection**: You can bring your own contractor or invite contractors we have worked with previously; we help review bids technically.
-- **Turnkey Interiors / Specialized Packages**: Select interior or custom-fabrication scopes can be coordinated with vetted execution partners on request.
+Testing Waters is primarily a design and architectural practice, with structured support through execution.
 
 ---
 
