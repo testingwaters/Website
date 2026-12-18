@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T04:43:26.639Z",
+  "generatedAt": "2026-12-18T04:50:49.177Z",
   "studio": {
     "name": "Testing Waters",
     "tagline": "For Everything A Reason",
@@ -2773,10 +2773,10 @@
       "sections": [
         {
           "heading": "Details",
-          "content": "Architectural design is coordinated closely with statutory and engineering requirements:\n\n- **Sanction / Permit Drawings**: We prepare architectural drawings formatted for local municipal submission; formal filing and liaison are typically handled with a local licensed liaison/engineer.\n- **Structural & MEP**: We work alongside structural, electrical, plumbing, and HVAC consultants (either your preferred engineers or trusted specialists we recommend) and integrate their inputs into our BIM model.\n- **Surveys & Soil Testing**: A topographic land survey and geotechnical soil report are recommended early so foundation and grading decisions are grounded in real site data."
+          "content": "Architectural design is coordinated closely with statutory and engineering requirements:\n\n- **Sanction / Permit Drawings**: We prepare architectural drawings; formal filing and liaison are typically handled with a local licensed liaison/engineer.\n- **Structural & MEP**: We work alongside structural, electrical, plumbing, and HVAC consultants (either your preferred engineers or trusted specialists we recommend) and integrate their inputs into our BIM model.\n- **Surveys & Soil Testing**: A topographic land survey and geotechnical soil report are recommended early so foundation and grading decisions are grounded in real site data."
         }
       ],
-      "body": "Architectural design is coordinated closely with statutory and engineering requirements:\n\n- **Sanction / Permit Drawings**: We prepare architectural drawings formatted for local municipal submission; formal filing and liaison are typically handled with a local licensed liaison/engineer.\n- **Structural & MEP**: We work alongside structural, electrical, plumbing, and HVAC consultants (either your preferred engineers or trusted specialists we recommend) and integrate their inputs into our BIM model.\n- **Surveys & Soil Testing**: A topographic land survey and geotechnical soil report are recommended early so foundation and grading decisions are grounded in real site data.",
+      "body": "Architectural design is coordinated closely with statutory and engineering requirements:\n\n- **Sanction / Permit Drawings**: We prepare architectural drawings; formal filing and liaison are typically handled with a local licensed liaison/engineer.\n- **Structural & MEP**: We work alongside structural, electrical, plumbing, and HVAC consultants (either your preferred engineers or trusted specialists we recommend) and integrate their inputs into our BIM model.\n- **Surveys & Soil Testing**: A topographic land survey and geotechnical soil report are recommended early so foundation and grading decisions are grounded in real site data.",
       "keywords": [
         "do",
         "you",
@@ -2807,14 +2807,12 @@
         "drawings",
         "we",
         "prepare",
-        "formatted",
-        "local",
-        "submission",
         "formal",
         "filing",
         "liaison",
         "typically",
         "handled",
+        "local",
         "licensed",
         "engineer",
         "work",
@@ -2878,10 +2876,10 @@
       "sections": [
         {
           "heading": "Details",
-          "content": "Testing Waters is primarily a design and architectural practice, with structured support through execution:\n\n- **Design + Tender + Site Coordination**: We prepare detailed GFC drawings and Bills of Quantities (BOQ) so you can invite transparent, apples-to-apples quotes from contractors.\n- **Contractor Selection**: You can bring your own contractor or invite contractors we have worked with previously; we help review bids technically.\n- **Turnkey Interiors / Specialized Packages**: Select interior or custom-fabrication scopes can be coordinated with vetted execution partners on request."
+          "content": "Testing Waters is primarily a design and architectural practice, with structured support through execution."
         }
       ],
-      "body": "Testing Waters is primarily a design and architectural practice, with structured support through execution:\n\n- **Design + Tender + Site Coordination**: We prepare detailed GFC drawings and Bills of Quantities (BOQ) so you can invite transparent, apples-to-apples quotes from contractors.\n- **Contractor Selection**: You can bring your own contractor or invite contractors we have worked with previously; we help review bids technically.\n- **Turnkey Interiors / Specialized Packages**: Select interior or custom-fabrication scopes can be coordinated with vetted execution partners on request.",
+      "body": "Testing Waters is primarily a design and architectural practice, with structured support through execution.",
       "keywords": [
         "do",
         "you",
@@ -2908,44 +2906,7 @@
         "architectural",
         "practice",
         "structured",
-        "support",
-        "site",
-        "coordination",
-        "we",
-        "prepare",
-        "detailed",
-        "gfc",
-        "drawings",
-        "bills",
-        "quantities",
-        "so",
-        "can",
-        "invite",
-        "transparent",
-        "apples-to-apples",
-        "quotes",
-        "selection",
-        "bring",
-        "your",
-        "own",
-        "have",
-        "worked",
-        "previously",
-        "help",
-        "review",
-        "bids",
-        "technically",
-        "interiors",
-        "specialized",
-        "packages",
-        "select",
-        "interior",
-        "custom-fabrication",
-        "scopes",
-        "coordinated",
-        "vetted",
-        "partners",
-        "request"
+        "support"
       ],
       "source": "knowledge/questions/studio.md"
     },
