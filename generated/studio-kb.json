@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T16:50:34.931Z",
+  "generatedAt": "2026-12-19T16:51:53.133Z",
   "studio": {
     "name": "Testing Waters",
     "tagline": "For Everything A Reason",
@@ -1471,71 +1471,6 @@
         "completion"
       ],
       "source": "knowledge/questions/architecture.md"
-    },
-    {
-      "id": "where-can-visitors-follow-testing-waters-updates",
-      "title": "Where can visitors follow Testing Waters updates?",
-      "discipline": "",
-      "epistemicStatus": "documented",
-      "projectStatus": "",
-      "year": "",
-      "location": "",
-      "heroImage": "",
-      "mediaFolder": "",
-      "media": [],
-      "tags": [
-        "social",
-        "instagram",
-        "linkedin",
-        "github",
-        "blog",
-        "gitbook",
-        "links",
-        "updates"
-      ],
-      "summary": "",
-      "sections": [
-        {
-          "heading": "Details",
-          "content": "You can explore Testing Waters' ongoing work, spatial experiments, and open-source tools across our links in the studio bar below the guide—including Instagram, X, LinkedIn, GitHub (`vykrum`), and our architectural scrapbook."
-        }
-      ],
-      "body": "You can explore Testing Waters' ongoing work, spatial experiments, and open-source tools across our links in the studio bar below the guide—including Instagram, X, LinkedIn, GitHub (`vykrum`), and our architectural scrapbook.",
-      "keywords": [
-        "can",
-        "visitors",
-        "follow",
-        "testing",
-        "waters",
-        "updates",
-        "social",
-        "instagram",
-        "linkedin",
-        "github",
-        "blog",
-        "gitbook",
-        "links",
-        "details",
-        "you",
-        "explore",
-        "ongoing",
-        "work",
-        "spatial",
-        "experiments",
-        "open-source",
-        "tools",
-        "across",
-        "our",
-        "studio",
-        "bar",
-        "below",
-        "guide",
-        "including",
-        "vykrum",
-        "architectural",
-        "scrapbook"
-      ],
-      "source": "knowledge/questions/custom-qa.md"
     },
     {
       "id": "do-you-design-custom-facades-bespoke-furniture-or-spatial-graphics",
