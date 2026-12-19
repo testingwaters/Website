@@ -1,33 +1,49 @@
 # How do I start a project or contact Testing Waters?
 Tags: start, hire, consultation, contact, email, phone, whatsapp, address, location, bangalore, kalyan nagar, vikram subbaiah, inquiry, appointment, meet
 
-Testing Waters is based in Kalyan Nagar, Bangalore and led by Principal Architect **Vikram Subbaiah**.
+Testing Waters is based in Kalyan Nagar, Bangalore, and led by Principal Architect **Vikram Subbaiah**.
 
-- **Phone / WhatsApp**: +91 98864 02289
-- **Email**: vikram@testingwaters.net
-- **Office**: 821, 4th A Cross, 9th Main, 1st Block, Kalyan Nagar, Bangalore 560043
+**Get in touch:**
 
-To get started, contact Vikram directly. Optionally share relevant details, if available.
+- **Phone / WhatsApp:** +91 98864 02289
+- **Email:** vikram@testingwaters.net
+- **Office:** 821, 4th A Cross, 9th Main, 1st Block, Kalyan Nagar, Bangalore 560043
+
+To get started, simply reach out to Vikram by phone, WhatsApp or email. If you have a project in mind, feel free to share whatever details you have - a brief, photographs, drawings or even just an initial idea.
+
+You don't need to have everything figured out. We can take it from there.
 
 ---
 
 # What types of projects does Testing Waters take on?
 Tags: services, what do you do, projects, residential, commercial, office, institutional, mixed-use, scope
 
-Over the years, Testing Waters has worked on projects of different scales and across different typologies. As the name of the studio suggests, we start afresh, new challenges or briefs are welcome.
+Over the years, Testing Waters has taken on projects of different scales and across different typologies. We try not to let familiarity become complacency, or allow accepted templates to dictate the direction of a project. Instead, we approach each brief with fresh eyes, questioning assumptions and exploring what might work best in its particular context.
+
+While every project presents its own challenges, we bring experience, rigour and a willingness to explore. As the name of the studio suggests, new challenges and unfamiliar briefs are always welcome.
 
 ---
 
 # What is the typical design and construction process from start to finish?
 Tags: process, workflow, steps, stages, conceptualize, realize, materialize, how you work, methodology, phases
 
-We don't generally follow a fixed structure. No checklist. Initially we would want to ensure that you are comfortable with us, and we with you. Our approach to each project may vary depending on it's needs.
+We don't generally follow a fixed structure or predetermined checklist. Every project is different, and our approach evolves in response to its particular needs, possibilities and constraints.
+
+To begin with, we'd want to make sure that you're comfortable working with us, and that we understand each other. From there, the process takes shape around the project.
+
+All necessary technical, statutory and professional processes will be followed. Beyond that, we prefer not to do things simply because they are customary, expected or part of a routine. We see little value in following a prescribed sequence for its own sake.
+
+There may be overlaps, detours, unexpected discoveries and the occasional rethink along the way. What matters is that each step serves a purpose and moves the project forward.
 ---
 
 # How long does a project take? What are typical timelines?
 Tags: timeline, timelines, duration, how long, schedule, months, weeks, speed, fast, delay
 
-Timelines are very project specific. However, going by precedence, you will engage with us for not less than a year at least, after you decide to utilise our services.
+Timelines are very project-specific and depend on the nature, scale and complexity of the work.
+
+However, going by our experience, you should expect a relatively long-term engagement with us. From the time you decide to work with us, through design development and eventual completion, you're likely to be working with us for at least a year. Some projects may take considerably longer.
+
+We're interested in seeing things through, and hopefully remaining on talking terms long after the project is complete. :-)
 
 ---
 
