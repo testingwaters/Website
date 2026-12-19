@@ -266,7 +266,7 @@ You don't need to have everything figured out. We can take it from there.
 ### What types of projects does Testing Waters take on?
 Source: https://www.testingwaters.net/knowledge/questions/studio.md
 
-Over the years, Testing Waters has taken on projects of different scales and across different typologies. We try not to let familiarity become complacency, or allow accepted templates to dictate the direction of a project. Instead, we approach each brief with fresh eyes, questioning assumptions and exploring what might work best in its particular context.
+Over the years, Testing Waters has taken on projects of different scales and across different typologies—from civic, institutional and urban proposals to private residences and computational explorations. We try not to let familiarity become complacency, or allow accepted templates to dictate the direction of a project. Instead, we approach each brief with fresh eyes, questioning assumptions and exploring what might work best in its particular context.
 
 While every project presents its own challenges, we bring experience, rigour and a willingness to explore. As the name of the studio suggests, new challenges and unfamiliar briefs are always welcome.
 
@@ -299,81 +299,101 @@ We're interested in seeing things through, and hopefully remaining on talking te
 ### How does your fee structure and pricing work?
 Source: https://www.testingwaters.net/knowledge/questions/studio.md
 
-Studio fees are structured transparently around scope, built-up area, and deliverables—never one-size-fits-all:
+We don't bill by the hour. Our architectural and design fees are generally in the range of 8–12% of the project's execution cost, depending on its nature, scale, complexity and the extent of our involvement.
 
-- **Full-Scope Architecture / Interiors**: Typically structured either as a milestone-based fee per square foot or a percentage of estimated construction cost, billed across clear stages (Concept, Design Development/BIM, Tender/GFC, and Site Coordination).
-- **Focused / Advisory Scope**: Feasibility studies, pre-purchase site evaluations, competition concepts, or Revit/Dynamo BIM automation can be scoped as fixed-fee engagements.
-- **Third-Party Consultants**: Specialized surveys (topographic/total station), geotechnical soil testing, structural engineering, MEP consultants, and statutory liaison fees are separate from architectural fees unless bundled by agreement.
+The exact scope, deliverables and payment milestones are discussed and agreed upon upfront. Specialist consultants, surveys, statutory charges, applicable taxes and other third-party expenses are generally additional unless agreed otherwise.
 
-Share your approximate area and scope by phone/WhatsApp (+91 98864 02289) or email (vikram@testingwaters.net) for a tailored proposal.
+We're not inexpensive, and we don't pretend to be. We believe in putting in the time and thought that a project deserves. That said, fees are rarely a deal breaker for us. We're usually happy to discuss the scope and find an arrangement that works for everyone, provided there's a good fit.
+
+The best place to start is a conversation.
 
 ---
 
 ### How do site visits and construction supervision work?
 Source: https://www.testingwaters.net/knowledge/questions/studio.md
 
-Site visits happen at two distinct points:
+We're deeply invested in seeing our designs realised as intended. For us, the design process doesn't end with issuing drawings; seeing things through construction is equally important.
 
-- **Pre-Design / Feasibility Visit**: We inspect the plot or existing building to assess access, neighbouring structures, sun path, breeze, vegetation, and visible constraints before designing.
-- **During Construction**: Testing Waters provides periodic milestone-based site visits (for example at foundation/plinth, slab/structural stages, masonry, MEP rough-in, and key interior finishes) to review progress and clarify drawings with the contractor.
-- **Day-to-Day Supervision**: Full-time daily site supervision is handled by your contractor's site engineer or an appointed Project Management Consultant (PMC); for projects outside Bangalore, we combine milestone visits with remote photo/video/BIM reviews.
+We don't encourage decisions or deviations affecting the design to be made without our knowledge and consent. We prefer to remain involved in such decisions and changes, helping maintain the design intent and expected standards of execution.
+
+Site supervision and coordination, whether through physical visits or digital means, help us stay connected with the process and address issues as they arise. The nature and frequency of our involvement depend on the project's complexity, location, competence of the executing team and other circumstances.
 
 ---
 
 ### Do you handle municipal approvals, structural engineering, and MEP consultants?
 Source: https://www.testingwaters.net/knowledge/questions/studio.md
 
-Architectural design is coordinated closely with statutory and engineering requirements:
+Architectural design doesn't happen in isolation. We coordinate with the various statutory and engineering requirements that come with each project.
 
-- **Sanction / Permit Drawings**: We prepare architectural drawings; formal filing and liaison are typically handled with a local licensed liaison/engineer.
-- **Structural & MEP**: We work alongside structural, electrical, plumbing, and HVAC consultants (either your preferred engineers or trusted specialists we recommend) and integrate their inputs into our BIM model.
-- **Surveys & Soil Testing**: A topographic land survey and geotechnical soil report are recommended early so foundation and grading decisions are grounded in real site data.
+We support the preparation of architectural drawings for sanction and permit applications, working alongside licensed professionals who handle formal submissions and liaison with the authorities.
+
+Structural, electrical, plumbing and HVAC requirements are coordinated with the respective consultants, whether recommended by us or appointed by you. Their inputs are integrated into the design and, where applicable, our BIM model.
+
+We generally recommend undertaking topographic surveys and geotechnical investigations early in the process, so design decisions are informed by actual site conditions.
+
+The extent of our involvement and coordination depends on the needs of each project.
 
 ---
 
 ### Do you also handle construction, or only design? What about contractors and BOQs?
 Source: https://www.testingwaters.net/knowledge/questions/studio.md
 
-Testing Waters is primarily a design and architectural practice, with structured support through execution.
+Testing Waters is primarily a design and architectural practice, but our involvement needn't end with design.
+
+We can support the preparation of BOQs, tender documentation and contractor selection, and remain involved during construction through site coordination and supervision. We can also help identify suitable contractors and specialists, or work alongside professionals you already have in mind.
+
+We don't generally undertake construction directly. Our interest, however, is very much in seeing our designs through to completion.
 
 ---
 
 ### What deliverables do I receive (drawings, 3D views, BIM)?
 Source: https://www.testingwaters.net/knowledge/questions/studio.md
 
-Depending on your project scope, deliverables typically include:
+Deliverables are secondary to the design itself. Drawings and visualisations are not the end goal; they're simply ways of exploring, communicating and documenting a design. Our focus is on understanding your intent and developing a solution that works, rather than producing pretty pictures.
 
-- **Concept Stage**: Site analysis, 2D spatial layouts, and 3D massing/concept views to visualize form and light.
-- **Design Development**: Coordinated 3D BIM views, material/finish schedules, and elevation/section studies.
-- **Execution Stage**: Dimensioned Good for Construction (GFC) architectural drawings, door/window schedules, joinery/millwork details, and BOQs for tendering.
+Our workflow involves building an integrated 3D Building Information Model (BIM) from the outset. This means drawings, views, schedules and other documentation can be extracted and developed as the design evolves, rather than treated as separate, laborious tasks.
+
+What you receive ultimately depends on the needs and scope of the project. The idea is to produce what is useful, necessary and relevant, not documentation for its own sake.
 
 ---
 
 ### Where does Testing Waters take on projects?
 Source: https://www.testingwaters.net/knowledge/questions/studio.md
 
-Our studio is in **Kalyan Nagar, Bangalore**, where we handle full site-coordinated architecture, interiors, and landscape projects. For master planning, concept design, and Revit/BIM automation, we also collaborate remotely with clients and teams across India and internationally.
+We're not particularly restricted by geography. With today's technology, we can work across geographical boundaries and engage with projects in different locations and contexts.
+
+Ultimately, it comes down to whether we can relate to your cultural, contextual and technical requirements, and whether we're the right fit for each other. The location of the project, or indeed yours, needn't stand in the way.
+
+Testing Waters is based in Kalyan Nagar, Bangalore. The nature and extent of our involvement, particularly with site visits and construction, would depend on the project and its location.
 
 ---
 
 ### What does "For Everything A Reason" mean at Testing Waters?
 Source: https://www.testingwaters.net/knowledge/questions/studio.md
 
-**For Everything A Reason (F.E.A.R.)** is our core design principle: every spatial layout, material choice, and structural detail should be grounded in site context, climate, human proportion, and construction logic rather than arbitrary ornament.
+**For Everything A Reason (F.E.A.R.)** is a phrase that captures much of how we approach design. We believe decisions should have a reason, even if that reason isn't always immediately apparent.
+
+Whether it's a spatial arrangement, a material, a detail or even something seemingly unconventional, we like to question why it is there and what it contributes. This doesn't mean everything has to be justified by function or follow established conventions. Curiosity, experimentation and the occasional unexpected discovery have their place too.
+
+Essentially, we prefer considered decisions over arbitrary ones. And we're quite happy to question the reasons behind things, including our own.
 
 ---
 
 ### What does "Just Getting Started. Again." mean?
 Source: https://www.testingwaters.net/knowledge/questions/studio.md
 
-**Just Getting Started. Again.** is Testing Waters' studio tagline. It reflects our commitment to approaching every new project with a clean slate—as if for the first time—rather than recycling preset formulas. We are willing to question assumptions and risk reinventing the wheel whenever a site, brief, or context calls for a fresh answer.
+**Just Getting Started. Again.** is Testing Waters' studio tagline. It reflects our inclination to approach every new project with a fresh perspective, without assuming that what worked before must work again.
+
+We're happy to question assumptions, revisit familiar ideas and explore unfamiliar territory. Sometimes this might mean reinventing the wheel; sometimes it might mean discovering that the wheel was just fine after all.
+
+The point is not to be different for the sake of being different, but to remain curious, question the obvious and never let familiarity get in the way of finding a better approach.
 
 ---
 
 ### Show me Testing Waters projects and photos
 Source: https://www.testingwaters.net/knowledge/questions/studio.md
 
-Browse Testing Waters' projects by discipline or select a project below to open its gallery. You can also ask about a specific client, location, or material (for example, *"CSEB"*, *"Bhopal"*, or *"Secunderabad"*).
+Browse Testing Waters' projects by discipline or explore individual project galleries. Projects can also be searched by name, client, location, typology, material or other relevant attributes. If a visitor is interested in a particular project or aspect of the work, they can ask about it directly. Examples of searchable terms include CSEB, Bhopal and Secunderabad.
 
 ## Research, Computation & External Publications
 
