@@ -1020,6 +1020,126 @@
   display: block;
 }
 
+.tw-lang-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.tw-lang-modal[hidden] {
+  display: none;
+}
+
+.tw-lang-dialog {
+  width: min(92vw, 360px);
+  padding: 16px 18px;
+  background: rgba(18, 18, 18, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #f2f2f2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tw-lang-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tw-lang-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.tw-lang-close {
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.tw-lang-close:hover {
+  color: #ffffff;
+}
+
+.tw-lang-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.tw-lang-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.36);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.tw-lang-input:focus {
+  border-color: #d0582a;
+}
+
+.tw-lang-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.tw-lang-cancel,
+.tw-lang-apply {
+  padding: 6px 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tw-lang-cancel {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.tw-lang-cancel:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.tw-lang-apply {
+  border: 0;
+  background: #d0582a;
+  color: #ffffff;
+}
+
+.tw-lang-apply:hover {
+  background: #e06535;
+}
+
 /* Mobile & tablet (< 960px): unscaled bottom dock & full-size readable modals */
 @media (max-width: 959px) {
   .tw-chat-root {

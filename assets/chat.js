@@ -491,11 +491,26 @@
           <div class="tw-gallery-thumbs" id="tw-gallery-thumbs"></div>
         </div>
       </div>
+      <div class="tw-lang-modal" id="tw-lang-modal" hidden role="dialog" aria-modal="true" aria-label="Choose language">
+        <form class="tw-lang-dialog" id="tw-lang-form">
+          <div class="tw-lang-header">
+            <span class="tw-lang-title">Language</span>
+            <button type="button" class="tw-lang-close" id="tw-lang-close" aria-label="Close">&times;</button>
+          </div>
+          <p class="tw-lang-hint">Enter any language name or code (e.g. Marathi, Bengali, Korean, Dutch, mr, bn, ko)</p>
+          <input type="text" class="tw-lang-input" id="tw-lang-input" placeholder="e.g. Marathi, Korean, Dutch…" autocomplete="off" />
+          <div class="tw-lang-actions">
+            <button type="button" class="tw-lang-cancel" id="tw-lang-cancel">Cancel</button>
+            <button type="submit" class="tw-lang-apply">Apply</button>
+          </div>
+        </form>
+      </div>
     `;
 
     const studioFooterRow = document.getElementById("studio-footer-row");
     const backdrop = root.querySelector("#tw-chat-backdrop");
     const galleryModal = root.querySelector("#tw-gallery-modal");
+    const langModal = root.querySelector("#tw-lang-modal");
     const uiRefs = {
       root,
       launcher: root.querySelector("#tw-chat-launcher"),
@@ -526,7 +541,12 @@
       galleryPrev: root.querySelector("#tw-gallery-prev"),
       galleryNext: root.querySelector("#tw-gallery-next"),
       galleryCaption: root.querySelector("#tw-gallery-caption"),
-      galleryThumbs: root.querySelector("#tw-gallery-thumbs")
+      galleryThumbs: root.querySelector("#tw-gallery-thumbs"),
+      langModal,
+      langForm: root.querySelector("#tw-lang-form"),
+      langInput: root.querySelector("#tw-lang-input"),
+      langCancel: root.querySelector("#tw-lang-cancel"),
+      langClose: root.querySelector("#tw-lang-close")
     };
 
     document.documentElement.appendChild(root);
@@ -535,6 +555,9 @@
     }
     if (galleryModal) {
       document.documentElement.appendChild(galleryModal);
+    }
+    if (langModal) {
+      document.documentElement.appendChild(langModal);
     }
     if (studioFooterRow) {
       root.appendChild(studioFooterRow);
@@ -1572,38 +1595,81 @@
       return null;
     }
 
+    function applyCustomLanguage(raw) {
+      const trimmed = String(raw || "").trim();
+      if (!trimmed) {
+        if (ui.langSelect) ui.langSelect.value = currentLangKey;
+        if (ui.launcherLang) ui.launcherLang.value = currentLangKey;
+        return;
+      }
+      const lower = trimmed.toLowerCase();
+      if (ASK_I18N[lower]) {
+        currentCustomLanguage = null;
+        return applyAskLocale(lower);
+      }
+      const mapped = CUSTOM_SPEECH_MAP[lower];
+      const shortCode = mapped ? mapped[0] : (lower.length <= 5 ? lower : lower.slice(0, 2));
+      const speechLang = mapped ? mapped[1] : (/^[a-z]{2}(-[a-z]{2})?$/i.test(trimmed) ? trimmed : navigator.language || "en-IN");
+      const label = mapped ? mapped[2] : trimmed;
+      currentCustomLanguage = { code: shortCode, speechLang, label };
+      currentLangKey = "other";
+      currentAskLocale = ASK_I18N.en;
+      if (ui.panel) ui.panel.setAttribute("dir", "ltr");
+      [ui.langSelect, ui.launcherLang].forEach((sel) => {
+        if (!sel) return;
+        const otherOpt = sel.querySelector('option[value="other"]');
+        if (otherOpt) {
+          otherOpt.textContent = shortCode.toUpperCase();
+          otherOpt.title = label;
+        }
+        sel.value = "other";
+        sel.title = `Language: ${label} (${shortCode.toUpperCase()})`;
+      });
+    }
+
+    function openLangModal() {
+      if (!ui.langModal) return;
+      ui.langModal.hidden = false;
+      if (ui.langInput) {
+        ui.langInput.value = currentCustomLanguage ? currentCustomLanguage.label : "";
+        ui.langInput.focus();
+      }
+    }
+
+    function closeLangModal(revert = true) {
+      if (!ui.langModal) return;
+      ui.langModal.hidden = true;
+      if (revert) {
+        if (ui.langSelect) ui.langSelect.value = currentLangKey;
+        if (ui.launcherLang) ui.launcherLang.value = currentLangKey;
+      }
+    }
+
+    if (ui.langForm) {
+      ui.langForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = ui.langInput ? ui.langInput.value : "";
+        closeLangModal(false);
+        applyCustomLanguage(val);
+      });
+    }
+    if (ui.langCancel) ui.langCancel.addEventListener("click", () => closeLangModal(true));
+    if (ui.langClose) ui.langClose.addEventListener("click", () => closeLangModal(true));
+    if (ui.langModal) {
+      ui.langModal.addEventListener("click", (e) => {
+        if (e.target === ui.langModal) closeLangModal(true);
+      });
+      ui.langModal.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          closeLangModal(true);
+        }
+      });
+    }
+
     function applyAskLocale(code) {
       if (code === "other") {
-        const raw = window.prompt("Enter language name or code (e.g. Marathi, Bengali, Korean, Dutch, mr, bn, ko):", "");
-        const trimmed = String(raw || "").trim();
-        if (!trimmed) {
-          if (ui.langSelect) ui.langSelect.value = currentLangKey;
-          if (ui.launcherLang) ui.launcherLang.value = currentLangKey;
-          return;
-        }
-        const lower = trimmed.toLowerCase();
-        if (ASK_I18N[lower]) {
-          currentCustomLanguage = null;
-          return applyAskLocale(lower);
-        }
-        const mapped = CUSTOM_SPEECH_MAP[lower];
-        const shortCode = mapped ? mapped[0] : (lower.length <= 5 ? lower : lower.slice(0, 2));
-        const speechLang = mapped ? mapped[1] : (/^[a-z]{2}(-[a-z]{2})?$/i.test(trimmed) ? trimmed : navigator.language || "en-IN");
-        const label = mapped ? mapped[2] : trimmed;
-        currentCustomLanguage = { code: shortCode, speechLang, label };
-        currentLangKey = "other";
-        currentAskLocale = ASK_I18N.en;
-        if (ui.panel) ui.panel.setAttribute("dir", "ltr");
-        [ui.langSelect, ui.launcherLang].forEach((sel) => {
-          if (!sel) return;
-          const otherOpt = sel.querySelector('option[value="other"]');
-          if (otherOpt) {
-            otherOpt.textContent = shortCode.toUpperCase();
-            otherOpt.title = label;
-          }
-          sel.value = "other";
-          sel.title = `Language: ${label} (${shortCode.toUpperCase()})`;
-        });
+        openLangModal();
         return;
       }
 
