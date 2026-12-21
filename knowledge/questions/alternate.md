@@ -7,3 +7,14 @@ Yes. When conventional approaches don't fit, we design low-carbon and climate-re
 - Passive solar shading, cross-ventilation, and daylighting strategies to reduce cooling loads
 - Rainwater harvesting, recharge pits, and water-resilient site systems
 - Alternative, low-carbon, and locally sourced material assemblies
+
+
+---
+
+# What do the terms in Alternate mean?
+Discipline: Alternate
+Tags: glossary, terms, meaning, quest, question, quality, alternate
+
+In Testing Waters' Alternate discipline (Question, Quest, Quality):
+
+- **Quest:** A journey towards a goal.

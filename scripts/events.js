@@ -74,18 +74,9 @@
           })()
         : "";
 
-      const glossaryHtml = Array.isArray(d.glossary)
-        ? d.glossary.map((entry) => {
-            const termHtml = entry.url
-              ? `<strong><a href="${entry.url}" target="_blank" rel="noopener noreferrer">${entry.term}</a></strong>`
-              : `<strong>${entry.term}</strong>`;
-            return `<div class="glossary-item">${termHtml}: ${entry.definition}</div>`;
-          }).join("")
-        : (d.glossaryHtml || "");
-
       return `
         <div class="${d.panelClass}" data-group="${d.dataGroup}" id="${d.panelId}">
-          <div class="${d.boxClass}">${glossaryHtml}</div>
+          <div class="${d.boxClass}"></div>
           <div class="panel-brand ${d.grpClass}">T E S T I N G
             <div${watersAttr}>W A T E R S</div>
           </div>
@@ -163,49 +154,27 @@
       if (!panel) return;
       const box = panel.querySelector(".panel-guide-box--arch, .panel-guide-box");
       if (!box) return;
-      const glossaryBody = document.createElement("div");
-      glossaryBody.className = "glossary-body";
-      glossaryBody.hidden = true;
-
-      while (box.firstChild) {
-        const child = box.firstChild;
-        if (
-          child.nodeType === 1 &&
-          child.textContent.trim().toLowerCase() === "glossary" &&
-          (child.tagName === "SPAN" || child.tagName === "H4")
-        ) {
-          box.removeChild(child);
-        } else {
-          glossaryBody.appendChild(child);
-        }
-      }
-
-      const tabs = document.createElement("div");
-      tabs.className = "panel-tabs";
-      tabs.setAttribute("role", "tablist");
-      tabs.innerHTML = `
-        <button type="button" class="panel-tab-btn is-active" role="tab" aria-selected="true" data-tab="guide">Client Guide</button>
-        <button type="button" class="panel-tab-btn" role="tab" aria-selected="false" data-tab="glossary">Glossary</button>
-      `;
 
       const sectionName = item.title || (panelId === "Revitalize" ? "Revitalization" : panelId);
       const article = /^[AEIOU]/i.test(sectionName) ? "an" : "a";
       const ctaText = guide.cta || `Discuss ${article} ${sectionName} project`;
 
-      const guideBody = document.createElement("div");
       const scopeHtml = Array.isArray(guide.scope) && guide.scope.length
         ? `<ul class="client-guide-scope">${guide.scope.map((s) => `<li>${s}</li>`).join("")}</ul>`
         : "";
-      guideBody.className = "client-guide";
-      guideBody.innerHTML = `
-        <p class="client-guide-summary">${guide.summary}</p>
-        ${scopeHtml}
-        <div class="client-guide-contact">
-          <button type="button" class="client-guide-discuss-btn">${ctaText} &rarr;</button>
+
+      box.innerHTML = `
+        <h4 class="sites-embed-title">Client Guide</h4>
+        <div class="client-guide">
+          <p class="client-guide-summary">${guide.summary}</p>
+          ${scopeHtml}
+          <div class="client-guide-contact">
+            <button type="button" class="client-guide-discuss-btn">${ctaText} &rarr;</button>
+          </div>
         </div>
       `;
 
-      const discussBtn = guideBody.querySelector(".client-guide-discuss-btn");
+      const discussBtn = box.querySelector(".client-guide-discuss-btn");
       if (discussBtn) {
         discussBtn.addEventListener("click", () => {
           if (window.TestingWatersChat && typeof window.TestingWatersChat.open === "function") {
@@ -213,23 +182,6 @@
           }
         });
       }
-
-      tabs.addEventListener("click", (e) => {
-        const btn = e.target.closest(".panel-tab-btn");
-        if (!btn) return;
-        const showGuide = btn.dataset.tab === "guide";
-        guideBody.hidden = !showGuide;
-        glossaryBody.hidden = showGuide;
-        tabs.querySelectorAll(".panel-tab-btn").forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-      });
-
-      box.appendChild(tabs);
-      box.appendChild(guideBody);
-      box.appendChild(glossaryBody);
     });
   }
 
@@ -357,6 +309,9 @@
       setStyles(rolloverTwa, { transition: "all 0.5s linear", top: "275px" });
       if (photoCredit) photoCredit.hidden = true;
       replayStartAnimation(item._panel);
+      document.dispatchEvent(new CustomEvent("tw:sectionchange", {
+        detail: { panelId: item.panelId, title: item.title || item.panelId }
+      }));
     }
 
     function openStartScreen(options) {
@@ -385,6 +340,9 @@
       setStyles(rolloverTwa, { transition: "all 0.5s linear", top: "300px" });
       if (photoCredit) photoCredit.hidden = false;
       replayStartAnimation(startScreen);
+      document.dispatchEvent(new CustomEvent("tw:sectionchange", {
+        detail: { panelId: "TestingWaters", title: "Testing Waters" }
+      }));
     }
 
     function openByHash(rawHash) {

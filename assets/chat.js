@@ -407,9 +407,10 @@
         <div class="tw-chat-launcher-cta">Every path flows here anyway. Ask us directly.</div>
         <form class="tw-chat-launcher-form" id="tw-chat-launcher-form">
           <svg class="tw-chat-launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5v-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          <input type="text" class="tw-chat-launcher-input" id="tw-chat-launcher-input" placeholder="Ask about our work, process, fees, or starting a project…" autocomplete="off" aria-label="Ask Testing Waters" />
+          <input type="text" class="tw-chat-launcher-input" id="tw-chat-launcher-input" placeholder="Ask us about our work, process, fees, etc." autocomplete="off" aria-label="Ask Testing Waters" />
           <button type="submit" class="tw-chat-launcher-badge">Ask &rarr;</button>
         </form>
+        <div class="tw-chat-launcher-prompts" id="tw-chat-launcher-prompts" aria-label="Suggested prompts"></div>
       </div>
       <div class="tw-chat-backdrop" id="tw-chat-backdrop" hidden>
         <section class="tw-chat-panel" id="tw-chat-panel" role="dialog" aria-modal="true" aria-label="Testing Waters Studio Guide">
@@ -470,7 +471,6 @@
       </div>
     `;
 
-    const studioBar = document.getElementById("studio-bar");
     const studioFooterRow = document.getElementById("studio-footer-row");
     const backdrop = root.querySelector("#tw-chat-backdrop");
     const galleryModal = root.querySelector("#tw-gallery-modal");
@@ -479,6 +479,7 @@
       launcher: root.querySelector("#tw-chat-launcher"),
       launcherForm: root.querySelector("#tw-chat-launcher-form"),
       launcherInput: root.querySelector("#tw-chat-launcher-input"),
+      launcherPrompts: root.querySelector("#tw-chat-launcher-prompts"),
       backdrop,
       panel: root.querySelector("#tw-chat-panel"),
       closeBtn: root.querySelector("#tw-chat-close"),
@@ -505,9 +506,6 @@
     }
     if (galleryModal) {
       document.documentElement.appendChild(galleryModal);
-    }
-    if (studioBar) {
-      root.appendChild(studioBar);
     }
     if (studioFooterRow) {
       root.appendChild(studioFooterRow);
@@ -1371,16 +1369,80 @@
       }
     }
 
-    ui.launcher.addEventListener("click", (e) => {
-      if (e.target.closest("form")) return;
-      setOpen(true);
+    let activeContextDiscipline = "";
+
+    const DISCIPLINE_TERM_PROMPTS = {
+      Architecture: { label: "Meaning of 'Disembodied'?", query: "What does Disembodied mean in Architecture?" },
+      Interiors: { label: "Meaning of 'Embellish'?", query: "What does Embellish mean in Interiors?" },
+      Design: { label: "Why 'by, of, for'?", query: "What do by, of, and for mean in Design?" },
+      Planning: { label: "Meaning of 'Facilitation'?", query: "What does Facilitation mean in Planning?" },
+      Revitalize: { label: "What is 'Lateral thinking'?", query: "What does Lateral thinking mean in Revitalization?" },
+      Ideas: { label: "Meaning of 'Carte blanche'?", query: "What does Carte blanche mean in Ideas?" },
+      Alternate: { label: "Meaning of 'Quest'?", query: "What does Quest mean in Alternate?" },
+      Digital: { label: "Meaning of 'Rationalization'?", query: "What does Rationalization mean in Digital?" },
+      Landscape: { label: "Meaning of 'Prescience'?", query: "What does Prescience mean in Landscape?" }
+    };
+
+    function renderLauncherPrompts(panelId, title) {
+      if (!ui.launcherPrompts) return;
+      const isCover = !panelId || panelId === "TestingWaters";
+      activeContextDiscipline = isCover ? "" : (title || panelId);
+      const termPrompt = !isCover && (DISCIPLINE_TERM_PROMPTS[panelId] || {
+        label: `Terms in ${activeContextDiscipline}?`,
+        query: `What do the terms in ${activeContextDiscipline} mean?`
+      });
+      const prompts = isCover
+        ? [
+            { label: "Why 'Testing Waters'?", query: "Why is the studio called Testing Waters?" },
+            { label: "Why (not) Testing Waters?", query: "Why (not) Testing Waters?" }
+          ]
+        : [
+            termPrompt,
+            { label: `How do you approach ${activeContextDiscipline}?`, query: `How does Testing Waters approach ${activeContextDiscipline}?` }
+          ];
+      ui.launcherPrompts.innerHTML = prompts
+        .map((p) => `<button type="button" class="tw-chat-launcher-chip" data-query="${escapeHtml(p.query)}">${escapeHtml(p.label)}</button>`)
+        .join("");
+    }
+
+    const initialHashSlug = (window.location.hash || "").replace(/^#/, "").trim();
+    if (initialHashSlug && initialHashSlug.toLowerCase() !== "testingwaters") {
+      const disciplines = Array.isArray(window.TESTING_WATERS_DISCIPLINES) ? window.TESTING_WATERS_DISCIPLINES : [];
+      const match = disciplines.find((d) => d.panelId.toLowerCase() === initialHashSlug.toLowerCase());
+      if (match) {
+        renderLauncherPrompts(match.panelId, match.title || match.panelId);
+      } else {
+        renderLauncherPrompts("TestingWaters", "Testing Waters");
+      }
+    } else {
+      renderLauncherPrompts("TestingWaters", "Testing Waters");
+    }
+
+    document.addEventListener("tw:sectionchange", (e) => {
+      const detail = (e && e.detail) || {};
+      renderLauncherPrompts(detail.panelId, detail.title);
     });
+
+    ui.launcher.addEventListener("click", (e) => {
+      if (e.target.closest("form, .tw-chat-launcher-prompts")) return;
+      setOpen(true, activeContextDiscipline ? { discipline: activeContextDiscipline } : undefined);
+    });
+    if (ui.launcherPrompts) {
+      ui.launcherPrompts.addEventListener("click", (e) => {
+        const chip = e.target.closest(".tw-chat-launcher-chip");
+        if (!chip) return;
+        e.stopPropagation();
+        const q = chip.getAttribute("data-query") || "";
+        setOpen(true, activeContextDiscipline ? { discipline: activeContextDiscipline } : undefined);
+        if (q) handleQuery(q);
+      });
+    }
     if (ui.launcherForm) {
       ui.launcherForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const val = ui.launcherInput ? String(ui.launcherInput.value || "").trim() : "";
         if (ui.launcherInput) ui.launcherInput.value = "";
-        setOpen(true);
+        setOpen(true, activeContextDiscipline ? { discipline: activeContextDiscipline } : undefined);
         if (val) handleQuery(val);
       });
     }

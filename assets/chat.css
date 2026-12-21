@@ -133,6 +133,34 @@
   outline: none;
 }
 
+.tw-chat-launcher-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.tw-chat-launcher-chip {
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.86);
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.tw-chat-launcher-chip:hover,
+.tw-chat-launcher-chip:focus-visible {
+  border-color: #d0582a;
+  background: rgba(208, 88, 42, 0.16);
+  color: #ffffff;
+  outline: none;
+}
+
 .tw-chat-launcher:hover,
 .tw-chat-launcher:focus-visible {
   border-color: #d0582a;

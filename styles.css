@@ -5677,51 +5677,6 @@ body {
   color: #ffffff !important;
   text-decoration-color: #ffffff !important;
 }
-/* Client Guide / Glossary Tabs inside existing bottom panel */
-.panel-tabs {
-  display: flex;
-  gap: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-  padding-bottom: 4px;
-  margin-bottom: 6px;
-}
-
-.panel-tab-btn {
-  background: transparent;
-  border: none;
-  padding: 1px 0;
-  font-family: 'Space Grotesk', sans-serif !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-  color: rgba(255, 255, 255, 0.55) !important;
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-  transition: color 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.panel-tab-btn:hover {
-  color: #ffffff !important;
-}
-
-.panel-tab-btn.is-active {
-  color: #ffffff !important;
-  border-bottom-color: #d0582a;
-}
-
-.client-guide[hidden],
-.glossary-body[hidden] {
-  display: none !important;
-}
-
-.glossary-item {
-  margin-bottom: 5px;
-}
-
-.glossary-item:last-child {
-  margin-bottom: 0;
-}
 
 [data-group="Architecture"] .panel-guide-box--arch .client-guide,
 [data-group="Architecture"] .panel-guide-box--arch .client-guide *,
@@ -6031,10 +5986,10 @@ body {
 .panel-stages-block {
   font-family: 'Space Grotesk', 'Inter', sans-serif !important;
   color: rgba(255, 255, 255, 0.94) !important;
-  background-color: rgba(18, 18, 18, 0.68) !important;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background-color: rgba(10, 10, 10, 0.35) !important;
+  backdrop-filter: brightness(0.35) contrast(1.1);
+  -webkit-backdrop-filter: brightness(0.35) contrast(1.1);
+  border: none !important;
   box-shadow: none !important;
   text-align: left !important;
   z-index: 2;
@@ -6047,10 +6002,10 @@ body {
 
 [data-group="Architecture"] .panel-guide-box--arch,
 .panel-guide-box {
-  background-color: rgba(18, 18, 18, 0.72) !important;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(10, 10, 10, 0.38) !important;
+  backdrop-filter: brightness(0.34) contrast(1.1);
+  -webkit-backdrop-filter: brightness(0.34) contrast(1.1);
+  border: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -20,3 +20,16 @@ Yes. A pre-purchase feasibility check helps you avoid costly surprises before co
 - Review usable buildable area after setbacks, road-widening, and local bye-laws
 - Check orientation, natural light, drainage/flooding risk, and access
 - For existing buildings, assess structural condition and realistic renovation vs rebuild potential
+
+
+---
+
+# What do the terms in Planning mean?
+Discipline: Planning
+Tags: glossary, terms, meaning, optimum, potential, facilitation, planning
+
+In Testing Waters' Planning discipline:
+
+- **Optimum:** The greatest degree or best result obtained or obtainable under specific conditions.
+- **Potential:** A latent excellence or ability that may or may not be developed.
+- **Facilitation:** To make easier or less difficult.

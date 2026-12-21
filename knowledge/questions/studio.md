@@ -146,3 +146,16 @@ The point is not to be different for the sake of being different, but to remain 
 Tags: photos, images, pictures, gallery, portfolio, examples, showcase, work, projects, renders, drawings, slideshow
 
 Browse Testing Waters' projects by discipline or explore individual project galleries. Projects can also be searched by name, client, location, typology, material or other relevant attributes. If a visitor is interested in a particular project or aspect of the work, they can ask about it directly. Examples of searchable terms include CSEB, Bhopal and Secunderabad.
+
+
+---
+
+# Why (not) Testing Waters?
+Tags: why, why not, usp, fit, engage, hire, inexpensive, cheap, fast, template, contractor, expectations
+
+We're not the right fit for every project or client, and we'd rather be upfront about that:
+
+- **If you want a quick, template-driven turnaround:** We don't follow predetermined checklists or accepted templates, and engagements typically span at least a year from start to completion.
+- **If fee is your primary filter:** We're not inexpensive, and we don't pretend to be.
+- **If you want a turnkey contractor:** We don't act as the contractor or take on construction execution — though we do expect design decisions and site deviations not to be made without our knowledge and consent.
+- **If you prefer hands-off or purely conventional solutions:** We question assumptions, explore alternatives, and look for considered reasons behind every decision.
