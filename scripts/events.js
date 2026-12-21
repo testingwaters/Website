@@ -7,6 +7,16 @@
     ? window.TESTING_WATERS_DISCIPLINES
     : [];
 
+  function triggerHaptic(ms = 8) {
+    try {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(ms);
+      }
+    } catch (_) {}
+  }
+  window.twHaptic = triggerHaptic;
+
   function stripTags(html) {
     return String(html || "")
       .replace(/<[^>]+>/g, "")
@@ -176,6 +186,7 @@
       const discussBtn = box.querySelector(".client-guide-discuss-btn");
       if (discussBtn) {
         discussBtn.addEventListener("click", () => {
+          triggerHaptic(10);
           if (window.TestingWatersChat && typeof window.TestingWatersChat.open === "function") {
             window.TestingWatersChat.open({ discipline: sectionName });
           }
@@ -377,7 +388,10 @@
       }
       btn.addEventListener("focus", () => preloadImage(item.image));
 
-      btn.addEventListener("click", () => openDiscipline(item));
+      btn.addEventListener("click", () => {
+        triggerHaptic(8);
+        openDiscipline(item);
+      });
     });
 
     // Bind TWA logo (return to Start Screen)
@@ -395,7 +409,10 @@
         });
       }
 
-      twaLogo.addEventListener("click", () => openStartScreen());
+      twaLogo.addEventListener("click", () => {
+        triggerHaptic(8);
+        openStartScreen();
+      });
       twaLogo.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();

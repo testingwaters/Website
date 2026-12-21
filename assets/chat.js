@@ -1432,8 +1432,13 @@
       renderLauncherPrompts(detail.panelId, detail.title);
     });
 
+    const haptic = (ms) => {
+      if (typeof window.twHaptic === "function") window.twHaptic(ms);
+    };
+
     ui.launcher.addEventListener("click", (e) => {
       if (e.target.closest("form, .tw-chat-launcher-prompts")) return;
+      haptic(10);
       setOpen(true, activeContextDiscipline ? { discipline: activeContextDiscipline } : undefined);
     });
     if (ui.launcherPrompts) {
@@ -1441,6 +1446,7 @@
         const chip = e.target.closest(".tw-chat-launcher-chip");
         if (!chip) return;
         e.stopPropagation();
+        haptic(10);
         const q = chip.getAttribute("data-query") || "";
         setOpen(true, activeContextDiscipline ? { discipline: activeContextDiscipline } : undefined);
         if (q) handleQuery(q);
@@ -1449,6 +1455,7 @@
     if (ui.launcherForm) {
       ui.launcherForm.addEventListener("submit", (e) => {
         e.preventDefault();
+        haptic(10);
         const val = ui.launcherInput ? String(ui.launcherInput.value || "").trim() : "";
         if (ui.launcherInput) ui.launcherInput.value = "";
         setOpen(true, activeContextDiscipline ? { discipline: activeContextDiscipline } : undefined);
@@ -1460,8 +1467,14 @@
       if (e.target === ui.backdrop) setOpen(false);
     });
     ui.galleryClose.addEventListener("click", closeGallery);
-    ui.galleryPrev.addEventListener("click", () => stepGallery(-1));
-    ui.galleryNext.addEventListener("click", () => stepGallery(1));
+    ui.galleryPrev.addEventListener("click", () => {
+      haptic(6);
+      stepGallery(-1);
+    });
+    ui.galleryNext.addEventListener("click", () => {
+      haptic(6);
+      stepGallery(1);
+    });
     ui.galleryModal.addEventListener("click", (e) => {
       if (e.target === ui.galleryModal) closeGallery();
     });
