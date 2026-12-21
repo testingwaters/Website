@@ -405,8 +405,7 @@
       ["en", "EN", "English"], ["kn", "KN", "Kannada"], ["hi", "HI", "Hindi"],
       ["ta", "TA", "Tamil"], ["te", "TE", "Telugu"], ["ml", "ML", "Malayalam"],
       ["fr", "FR", "French"], ["de", "DE", "German"], ["es", "ES", "Spanish"],
-      ["it", "IT", "Italian"], ["pt", "PT", "Portuguese"], ["ja", "JA", "Japanese"],
-      ["ar", "AR", "Arabic"], ["other", "+", "Other language"]
+      ["ja", "JA", "Japanese"], ["other", "+", "Other language"]
     ].map(([v, l, name]) => `<option value="${v}" title="${name}">${l}</option>`).join("");
 
     const root = document.createElement("div");
@@ -1464,7 +1463,10 @@
       thai: ["th", "th-TH", "Thai"], th: ["th", "th-TH", "Thai"],
       vietnamese: ["vi", "vi-VN", "Vietnamese"], vi: ["vi", "vi-VN", "Vietnamese"],
       indonesian: ["id", "id-ID", "Indonesian"], id: ["id", "id-ID", "Indonesian"],
-      polish: ["pl", "pl-PL", "Polish"], pl: ["pl", "pl-PL", "Polish"]
+      polish: ["pl", "pl-PL", "Polish"], pl: ["pl", "pl-PL", "Polish"],
+      italian: ["it", "it-IT", "Italian"], it: ["it", "it-IT", "Italian"],
+      portuguese: ["pt", "pt-BR", "Portuguese"], pt: ["pt", "pt-BR", "Portuguese"],
+      arabic: ["ar", "ar-SA", "Arabic"], ar: ["ar", "ar-SA", "Arabic"]
     };
 
     const ASK_I18N = {
@@ -1539,22 +1541,6 @@
         welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (est. 2004, Bangalore) es un estudio de arquitectura y diseño computacional dirigido por Vikram Subbaiah.</p><p class=\"tw-msg-summary\">Pregunte abajo sobre nuestros proyectos, proceso, honorarios o cómo iniciar un proyecto.</p>",
         welcomeDiscipline: "¿Desea hablar sobre un proyecto de <strong>{discipline}</strong>? Contáctenos arriba o pregunte abajo sobre el proceso, plazos u honorarios."
       },
-      it: {
-        name: "Italian", speechLang: "it-IT", modalTitle: "Guida Testing Waters", send: "Invia",
-        modalPlaceholder: "Descrivi il tuo progetto o domanda...", contactNote: "Chiedi qui sotto o contattaci direttamente",
-        privacy: "Le domande senza risposta possono essere annotate in forma anonima per migliorare questa guida.", thinking: "Elaborazione…",
-        welcomeTitle: "Testing Waters — Guida dello Studio",
-        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (fondato nel 2004, Bangalore) è uno studio di architettura e design computazionale guidato da Vikram Subbaiah.</p><p class=\"tw-msg-summary\">Chiedi qui sotto informazioni su progetti, processo, compensi o su come iniziare un progetto.</p>",
-        welcomeDiscipline: "Vuoi discutere un progetto di <strong>{discipline}</strong>? Contattaci sopra o chiedi qui sotto informazioni su processo, tempistiche o compensi."
-      },
-      pt: {
-        name: "Portuguese", speechLang: "pt-BR", modalTitle: "Guia Testing Waters", send: "Enviar",
-        modalPlaceholder: "Descreva seu projeto ou pergunta...", contactNote: "Pergunte abaixo ou entre em contato diretamente",
-        privacy: "Perguntas sem resposta podem ser registradas anonimamente para aprimorar este guia.", thinking: "Pensando…",
-        welcomeTitle: "Testing Waters — Guia do Estúdio",
-        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (est. 2004, Bangalore) é um estúdio de arquitetura e design computacional liderado por Vikram Subbaiah.</p><p class=\"tw-msg-summary\">Pergunte abaixo sobre nossos projetos, processo, honorários ou como iniciar um projeto.</p>",
-        welcomeDiscipline: "Quer conversar sobre um projeto de <strong>{discipline}</strong>? Entre em contato acima ou pergunte abaixo sobre processo, prazos ou honorários."
-      },
       ja: {
         name: "Japanese", speechLang: "ja-JP", modalTitle: "Testing Waters ガイド", send: "送信",
         modalPlaceholder: "プロジェクトやご質問をご記入ください...", contactNote: "以下から質問、または直接お問い合わせください",
@@ -1562,14 +1548,6 @@
         welcomeTitle: "Testing Waters — スタジオガイド",
         welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong>（2004年設立・バンガロール）は、Vikram Subbaiah率いる建築・コンピュテーショナルデザイン事務所です。</p><p class=\"tw-msg-summary\">実績、進め方、設計料、ご相談方法などについて以下よりお尋ねください。</p>",
         welcomeDiscipline: "<strong>{discipline}</strong>のプロジェクトについてご相談ですか？上記より直接ご連絡いただくか、進め方・期間・設計料についてお尋ねください。"
-      },
-      ar: {
-        name: "Arabic", speechLang: "ar-SA", modalTitle: "دليل Testing Waters", send: "إرسال",
-        modalPlaceholder: "صف مشروعك أو سؤالك...", contactNote: "اسأل أدناه أو تواصل معنا مباشرة",
-        privacy: "قد يتم تسجيل الأسئلة غير المجابة بشكل مجهول لتحسين هذا الدليل.", thinking: "جارٍ التفكير…",
-        welcomeTitle: "Testing Waters — دليل الاستوديو",
-        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (تأسس عام 2004 في بنغالور) هو استوديو للعمارة والتصميم الحوسبي بقيادة فيكرام سوبايا.</p><p class=\"tw-msg-summary\">اسأل أدناه عن أعمالنا أو منهجيتنا أو أتعابنا أو بدء مشروع جديد.</p>",
-        welcomeDiscipline: "هل ترغب في مناقشة مشروع <strong>{discipline}</strong>؟ تواصل معنا أعلاه أو اسأل أدناه عن المنهجية أو الجدول الزمني أو الأتعاب."
       }
     };
 
@@ -1590,7 +1568,6 @@
       if (/[\u0B80-\u0BFF]/.test(s)) return "ta";
       if (/[\u0C00-\u0C7F]/.test(s)) return "te";
       if (/[\u0D00-\u0D7F]/.test(s)) return "ml";
-      if (/[\u0600-\u06FF]/.test(s)) return "ar";
       if (/[\u3040-\u30FF\u4E00-\u9FAF]/.test(s)) return "ja";
       return null;
     }
