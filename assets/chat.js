@@ -1379,8 +1379,12 @@
     initVoiceInput();
 
     function renderChips(prompts) {
+      const chipMap = currentAskLocale && currentAskLocale.chips;
       ui.chips.innerHTML = prompts
-        .map((q) => `<button type="button" class="tw-chip">${escapeHtml(q)}</button>`)
+        .map((q) => {
+          const label = (chipMap && chipMap[q]) || q;
+          return `<button type="button" class="tw-chip" data-query="${escapeHtml(q)}">${escapeHtml(label)}</button>`;
+        })
         .join("");
     }
 
@@ -1506,7 +1510,8 @@
         privacy: "अनुत्तरित प्रश्न इस गाइड को बेहतर बनाने के लिए गुमनाम रूप से नोट किए जा सकते हैं।", thinking: "सोच रहे हैं…",
         welcomeTitle: "Testing Waters — स्टूडियो गाइड",
         welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (स्था. 2004, बैंगलोर) विक्रम सुब्बैया के नेतृत्व में एक आर्किटेक्चर और कम्प्यूटेशनल डिज़ाइन प्रैक्टिस है।</p><p class=\"tw-msg-summary\">हमारे काम, प्रक्रिया, शुल्क या नया प्रोजेक्ट शुरू करने के बारे में नीचे कुछ भी पूछें।</p>",
-        welcomeDiscipline: "क्या आप <strong>{discipline}</strong> प्रोजेक्ट पर चर्चा करना चाहते हैं? ऊपर सीधे संपर्क करें या नीचे प्रक्रिया, समयसीमा या शुल्क के बारे में पूछें।"
+        welcomeDiscipline: "क्या आप <strong>{discipline}</strong> प्रोजेक्ट पर चर्चा करना चाहते हैं? ऊपर सीधे संपर्क करें या नीचे प्रक्रिया, समयसीमा या शुल्क के बारे में पूछें।",
+        chips: { "Build or renovate": "निर्माण या नवीनीकरण", "Projects & photos": "प्रोजेक्ट्स और फ़ोटो", "How to start & contact": "शुरुआत और संपर्क", "Build a home or building": "भवन या आवास निर्माण", "Process & timelines": "प्रक्रिया और समयसीमा", "Interiors & custom work": "इंटीरियर्स और कस्टम कार्य", "Fee structure": "शुल्क संरचना", "Deliverables & 3D views": "डिलिवरेबल्स और 3D व्यू", "Master planning & landscape": "मास्टर प्लानिंग और लैंडस्केप", "Pre-purchase check": "खरीद-पूर्व जांच", "Renovate an existing space": "मौजूदा स्थान का नवीनीकरण", "Site visits & supervision": "साइट विज़िट और निगरानी", "Podcasts & talks": "पॉडकास्ट और वार्ता", "Sustainable & off-grid homes": "सस्टेनेबल और ऑफ-ग्रिड", "Revit & BIM automation": "Revit और BIM ऑटोमेशन" }
       },
       kn: {
         name: "Kannada", speechLang: "kn-IN", modalTitle: "Testing Waters ಮಾರ್ಗದರ್ಶಿ", send: "ಕೇಳಿ",
@@ -1514,7 +1519,8 @@
         privacy: "ಉತ್ತರಿಸಲಾಗದ ಪ್ರಶ್ನೆಗಳನ್ನು ಈ ಮಾರ್ಗದರ್ಶಿಯನ್ನು ಸುಧಾರಿಸಲು ಅನಾಮಧೇಯವಾಗಿ ದಾಖಲಿಸಬಹುದು.", thinking: "ಆಲೋಚಿಸುತ್ತಿದೆ…",
         welcomeTitle: "Testing Waters — ಸ್ಟುಡಿಯೋ ಮಾರ್ಗದರ್ಶಿ",
         welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (ಸ್ಥಾಪನೆ 2004, ಬೆಂಗಳೂರು) ವಿಕ್ರಮ್ ಸುಬ್ಬಯ್ಯ ಅವರ ನೇತೃತ್ವದ ಆರ್ಕಿಟೆಕ್ಚರ್ ಮತ್ತು ಕಂಪ್ಯೂಟೇಶನಲ್ ಡಿಸೈನ್ ಸ್ಟುಡಿಯೋ ಆಗಿದೆ.</p><p class=\"tw-msg-summary\">ನಮ್ಮ ಕೆಲಸ, ಪ್ರಕ್ರಿಯೆ, ಶುಲ್ಕ ಅಥವಾ ಹೊಸ ಪ್ರಾಜೆಕ್ಟ್ ಕುರಿತು ಕೆಳಗೆ ಕೇಳಿ.</p>",
-        welcomeDiscipline: "<strong>{discipline}</strong> ಪ್ರಾಜೆಕ್ಟ್ ಕುರಿತು ಚರ್ಚಿಸಲು ಬಯಸುತ್ತೀರಾ? ಮೇಲೆ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ ಅಥವಾ ಕೆಳಗೆ ಪ್ರಕ್ರಿಯೆ, ಸಮಯ ಅಥವಾ ಶುಲ್ಕದ ಬಗ್ಗೆ ಕೇಳಿ."
+        welcomeDiscipline: "<strong>{discipline}</strong> ಪ್ರಾಜೆಕ್ಟ್ ಕುರಿತು ಚರ್ಚಿಸಲು ಬಯಸುತ್ತೀರಾ? ಮೇಲೆ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ ಅಥವಾ ಕೆಳಗೆ ಪ್ರಕ್ರಿಯೆ, ಸಮಯ ಅಥವಾ ಶುಲ್ಕದ ಬಗ್ಗೆ ಕೇಳಿ.",
+        chips: { "Build or renovate": "ನಿರ್ಮಾಣ ಅಥವಾ ನವೀಕರಣ", "Projects & photos": "ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು ಮತ್ತು ಫೋಟೋಗಳು", "How to start & contact": "ಆರಂಭ ಮತ್ತು ಸಂಪರ್ಕ", "Build a home or building": "ಮನೆ ಅಥವಾ ಕಟ್ಟಡ ನಿರ್ಮಾಣ", "Process & timelines": "ಪ್ರಕ್ರಿಯೆ ಮತ್ತು ಸಮಯ", "Interiors & custom work": "ಇಂಟೀರಿಯರ್ಸ್ ಮತ್ತು ಕಸ್ಟಮ್ ಕೆಲಸ", "Fee structure": "ಶುಲ್ಕ ವಿವರ", "Deliverables & 3D views": "ಡ್ರಾಯಿಂಗ್‌ಗಳು ಮತ್ತು 3D ವೀಕ್ಷಣೆ", "Master planning & landscape": "ಮಾಸ್ಟರ್ ಪ್ಲಾನಿಂಗ್ ಮತ್ತು ಲ್ಯಾಂಡ್‌ಸ್ಕೇಪ್", "Pre-purchase check": "ಖರೀದಿ ಪೂರ್ವ ಪರಿಶೀಲನೆ", "Renovate an existing space": "ಹಳೆಯ ಸ್ಥಳ ನವೀಕರಣ", "Site visits & supervision": "ಸೈಟ್ ಭೇಟಿ ಮತ್ತು ಮೇಲ್ವಿಚಾರಣೆ", "Podcasts & talks": "ಪಾಡ್‌ಕಾಸ್ಟ್ ಮತ್ತು ಮಾತುಕತೆ", "Sustainable & off-grid homes": "ಸುಸ್ಥಿರ ಮತ್ತು ಆಫ್-ಗ್ರಿಡ್", "Revit & BIM automation": "Revit ಮತ್ತು BIM ಆಟೋಮೇಷನ್" }
       },
       ta: {
         name: "Tamil", speechLang: "ta-IN", modalTitle: "Testing Waters வழிகாட்டி", send: "கேளுங்கள்",
@@ -1522,7 +1528,8 @@
         privacy: "பதிலளிக்கப்படாத கேள்விகள் இந்த வழிகாட்டியை மேம்படுத்த அநாமதேயமாகக் குறிக்கப்படலாம்.", thinking: "சிந்திக்கிறது…",
         welcomeTitle: "Testing Waters — ஸ்டுடியோ வழிகாட்டி",
         welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (நிறுவப்பட்டது 2004, பெங்களூரு) விக்ரம் சுப்பையா தலைமையிலான கட்டிடக்கலை மற்றும் கணினி வடிவமைப்பு நிறுவனமாகும்.</p><p class=\"tw-msg-summary\">எங்கள் பணி, செயல்முறை, கட்டணம் அல்லது புதிய திட்டம் குறித்து கீழே கேளுங்கள்.</p>",
-        welcomeDiscipline: "<strong>{discipline}</strong> திட்டம் குறித்து பேச விரும்புகிறீர்களா? மேலே தொடர்பு கொள்ளவும் அல்லது கீழே செயல்முறை, கால அளவு, கட்டணம் குறித்து கேளுங்கள்."
+        welcomeDiscipline: "<strong>{discipline}</strong> திட்டம் குறித்து பேச விரும்புகிறீர்களா? மேலே தொடர்பு கொள்ளவும் அல்லது கீழே செயல்முறை, கால அளவு, கட்டணம் குறித்து கேளுங்கள்.",
+        chips: { "Build or renovate": "கட்டுமானம் அல்லது புதுப்பித்தல்", "Projects & photos": "திட்டங்கள் & படங்கள்", "How to start & contact": "தொடக்கம் & தொடர்பு", "Build a home or building": "கட்டிடம் அல்லது இல்லம்", "Process & timelines": "செயல்முறை & கால அளவு", "Interiors & custom work": "உள்துறை & தனிப்பயன்", "Fee structure": "கட்டண விவரம்", "Deliverables & 3D views": "வரைபடங்கள் & 3D", "Master planning & landscape": "திட்டமிடல் & நிலத்தோற்றம்", "Pre-purchase check": "வாங்கும் முன் ஆய்வு", "Renovate an existing space": "பழைய இடத்தை புதுப்பித்தல்", "Site visits & supervision": "களப் பார்வை & மேற்பார்வை", "Podcasts & talks": "பாட்காஸ்ட் & உரைகள்", "Sustainable & off-grid homes": "நிலையான வடிவமைப்பு", "Revit & BIM automation": "Revit & BIM ஆட்டோமேஷன்" }
       },
       te: {
         name: "Telugu", speechLang: "te-IN", modalTitle: "Testing Waters గైడ్", send: "అడగండి",
@@ -1530,7 +1537,8 @@
         privacy: "సమాధానం లేని ప్రశ్నలు ఈ గైడ్‌ను మెరుగుపరచడానికి అజ్ఞాతంగా నమోదు చేయబడవచ్చు.", thinking: "ఆలోచిస్తోంది…",
         welcomeTitle: "Testing Waters — స్టూడియో గైడ్",
         welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (స్థాపన 2004, బెంగళూరు) విక్రమ్ సుబ్బయ్య నేతృత్వంలోని ఆర్కిటెక్చర్ మరియు కంప్యూటేషనల్ డిజైన్ సంస్థ.</p><p class=\"tw-msg-summary\">మా పని, ప్రక్రియ, ఫీజులు లేదా కొత్త ప్రాజెక్ట్ గురించి క్రింద అడగండి.</p>",
-        welcomeDiscipline: "<strong>{discipline}</strong> ప్రాజెక్ట్ గురించి చర్చించాలనుకుంటున్నారా? పైన నేరుగా సంప్రదించండి లేదా క్రింద ప్రక్రియ, సమయం, ఫీజుల గురించి అడగండి."
+        welcomeDiscipline: "<strong>{discipline}</strong> ప్రాజెక్ట్ గురించి చర్చించాలనుకుంటున్నారా? పైన నేరుగా సంప్రదించండి లేదా క్రింద ప్రక్రియ, సమయం, ఫీజుల గురించి అడగండి.",
+        chips: { "Build or renovate": "నిర్మాణం లేదా పునరుద్ధరణ", "Projects & photos": "ప్రాజెక్ట్‌లు & ఫోటోలు", "How to start & contact": "ప్రారంభం & సంప్రదింపు", "Build a home or building": "భవనం లేదా గృహ నిర్మాణం", "Process & timelines": "ప్రక్రియ & సమయం", "Interiors & custom work": "ఇంటీరియర్స్ & కస్టమ్", "Fee structure": "ఫీజు వివరాలు", "Deliverables & 3D views": "డ్రాయింగ్‌లు & 3D", "Master planning & landscape": "మాస్టర్ ప్లానింగ్ & ల్యాండ్‌స్కేప్", "Pre-purchase check": "కొనుగోలు ముందు తనిఖీ", "Renovate an existing space": "పాత స్థల పునరుద్ధరణ", "Site visits & supervision": "సైట్ సందర్శన & పర్యవేక్షణ", "Podcasts & talks": "పాడ్‌కాస్ట్‌లు & ప్రసంగాలు", "Sustainable & off-grid homes": "సస్టైనబుల్ డిజైన్", "Revit & BIM automation": "Revit & BIM ఆటోమేషన్" }
       },
       ml: {
         name: "Malayalam", speechLang: "ml-IN", modalTitle: "Testing Waters ഗൈഡ്", send: "ചോദിക്കുക",
@@ -1538,7 +1546,8 @@
         privacy: "ഉത്തരമില്ലാത്ത ചോദ്യങ്ങൾ ഈ ഗൈഡ് മെച്ചപ്പെടുത്താൻ അജ്ഞാതമായി രേഖപ്പെടുത്തിയേക്കാം.", thinking: "ചിന്തിക്കുന്നു…",
         welcomeTitle: "Testing Waters — സ്റ്റുഡിയോ ഗൈഡ്",
         welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (സ്ഥാപിതം 2004, ബെംഗളൂരു) വിക്രം സുബ്ബയ്യ നയിക്കുന്ന ആർക്കിടെക്ചർ, കമ്പ്യൂട്ടേഷണൽ ഡിസൈൻ സ്ഥാപനമാണ്.</p><p class=\"tw-msg-summary\">ഞങ്ങളുടെ പ്രവർത്തനം, പ്രക്രിയ, ഫീസ് അല്ലെങ്കിൽ പുതിയ പ്രോജക്റ്റിനെക്കുറിച്ച് താഴെ ചോദിക്കുക.</p>",
-        welcomeDiscipline: "<strong>{discipline}</strong> പ്രോജക്റ്റിനെക്കുറിച്ച് സംസാരിക്കണോ? മുകളിൽ നേരിട്ട് ബന്ധപ്പെടുക അല്ലെങ്കിൽ താഴെ പ്രക്രിയ, സമയം, ഫീസ് എന്നിവയെക്കുറിച്ച് ചോദിക്കുക."
+        welcomeDiscipline: "<strong>{discipline}</strong> പ്രോജക്റ്റിനെക്കുറിച്ച് സംസാരിക്കണോ? മുകളിൽ നേരിട്ട് ബന്ധപ്പെടുക അല്ലെങ്കിൽ താഴെ പ്രക്രിയ, സമയം, ഫീസ് എന്നിവയെക്കുറിച്ച് ചോദിക്കുക.",
+        chips: { "Build or renovate": "നിർമ്മാണം അല്ലെങ്കിൽ നവീകരണം", "Projects & photos": "പ്രോജക്റ്റുകളും ചിത്രങ്ങളും", "How to start & contact": "തുടക്കവും ബന്ധപ്പെടലും", "Build a home or building": "കെട്ടിട നിർമ്മാണം", "Process & timelines": "പ്രക്രിയയും സമയവും", "Interiors & custom work": "ഇന്റീരിയറുകളും കസ്റ്റം വർക്കും", "Fee structure": "ഫീസ് ഘടന", "Deliverables & 3D views": "ഡ്രോയിംഗുകളും 3D-യും", "Master planning & landscape": "മാസ്റ്റർ പ്ലാനിംഗും ലാൻഡ്‌സ്കേപ്പും", "Pre-purchase check": "വാങ്ങുന്നതിന് മുമ്പുള്ള പരിശോധന", "Renovate an existing space": "നിലവിലുള്ള ഇടം നവീകരിക്കൽ", "Site visits & supervision": "സൈറ്റ് സന്ദർശനവും മേൽനോട്ടവും", "Podcasts & talks": "പോഡ്‌കാസ്റ്റുകളും സംഭാഷണങ്ങളും", "Sustainable & off-grid homes": "സുസ്ഥിര രൂപകൽപ്പന", "Revit & BIM automation": "Revit & BIM ഓട്ടോമേഷൻ" }
       },
       fr: {
         name: "French", speechLang: "fr-FR", modalTitle: "Guide Testing Waters", send: "Envoyer",
@@ -1546,7 +1555,8 @@
         privacy: "Les questions sans réponse peuvent être notées anonymement pour améliorer ce guide.", thinking: "Réflexion…",
         welcomeTitle: "Testing Waters — Guide du Studio",
         welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (fondé en 2004, Bangalore) est un atelier d'architecture et de design computationnel dirigé par Vikram Subbaiah.</p><p class=\"tw-msg-summary\">Posez vos questions ci-dessous sur nos réalisations, notre démarche, nos honoraires ou le démarrage d'un projet.</p>",
-        welcomeDiscipline: "Vous souhaitez discuter d'un projet <strong>{discipline}</strong> ? Contactez-nous ci-dessus ou posez vos questions sur notre démarche, les délais ou les honoraires."
+        welcomeDiscipline: "Vous souhaitez discuter d'un projet <strong>{discipline}</strong> ? Contactez-nous ci-dessus ou posez vos questions sur notre démarche, les délais ou les honoraires.",
+        chips: { "Build or renovate": "Construire ou rénover", "Projects & photos": "Projets & photos", "How to start & contact": "Démarrer & contact", "Build a home or building": "Construire un bâtiment", "Process & timelines": "Démarche & délais", "Interiors & custom work": "Intérieurs & sur-mesure", "Fee structure": "Honoraires", "Deliverables & 3D views": "Livrables & vues 3D", "Master planning & landscape": "Planification & paysage", "Pre-purchase check": "Visite avant achat", "Renovate an existing space": "Rénover un espace existant", "Site visits & supervision": "Visites & suivi de chantier", "Podcasts & talks": "Podcasts & conférences", "Sustainable & off-grid homes": "Architecture durable", "Revit & BIM automation": "Revit & automatisation BIM" }
       },
       de: {
         name: "German", speechLang: "de-DE", modalTitle: "Testing Waters Leitfaden", send: "Fragen",
@@ -1554,7 +1564,8 @@
         privacy: "Unbeantwortete Fragen können anonym notiert werden, um diesen Leitfaden zu verbessern.", thinking: "Einen Moment…",
         welcomeTitle: "Testing Waters — Studio-Leitfaden",
         welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (gegr. 2004, Bangalore) ist ein Büro für Architektur und Computational Design unter der Leitung von Vikram Subbaiah.</p><p class=\"tw-msg-summary\">Fragen Sie unten nach Projekten, Ablauf, Honorar oder einem Projektstart.</p>",
-        welcomeDiscipline: "Möchten Sie ein <strong>{discipline}</strong>-Projekt besprechen? Kontaktieren Sie uns oben oder fragen Sie unten nach Ablauf, Zeitrahmen oder Honorar."
+        welcomeDiscipline: "Möchten Sie ein <strong>{discipline}</strong>-Projekt besprechen? Kontaktieren Sie uns oben oder fragen Sie unten nach Ablauf, Zeitrahmen oder Honorar.",
+        chips: { "Build or renovate": "Bauen oder sanieren", "Projects & photos": "Projekte & Fotos", "How to start & contact": "Start & Kontakt", "Build a home or building": "Gebäude entwerfen", "Process & timelines": "Ablauf & Zeitplan", "Interiors & custom work": "Innenraum & Maßarbeit", "Fee structure": "Honorarstruktur", "Deliverables & 3D views": "Pläne & 3D-Ansichten", "Master planning & landscape": "Masterplanung & Landschaft", "Pre-purchase check": "Prüfung vor Kauf", "Renovate an existing space": "Bestand umbauen", "Site visits & supervision": "Baustellenbesuche", "Podcasts & talks": "Podcasts & Vorträge", "Sustainable & off-grid homes": "Nachhaltiges Bauen", "Revit & BIM automation": "Revit & BIM-Automation" }
       },
       es: {
         name: "Spanish", speechLang: "es-ES", modalTitle: "Guía de Testing Waters", send: "Enviar",
@@ -1562,7 +1573,8 @@
         privacy: "Las preguntas sin respuesta pueden anotarse de forma anónima para mejorar esta guía.", thinking: "Pensando…",
         welcomeTitle: "Testing Waters — Guía del Estudio",
         welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (est. 2004, Bangalore) es un estudio de arquitectura y diseño computacional dirigido por Vikram Subbaiah.</p><p class=\"tw-msg-summary\">Pregunte abajo sobre nuestros proyectos, proceso, honorarios o cómo iniciar un proyecto.</p>",
-        welcomeDiscipline: "¿Desea hablar sobre un proyecto de <strong>{discipline}</strong>? Contáctenos arriba o pregunte abajo sobre el proceso, plazos u honorarios."
+        welcomeDiscipline: "¿Desea hablar sobre un proyecto de <strong>{discipline}</strong>? Contáctenos arriba o pregunte abajo sobre el proceso, plazos u honorarios.",
+        chips: { "Build or renovate": "Construir o renovar", "Projects & photos": "Proyectos y fotos", "How to start & contact": "Cómo empezar y contacto", "Build a home or building": "Diseñar un edificio", "Process & timelines": "Proceso y plazos", "Interiors & custom work": "Interiores y diseño a medida", "Fee structure": "Honorarios", "Deliverables & 3D views": "Planos y vistas 3D", "Master planning & landscape": "Planificación y paisaje", "Pre-purchase check": "Revisión previa a compra", "Renovate an existing space": "Renovar un espacio", "Site visits & supervision": "Visitas y supervisión de obra", "Podcasts & talks": "Podcasts y charlas", "Sustainable & off-grid homes": "Diseño sostenible", "Revit & BIM automation": "Revit y automatización BIM" }
       },
       ja: {
         name: "Japanese", speechLang: "ja-JP", modalTitle: "Testing Waters ガイド", send: "送信",
@@ -1570,7 +1582,8 @@
         privacy: "未回答の質問は本ガイド改善のため匿名で記録される場合があります。", thinking: "確認中…",
         welcomeTitle: "Testing Waters — スタジオガイド",
         welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong>（2004年設立・バンガロール）は、Vikram Subbaiah率いる建築・コンピュテーショナルデザイン事務所です。</p><p class=\"tw-msg-summary\">実績、進め方、設計料、ご相談方法などについて以下よりお尋ねください。</p>",
-        welcomeDiscipline: "<strong>{discipline}</strong>のプロジェクトについてご相談ですか？上記より直接ご連絡いただくか、進め方・期間・設計料についてお尋ねください。"
+        welcomeDiscipline: "<strong>{discipline}</strong>のプロジェクトについてご相談ですか？上記より直接ご連絡いただくか、進め方・期間・設計料についてお尋ねください。",
+        chips: { "Build or renovate": "新築・リノベーション", "Projects & photos": "実績と写真", "How to start & contact": "ご相談・お問い合わせ", "Build a home or building": "建築設計について", "Process & timelines": "進め方と期間", "Interiors & custom work": "インテリア・特注設計", "Fee structure": "設計料の目安", "Deliverables & 3D views": "図面・3Dモデル", "Master planning & landscape": "マスタープラン・造園", "Pre-purchase check": "購入前の敷地調査", "Renovate an existing space": "既存空間の再生", "Site visits & supervision": "現場監理について", "Podcasts & talks": "ポッドキャスト・講演", "Sustainable & off-grid homes": "環境・サステナブル設計", "Revit & BIM automation": "Revit・BIM自動化" }
       }
     };
 
@@ -1714,6 +1727,9 @@
       }
       if (!ui.messages.querySelector(".tw-msg--user")) {
         applyContext(state.activeDiscipline);
+      } else {
+        const prompts = (state.activeDiscipline && DISCIPLINE_PROMPTS[state.activeDiscipline]) || QUICK_PROMPTS;
+        renderChips(prompts);
       }
     }
 
@@ -1870,7 +1886,7 @@
 
     ui.chips.addEventListener("click", (e) => {
       const chip = e.target.closest(".tw-chip");
-      if (chip) handleQuery(chip.textContent);
+      if (chip) handleQuery(chip.getAttribute("data-query") || chip.textContent);
     });
 
     ui.form.addEventListener("submit", (e) => {
