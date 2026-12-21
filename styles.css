@@ -5596,13 +5596,16 @@ body {
     top: auto;
   }
 }
-/* Unified Client Guide Typography Across All Sections */
-[data-group="Architecture"] .panel-guide-box--arch,
+/* Unified Client Guide Panel Across All Disciplines */
 .panel-guide-box {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-size: 14px !important;
   line-height: 1.45 !important;
   color: #f2f2f2 !important;
+  background-color: rgba(10, 10, 10, 0.38) !important;
+  backdrop-filter: brightness(0.34) contrast(1.1);
+  -webkit-backdrop-filter: brightness(0.34) contrast(1.1);
+  border: none !important;
   top: 575px !important;
   width: 437px !important;
   min-height: 185px !important;
@@ -5612,31 +5615,7 @@ body {
   overflow: visible !important;
 }
 
-[data-group="Architecture"] .panel-guide-box--arch *,
-.panel-guide-box * {
-  font-family: inherit !important;
-  font-size: 12px !important;
-  line-height: 1.45 !important;
-  color: #e6e6e6 !important;
-}
-
-[data-group="Architecture"] .panel-guide-box--arch strong,
-.panel-guide-box strong,
-.panel-guide-box .span-5vtk,
-.panel-guide-box .span-rlu2,
-.panel-guide-box .span-q3xy,
-.panel-guide-box .span-o3yo,
-.panel-guide-box .span-mb4r,
-.panel-guide-box .span-li54,
-[data-group="Architecture"] .panel-guide-box--arch .span-ropr {
-  color: #ffffff !important;
-  font-weight: bold !important;
-}
-
-[data-group="Architecture"] .panel-guide-box--arch > span:first-child,
-.panel-guide-box > span:first-child,
-.panel-guide-box > h4.sites-embed-title:first-child,
-.panel-guide-box > h4.sites-embed-title:first-child * {
+.panel-guide-box > h4.sites-embed-title:first-child {
   display: block;
   font-family: 'Space Grotesk', sans-serif !important;
   font-size: 11px !important;
@@ -5649,30 +5628,9 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
-[data-group="Architecture"] .panel-guide-box--arch a,
-[data-group="Architecture"] .panel-guide-box--arch a *,
-.panel-guide-box a,
-.panel-guide-box a * {
-  color: #ffffff !important;
-  font-weight: bold !important;
-  text-decoration: underline !important;
-  text-decoration-color: rgba(255, 255, 255, 0.35) !important;
-}
-
-[data-group="Architecture"] .panel-guide-box--arch a:hover,
-[data-group="Architecture"] .panel-guide-box--arch a:hover *,
-.panel-guide-box a:hover,
-.panel-guide-box a:hover * {
-  color: #ffffff !important;
-  text-decoration-color: #ffffff !important;
-}
-
-[data-group="Architecture"] .panel-guide-box--arch .client-guide,
-[data-group="Architecture"] .panel-guide-box--arch .client-guide *,
 .panel-guide-box .client-guide,
-.panel-guide-box .client-guide *,
-.client-guide,
-.client-guide * {
+.panel-guide-box .client-guide * {
+  font-family: inherit !important;
   font-size: 14px !important;
   line-height: 1.45 !important;
 }
@@ -5698,9 +5656,7 @@ body {
   margin-top: 6px;
 }
 
-[data-group="Architecture"] .panel-guide-box--arch .client-guide-discuss-btn,
-.panel-guide-box .client-guide-discuss-btn,
-.client-guide-discuss-btn {
+.panel-guide-box .client-guide-discuss-btn {
   padding: 0;
   border: none;
   background: transparent;
@@ -5987,14 +5943,6 @@ body {
 .panel-stage-word * {
   font-family: inherit !important;
   color: #ffffff !important;
-}
-
-[data-group="Architecture"] .panel-guide-box--arch,
-.panel-guide-box {
-  background-color: rgba(10, 10, 10, 0.38) !important;
-  backdrop-filter: brightness(0.34) contrast(1.1);
-  -webkit-backdrop-filter: brightness(0.34) contrast(1.1);
-  border: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

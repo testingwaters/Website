@@ -152,7 +152,7 @@
       if (!guide) return;
       const panel = document.getElementById(panelId);
       if (!panel) return;
-      const box = panel.querySelector(".panel-guide-box--arch, .panel-guide-box");
+      const box = panel.querySelector(".panel-guide-box");
       if (!box) return;
 
       const sectionName = item.title || (panelId === "Revitalize" ? "Revitalization" : panelId);

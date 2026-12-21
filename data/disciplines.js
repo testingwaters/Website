@@ -11,7 +11,7 @@ window.TESTING_WATERS_DISCIPLINES = [
         "watersClass":  "grp-arch panel-brand-waters--arch",
         "titleClass":  "panel-title grp-arch",
         "title":  "Architecture",
-        "boxClass":  "panel-guide-box--arch panel-guide-box--arch-pos grp-arch",
+        "boxClass":  "panel-guide-box panel-guide-box--arch panel-guide-box--arch-pos grp-arch",
         "taglineClass":  "panel-tagline grp-arch",
         "taglineHtml":  "\u003cspan class=\"grp-arch tagline-text--arch\"\u003e\u003cspan class=\"tagline-span--arch\"\u003eThe physical manifestation\r\n          of disembodied passion and aspiration\u003c/span\u003e.\u003c/span\u003e",
         "barClass":  "grp-arch panel-accent-bar anim-arch-bar",
