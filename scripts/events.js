@@ -326,9 +326,15 @@
       }
     }
 
-    function openDiscipline(item) {
+    function openDiscipline(item, options) {
       if (!item) return;
       activePanelId = item.panelId;
+      if (!(options && options.skipHashUpdate)) {
+        const targetHash = "#" + item.panelId.toLowerCase();
+        if (window.location.hash.toLowerCase() !== targetHash) {
+          history.pushState(null, "", targetHash);
+        }
+      }
       setBackground(item.image);
       setStyles(startScreen, { transition: "all 0.5s ease-out", opacity: "0", pointerEvents: "none", zIndex: "1" });
       DISCIPLINES.forEach((other) => {
@@ -347,13 +353,17 @@
         setButtonHoverState(other, isTarget);
       });
       setStyles(twaLogo, { transition: "all 0.5s linear", top: "275px" });
+      if (twaLogo) twaLogo.setAttribute("title", "Back to Cover");
       setStyles(rolloverTwa, { transition: "all 0.5s linear", top: "275px" });
       if (photoCredit) photoCredit.hidden = true;
       replayStartAnimation(item._panel);
     }
 
-    function openStartScreen() {
+    function openStartScreen(options) {
       activePanelId = "TestingWaters";
+      if (!(options && options.skipHashUpdate) && window.location.hash) {
+        history.pushState(null, "", window.location.pathname + window.location.search);
+      }
       setBackground("Images/cover.webp");
       DISCIPLINES.forEach((item) => {
         setStyles(item._panel, {
@@ -371,9 +381,24 @@
       });
       setStyles(startScreen, { transition: "all 0.5s ease-in", opacity: "1", pointerEvents: "auto", zIndex: "10" });
       setStyles(twaLogo, { transition: "all 0.5s linear", top: "300px" });
+      if (twaLogo) twaLogo.removeAttribute("title");
       setStyles(rolloverTwa, { transition: "all 0.5s linear", top: "300px" });
       if (photoCredit) photoCredit.hidden = false;
       replayStartAnimation(startScreen);
+    }
+
+    function openByHash(rawHash) {
+      const slug = (rawHash || "").replace(/^#/, "").trim().toLowerCase();
+      if (!slug || slug === "testingwaters") {
+        if (activePanelId !== "TestingWaters") {
+          openStartScreen({ skipHashUpdate: true });
+        }
+        return;
+      }
+      const match = DISCIPLINES.find((d) => d.panelId.toLowerCase() === slug);
+      if (match) {
+        openDiscipline(match, { skipHashUpdate: true });
+      }
     }
 
     // Bind all 9 discipline buttons
@@ -413,7 +438,7 @@
         });
       }
 
-      twaLogo.addEventListener("click", openStartScreen);
+      twaLogo.addEventListener("click", () => openStartScreen());
       twaLogo.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -442,6 +467,13 @@
     } else {
       window.addEventListener("load", scheduleIdlePreloads, { once: true });
     }
+
+    // Support direct discipline URLs (#architecture, #digital, etc.) & browser Back/Forward
+    if (window.location.hash) {
+      openByHash(window.location.hash);
+    }
+    window.addEventListener("hashchange", () => openByHash(window.location.hash));
+    window.addEventListener("popstate", () => openByHash(window.location.hash));
 
     // Allow Escape key to return to Start Screen when viewing a discipline
     window.addEventListener("keydown", (e) => {

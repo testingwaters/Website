@@ -5603,13 +5603,27 @@ body {
   font-size: 12px !important;
   line-height: 1.45 !important;
   color: #f2f2f2 !important;
-  background-color: rgba(51, 51, 51, 0.901961) !important;
   top: 575px !important;
   width: 437px !important;
   height: 185px !important;
   padding: 10px 14px !important;
   box-sizing: border-box !important;
   overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.panel-guide-box::-webkit-scrollbar {
+  width: 4px;
+}
+
+.panel-guide-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.panel-guide-box::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 2px;
 }
 
 [data-group="Architecture"] .panel-guide-box--arch *,
@@ -5792,26 +5806,6 @@ body {
   width: 15px;
   height: 15px;
   display: block;
-}
-
-.studio-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px 10px;
-  font-size: 11px;
-  color: #cccccc;
-  text-align: right;
-}
-
-.studio-meta a {
-  color: #ffffff;
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.4);
-}
-
-.studio-meta a:hover {
-  text-decoration-color: #d0582a;
 }
 
 .studio-footer-row {
