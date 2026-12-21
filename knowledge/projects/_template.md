@@ -13,7 +13,7 @@ One-to-two sentence overview of the project, context, and status (Built | Compet
 - **Client / Context**: <optional>
 
 ### Design Response
-- Key spatial, environmental, or structural decisions (*For Everything A Reason*).
+- Key spatial, environmental, or structural decisions (For Everything A Reason).
 
 ### Materials & Systems
 - Key materials, construction systems, or computational tools.

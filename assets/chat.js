@@ -365,6 +365,7 @@
     const placeholders = [];
     const withMdLinks = escapeHtml(text)
       .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
       .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)<]+)\)/g, (_, label, url) => {
         const idx = placeholders.length;
         placeholders.push(`<a class="tw-msg-link" href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`);

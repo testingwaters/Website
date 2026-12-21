@@ -17,6 +17,6 @@ Tags: glossary, terms, meaning, gestaltism, gestalt, prominence, prescience, pat
 
 In Testing Waters' Landscape discipline (Prominence, Prescience, Patience):
 
-- **Gestaltism:** The principle maintains that the human eye sees objects in their entirety before perceiving their individual parts, suggesting the whole is greater than the sum of its parts. *Gestalt* is a German word for form or shape, used in English to refer to a concept of 'wholeness'.
+- **Gestaltism:** The principle maintains that the human eye sees objects in their entirety before perceiving their individual parts, suggesting the whole is greater than the sum of its parts. Gestalt is a German word for form or shape, used in English to refer to a concept of 'wholeness'.
 - **Prominence:** The height of the peak's summit above the lowest contour line encircling it and no higher summit.
 - **Prescience:** Anticipation of the course of events.
