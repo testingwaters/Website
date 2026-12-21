@@ -10,37 +10,7 @@
                          "guide":  {
                                        "summary":  "If an ethical approach to society and people matters to you as much as a commitment to design, get in touch. We could work on a sty for your pet pig, something on Mars, or perhaps something a little more terrestrial.",
                                        "cta":  "Discuss an Architecture project"
-                                   },
-                         "glossary":  [
-                                          {
-                                              "term":  "manifestation",
-                                              "definition":  "one of the forms in which something is revealed"
-                                          },
-                                          {
-                                              "term":  "disembodied",
-                                              "definition":  "lacking in substance or any firm relation to reality"
-                                          },
-                                          {
-                                              "term":  "passion",
-                                              "definition":  "a very strong feeling"
-                                          },
-                                          {
-                                              "term":  "aspiration",
-                                              "definition":  "a hope or ambition"
-                                          },
-                                          {
-                                              "term":  "concept",
-                                              "definition":  "an idea of something formed by mentally combining all its characteristics or particulars."
-                                          },
-                                          {
-                                              "term":  "realize",
-                                              "definition":  "to bring vividly to the mind"
-                                          },
-                                          {
-                                              "term":  "materialize",
-                                              "definition":  "to come into perceptible existence."
-                                          }
-                                      ]
+                                   }
                      },
     "Interiors":  {
                       "title":  "Interiors",
@@ -51,26 +21,9 @@
                                 ],
                       "rollover":  "Beyond, but within",
                       "guide":  {
-                                    "summary":  "You're indoors. You're sheltered. But is the space really working for you? If something feels incomplete, inadequate, or inefficient, let's find an innovative way to equip, enhance, or transform it.",
+                                    "summary":  "You\u0027re indoors. You\u0027re sheltered. But is the space really working for you? If something feels incomplete, inadequate, or inefficient, let\u0027s find an innovative way to equip, enhance, or transform it.",
                                     "cta":  "Discuss an Interiors project"
-                                },
-                      "glossary":  [
-                                       {
-                                           "term":  "Establish",
-                                           "url":  "https://dictionary.reference.com/browse/establish",
-                                           "definition":  "use as a basis for"
-                                       },
-                                       {
-                                           "term":  "Embellish",
-                                           "url":  "https://dictionary.reference.com/browse/embellish?s=t",
-                                           "definition":  "to improve or beautify by adding detail or ornament"
-                                       },
-                                       {
-                                           "term":  "Furnish",
-                                           "url":  "https://dictionary.reference.com/browse/furnish?s=t",
-                                           "definition":  "to equip with what is necessary"
-                                       }
-                                   ]
+                                }
                   },
     "Design":  {
                    "title":  "Design",
@@ -83,21 +36,7 @@
                    "guide":  {
                                  "summary":  "Ever wondered how a jumble of thoughts, lines, spaces and materials comes together to make something quite unexpected? Bring us a challenge and join us in the fun of breathing life into the unrealised.",
                                  "cta":  "Discuss a Design project"
-                             },
-                   "glossary":  [
-                                    {
-                                        "term":  "by",
-                                        "definition":  "who does something or what causes something"
-                                    },
-                                    {
-                                        "term":  "of",
-                                        "definition":  "who or what has a particular feature, aspect or quality"
-                                    },
-                                    {
-                                        "term":  "for",
-                                        "definition":  "intended to help or benefit someone/something"
-                                    }
-                                ]
+                             }
                },
     "Planning":  {
                      "title":  "Planning",
@@ -108,23 +47,9 @@
                                ],
                      "rollover":  "So far, so good",
                      "guide":  {
-                                   "summary":  "Lots of space available? Let's put something up here (or there) and adapt as we go along. Or, if you'd rather think ahead and plan for carefully considered phases of development, get in touch.",
+                                   "summary":  "Lots of space available? Let\u0027s put something up here (or there) and adapt as we go along. Or, if you\u0027d rather think ahead and plan for carefully considered phases of development, get in touch.",
                                    "cta":  "Discuss a Planning project"
-                               },
-                     "glossary":  [
-                                      {
-                                          "term":  "optimum",
-                                          "definition":  "the greatest degree or best result obtained or obtainable under specific conditions."
-                                      },
-                                      {
-                                          "term":  "potential",
-                                          "definition":  "a latent excellence or ability that may or may not be developed."
-                                      },
-                                      {
-                                          "term":  "facilitation",
-                                          "definition":  "to make easier or less difficult"
-                                      }
-                                  ]
+                               }
                  },
     "Revitalize":  {
                        "title":  "Revitalization",
@@ -135,42 +60,9 @@
                                  ],
                        "rollover":  "Wind of change",
                        "guide":  {
-                                     "summary":  "It has outlived its original purpose, but surely that doesn't mean it's ready for the wrecking ball? If you think there's still life left in it, get in touch to get the ball rolling in a renewed direction.",
-                                     "cta":  "Discuss a Revitalization project.",
+                                     "summary":  "It has outlived its original purpose, but surely that doesn\u0027t mean it\u0027s ready for the wrecking ball? If you think there\u0027s still life left in it, get in touch to get the ball rolling in a renewed direction.",
                                      "cta":  "Discuss a Revitalization project"
-                                 },
-                       "glossary":  [
-                                        {
-                                            "term":  "Lateral thinking",
-                                            "url":  "https://en.wikipedia.org/wiki/Lateral_thinking",
-                                            "definition":  "solving problems through a creative approach, using reasoning that is not immediately obvious and involving ideas that may not be obtainable by using only traditional step-by-step logic."
-                                        },
-                                        {
-                                            "term":  "Renovation",
-                                            "url":  "https://en.wikipedia.org/wiki/Renovation",
-                                            "definition":  "(also called remodeling) is the process of improving a structure"
-                                        },
-                                        {
-                                            "term":  "Revitalization",
-                                            "url":  "https://dictionary.reference.com/browse/revitalization?s=t",
-                                            "definition":  "to give new life to"
-                                        },
-                                        {
-                                            "term":  "Empathize",
-                                            "url":  "https://dictionary.reference.com/browse/empathize",
-                                            "definition":  "to understand another\u0027s perspective"
-                                        },
-                                        {
-                                            "term":  "Customize",
-                                            "url":  "https://dictionary.reference.com/browse/customize?s=t",
-                                            "definition":  "to make or alter to individual or personal specifications"
-                                        },
-                                        {
-                                            "term":  "Realize",
-                                            "url":  "https://dictionary.reference.com/browse/realize?s=t",
-                                            "definition":  "to make real or concrete"
-                                        }
-                                    ]
+                                 }
                    },
     "Ideas":  {
                   "title":  "Ideas",
@@ -181,31 +73,9 @@
                             ],
                   "rollover":  "Thought behind the dot",
                   "guide":  {
-                                       "summary":  "It's something that could become just about anything, but aren't quite sure who to approach or where to begin. Give us a shout and let's see what we can make of it together.",
+                                "summary":  "It\u0027s something that could become just about anything, but aren\u0027t quite sure who to approach or where to begin. Give us a shout and let\u0027s see what we can make of it together.",
                                 "cta":  "Discuss an Ideas project"
-                            },
-                  "glossary":  [
-                                   {
-                                       "term":  "Protein",
-                                       "definition":  "The building blocks of life"
-                                   },
-                                   {
-                                       "term":  "Innovation",
-                                       "definition":  "The application of new requirements, inarticulate needs or existing market needs"
-                                   },
-                                   {
-                                       "term":  "Carte blanche",
-                                       "definition":  "Unrestricted power to act at one\u0027s own discretion"
-                                   },
-                                   {
-                                       "term":  "Modus operandi",
-                                       "definition":  "Procedure, method of operating"
-                                   },
-                                   {
-                                       "term":  "Avant garde",
-                                       "definition":  "Unorthodox or daring; radical."
-                                   }
-                               ]
+                            }
               },
     "Alternate":  {
                       "title":  "Alternate",
@@ -216,15 +86,9 @@
                                 ],
                       "rollover":  "Buck the trend",
                       "guide":  {
-                                    "summary":  "Not particularly fond of following the crowd? Have a soft spot for the cleaner, greener and slightly less-trodden path? Let's think a little differently and make your sustainable endeavour happen.",
+                                    "summary":  "Not particularly fond of following the crowd? Have a soft spot for the cleaner, greener and slightly less-trodden path? Let\u0027s think a little differently and make your sustainable endeavour happen.",
                                     "cta":  "Discuss an Alternate project"
-                                },
-                      "glossary":  [
-                                       {
-                                           "term":  "quest",
-                                           "definition":  "a journey towards a goal"
-                                       }
-                                   ]
+                                }
                   },
     "Digital":  {
                     "title":  "Digital",
@@ -237,29 +101,7 @@
                     "guide":  {
                                   "summary":  "Trying to put a number on the unquantifiable? We use math, code and computation to uncover patterns in the supposedly ephemeral. Always happy to involve willing participants in the explorations.",
                                   "cta":  "Discuss a Digital project"
-                              },
-                    "glossary":  [
-                                     {
-                                         "term":  "Datum",
-                                         "url":  "https://dictionary.reference.com/browse/datum?s=t",
-                                         "definition":  "a single piece of information"
-                                     },
-                                     {
-                                         "term":  "Compilation",
-                                         "url":  "https://dictionary.reference.com/browse/compile",
-                                         "definition":  "to put together"
-                                     },
-                                     {
-                                         "term":  "Rationalization",
-                                         "url":  "https://dictionary.reference.com/browse/rationalization?s=t",
-                                         "definition":  "systematic organization; the act of organizing something according to a system or a rationale"
-                                     },
-                                     {
-                                         "term":  "Generation",
-                                         "url":  "https://en.wikipedia.org/wiki/Generation",
-                                         "definition":  "The formation of a line or geometric figure by the movement of a point or line."
-                                     }
-                                 ]
+                              }
                 },
     "Landscape":  {
                       "title":  "Landscape",
@@ -270,25 +112,8 @@
                                 ],
                       "rollover":  "Curb flora freedom",
                       "guide":  {
-                                    "summary":  "Your surroundings frame your project. Or perhaps they are the project, not necessarily distinct. And while the grass may look greener on the other side, we're happy to explore either side of the hedge.",
+                                    "summary":  "Your surroundings frame your project. Or perhaps they are the project, not necessarily distinct. And while the grass may look greener on the other side, we\u0027re happy to explore either side of the hedge.",
                                     "cta":  "Discuss a Landscape project"
-                                },
-                      "glossary":  [
-                                       {
-                                           "term":  "Gestaltism",
-                                           "url":  "https://en.wikipedia.org/wiki/Gestalt",
-                                           "definition":  "The principle maintains that the human eye sees objects in their entirety before perceiving their individual parts, suggesting the whole is greater than the sum of its parts. Gestalt is a German word for form or shape, used in English to refer to a concept of \u0027wholeness\u0027."
-                                       },
-                                       {
-                                           "term":  "Prominence",
-                                           "url":  "https://en.wikipedia.org/wiki/Topographic_prominence",
-                                           "definition":  "The height of the peak’s summit above the lowest contour line encircling it and no higher summit."
-                                       },
-                                       {
-                                           "term":  "Prescience",
-                                           "url":  "https://www.merriam-webster.com/dictionary/prescience",
-                                           "definition":  "anticipation of the course of events"
-                                       }
-                                   ]
+                                }
                   }
 }

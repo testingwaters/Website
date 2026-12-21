@@ -27,7 +27,6 @@
         if (lbl) lbl.textContent = d.title;
       }
       if (c.guide) d.guide = c.guide;
-      if (Array.isArray(c.glossary)) d.glossary = c.glossary;
       if (Array.isArray(c.steps) && Array.isArray(d.slides)) {
         d.slides.forEach((slide, idx) => {
           const nextText = c.steps[idx];
