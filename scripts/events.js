@@ -288,6 +288,15 @@
       }
     }
 
+    function setPanelInert(el, isHidden) {
+      if (!el) return;
+      el.setAttribute("aria-hidden", String(isHidden));
+      if ("inert" in el) el.inert = Boolean(isHidden);
+    }
+
+    DISCIPLINES.forEach((d) => setPanelInert(d._panel, true));
+    setPanelInert(startScreen, false);
+
     function openDiscipline(item, options) {
       if (!item) return;
       activePanelId = item.panelId;
@@ -299,6 +308,7 @@
       }
       setBackground(item.image);
       setStyles(startScreen, { transition: "all 0.5s ease-out", opacity: "0", pointerEvents: "none", zIndex: "1" });
+      setPanelInert(startScreen, true);
       DISCIPLINES.forEach((other) => {
         const isTarget = other.panelId === item.panelId;
         setStyles(other._panel, {
@@ -308,6 +318,7 @@
           pointerEvents: isTarget ? "auto" : "none",
           zIndex: isTarget ? "10" : "1"
         });
+        setPanelInert(other._panel, !isTarget);
         if (other._btn) {
           other._btn.classList.toggle("is-active", isTarget);
           other._btn.setAttribute("aria-pressed", String(isTarget));
@@ -342,6 +353,7 @@
           pointerEvents: "none",
           zIndex: "1"
         });
+        setPanelInert(item._panel, true);
         if (item._btn) {
           item._btn.classList.remove("is-active");
           item._btn.setAttribute("aria-pressed", "false");
@@ -349,6 +361,7 @@
         setButtonHoverState(item, false);
       });
       setStyles(startScreen, { transition: "all 0.5s ease-in", opacity: "1", pointerEvents: "auto", zIndex: "10" });
+      setPanelInert(startScreen, false);
       setStyles(twaLogo, { transition: "all 0.5s linear", top: "300px" });
       if (twaLogo) twaLogo.removeAttribute("title");
       setStyles(rolloverTwa, { transition: "all 0.5s linear", top: "300px" });

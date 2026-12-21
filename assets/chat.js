@@ -1627,8 +1627,11 @@
       });
     }
 
+    let lastLangTrigger = null;
+
     function openLangModal() {
       if (!ui.langModal) return;
+      lastLangTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       ui.langModal.hidden = false;
       if (ui.langInput) {
         ui.langInput.value = currentCustomLanguage ? currentCustomLanguage.label : "";
@@ -1642,6 +1645,10 @@
       if (revert) {
         if (ui.langSelect) ui.langSelect.value = currentLangKey;
         if (ui.launcherLang) ui.launcherLang.value = currentLangKey;
+      }
+      if (lastLangTrigger && typeof lastLangTrigger.focus === "function") {
+        lastLangTrigger.focus();
+        lastLangTrigger = null;
       }
     }
 
@@ -1663,6 +1670,8 @@
         if (e.key === "Escape") {
           e.stopPropagation();
           closeLangModal(true);
+        } else if (e.key === "Tab") {
+          trapFocus(ui.langForm || ui.langModal, e);
         }
       });
     }
