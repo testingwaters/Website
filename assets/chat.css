@@ -6,7 +6,7 @@
   top: 840px;
   z-index: 60;
   width: 662px;
-  max-width: calc(100vw - 50px);
+  max-width: calc(100vw - 65px);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -27,7 +27,7 @@
   gap: 6px;
   box-sizing: border-box;
   width: 662px;
-  max-width: calc(100vw - 50px);
+  max-width: calc(100vw - 65px);
   height: auto;
   padding: 13px 16px;
   text-align: left;
@@ -889,7 +889,7 @@
   .tw-chat-root {
     position: absolute;
     left: 12px;
-    right: 12px;
+    right: 28px;
     top: calc(840px * var(--tw-stage-scale, 1));
     bottom: auto;
     transform: none;
