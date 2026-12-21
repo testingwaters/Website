@@ -251,9 +251,12 @@
     const DESIGN_WIDTH = 696;
     const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
     if (viewportWidth < 960) {
-      document.body.style.zoom = Math.min(1, viewportWidth / DESIGN_WIDTH).toFixed(4);
+      const scale = Math.min(1, viewportWidth / DESIGN_WIDTH).toFixed(4);
+      document.body.style.zoom = scale;
+      document.documentElement.style.setProperty("--tw-stage-scale", scale);
     } else {
       document.body.style.zoom = "";
+      document.documentElement.style.setProperty("--tw-stage-scale", "1");
     }
   }
 

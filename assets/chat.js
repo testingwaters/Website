@@ -398,14 +398,19 @@
     root.id = "tw-chat-root";
 
     root.innerHTML = `
-      <button type="button" class="tw-chat-launcher" id="tw-chat-launcher" aria-expanded="false" aria-controls="tw-chat-backdrop">
-        <span class="tw-chat-launcher-head">
+      <div class="tw-chat-launcher" id="tw-chat-launcher">
+        <div class="tw-chat-launcher-head">
           <span class="tw-chat-dot" aria-hidden="true"></span>
           <span class="tw-chat-launcher-title">Dive right in</span>
-        </span>
-        <span class="tw-chat-launcher-copy">Prefer to test the waters without wading through the dense conceptual islands above?</span>
-        <span class="tw-chat-launcher-cta">Every path flows here anyway. Ask us directly.</span>
-      </button>
+        </div>
+        <div class="tw-chat-launcher-copy">Prefer to test the waters without wading through the dense conceptual islands above?</div>
+        <div class="tw-chat-launcher-cta">Every path flows here anyway. Ask us directly.</div>
+        <form class="tw-chat-launcher-form" id="tw-chat-launcher-form">
+          <svg class="tw-chat-launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5v-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <input type="text" class="tw-chat-launcher-input" id="tw-chat-launcher-input" placeholder="Ask about our work, process, fees, or starting a project…" autocomplete="off" aria-label="Ask Testing Waters" />
+          <button type="submit" class="tw-chat-launcher-badge">Ask &rarr;</button>
+        </form>
+      </div>
       <div class="tw-chat-backdrop" id="tw-chat-backdrop" hidden>
         <section class="tw-chat-panel" id="tw-chat-panel" role="dialog" aria-modal="true" aria-label="Testing Waters Studio Guide">
         <header class="tw-chat-header">
@@ -472,6 +477,8 @@
     const uiRefs = {
       root,
       launcher: root.querySelector("#tw-chat-launcher"),
+      launcherForm: root.querySelector("#tw-chat-launcher-form"),
+      launcherInput: root.querySelector("#tw-chat-launcher-input"),
       backdrop,
       panel: root.querySelector("#tw-chat-panel"),
       closeBtn: root.querySelector("#tw-chat-close"),
@@ -1364,7 +1371,19 @@
       }
     }
 
-    ui.launcher.addEventListener("click", () => setOpen(true));
+    ui.launcher.addEventListener("click", (e) => {
+      if (e.target.closest("form")) return;
+      setOpen(true);
+    });
+    if (ui.launcherForm) {
+      ui.launcherForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = ui.launcherInput ? String(ui.launcherInput.value || "").trim() : "";
+        if (ui.launcherInput) ui.launcherInput.value = "";
+        setOpen(true);
+        if (val) handleQuery(val);
+      });
+    }
     ui.closeBtn.addEventListener("click", () => setOpen(false));
     ui.backdrop.addEventListener("click", (e) => {
       if (e.target === ui.backdrop) setOpen(false);

@@ -72,6 +72,67 @@
   color: #f3a688;
 }
 
+.tw-chat-launcher-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 5px 6px 5px 10px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.34);
+  transition: border-color 180ms ease;
+}
+
+.tw-chat-launcher-form:focus-within {
+  border-color: #d0582a;
+}
+
+.tw-chat-launcher-icon {
+  width: 14px;
+  height: 14px;
+  color: #f3a688;
+  flex-shrink: 0;
+}
+
+.tw-chat-launcher-input {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  cursor: text;
+}
+
+.tw-chat-launcher-input::placeholder {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.tw-chat-launcher-badge {
+  padding: 4px 10px;
+  border: 0;
+  background: #d0582a;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tw-chat-launcher-badge:hover,
+.tw-chat-launcher-badge:focus-visible {
+  background: #e06535;
+  outline: none;
+}
+
 .tw-chat-launcher:hover,
 .tw-chat-launcher:focus-visible {
   border-color: #d0582a;
@@ -826,16 +887,16 @@
 /* Mobile & tablet (< 960px): unscaled bottom dock & full-size readable modals */
 @media (max-width: 959px) {
   .tw-chat-root {
-    position: fixed;
+    position: absolute;
     left: 12px;
     right: 12px;
-    top: auto;
-    bottom: max(12px, env(safe-area-inset-bottom));
+    top: calc(840px * var(--tw-stage-scale, 1));
+    bottom: auto;
     transform: none;
     width: auto;
     max-width: none;
     gap: 8px;
-    padding-bottom: 0;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
 
   .tw-chat-launcher {
