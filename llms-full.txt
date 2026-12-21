@@ -136,6 +136,15 @@ Yes. When conventional approaches don't fit, we design low-carbon and climate-re
 
 ---
 
+### What do the terms in Alternate mean? _(Alternate)_
+Source: https://www.testingwaters.net/knowledge/questions/alternate.md
+
+In Testing Waters' Alternate discipline (Question, Quest, Quality):
+
+- **Quest:** A journey towards a goal.
+
+---
+
 ### Can you help design and build a new house on a plot of land? _(Architecture)_
 Source: https://www.testingwaters.net/knowledge/questions/architecture.md
 
@@ -145,6 +154,21 @@ Yes. We handle end-to-end architectural design for new homes and buildings:
 - Concept massing, floor plans, and 3D BIM models
 - Permit, tender, and Good for Construction (GFC) drawing sets
 - Consultant and site coordination through completion
+
+---
+
+### What do the terms in Architecture mean? _(Architecture)_
+Source: https://www.testingwaters.net/knowledge/questions/architecture.md
+
+In Testing Waters' Architecture discipline ("The physical manifestation of disembodied passion and aspiration" — Conceptualize, Realize, Materialize):
+
+- **Manifestation:** One of the forms in which something is revealed.
+- **Disembodied:** Lacking in substance or any firm relation to reality.
+- **Passion:** A very strong feeling.
+- **Aspiration:** A hope or ambition.
+- **Concept:** An idea of something formed by mentally combining all its characteristics or particulars.
+- **Realize:** To bring vividly to the mind.
+- **Materialize:** To come into perceptible existence.
 
 ---
 
@@ -159,6 +183,17 @@ Yes. Beyond full buildings and interiors, our Design practice tackles custom tec
 
 ---
 
+### What do the terms in Design mean? _(Design)_
+Source: https://www.testingwaters.net/knowledge/questions/design.md
+
+In Testing Waters' Design discipline ("Design is nothing by, of or for anyone. Design is everything by, of and for everyone."):
+
+- **By:** Who does something or what causes something.
+- **Of:** Who or what has a particular feature, aspect or quality.
+- **For:** Intended to help or benefit someone or something.
+
+---
+
 ### Do you offer Revit, Dynamo, or BIM automation services? _(Digital)_
 Source: https://www.testingwaters.net/knowledge/questions/digital.md
 
@@ -170,6 +205,18 @@ Yes. We provide computational design and BIM automation for complex projects and
 
 ---
 
+### What do the terms in Digital mean? _(Digital)_
+Source: https://www.testingwaters.net/knowledge/questions/digital.md
+
+In Testing Waters' Digital discipline (Compilation, Rationalization, Generation):
+
+- **Datum:** A single piece of information.
+- **Compilation:** To put together.
+- **Rationalization:** Systematic organization; the act of organizing something according to a system or a rationale.
+- **Generation:** The formation of a line or geometric figure by the movement of a point or line.
+
+---
+
 ### Do you take on early-stage concepts, prototypes, or design competitions? _(Ideas)_
 Source: https://www.testingwaters.net/knowledge/questions/ideas.md
 
@@ -178,6 +225,19 @@ Yes. Our Ideas studio focuses on early-stage design research, competitions, and 
 - Design charrettes and early feasibility/concept studies
 - Experimental spatial typologies and prototypes
 - Competition entries and pitch visualization
+
+---
+
+### What do the terms in Ideas mean? _(Ideas)_
+Source: https://www.testingwaters.net/knowledge/questions/ideas.md
+
+In Testing Waters' Ideas discipline (Carte blanche, Modus operandi, Avant garde):
+
+- **Protein:** The building blocks of life.
+- **Innovation:** The application of new requirements, inarticulate needs or existing market needs.
+- **Carte blanche:** Unrestricted power to act at one's own discretion.
+- **Modus operandi:** Procedure, method of operating.
+- **Avant garde:** Unorthodox or daring; radical.
 
 ---
 
@@ -193,6 +253,17 @@ Yes. Our interiors work treats spatial proportion, natural and artificial light,
 
 ---
 
+### What do the terms in Interiors mean? _(Interiors)_
+Source: https://www.testingwaters.net/knowledge/questions/interiors.md
+
+In Testing Waters' Interiors discipline (Establish, Embellish, Furnish):
+
+- **Establish:** Use as a basis for.
+- **Embellish:** To improve or beautify by adding detail or ornament.
+- **Furnish:** To equip with what is necessary.
+
+---
+
 ### Do you handle master planning and landscape design? _(Landscape)_
 Source: https://www.testingwaters.net/knowledge/questions/landscape.md
 
@@ -201,6 +272,17 @@ Yes. We integrate site planning, topography, water, and planting into one cohesi
 - Site analysis, phasing, and circulation planning
 - Terrain grading and stormwater management
 - Courtyards, terraces, campus grounds, and native planting
+
+---
+
+### What do the terms in Landscape mean? _(Landscape)_
+Source: https://www.testingwaters.net/knowledge/questions/landscape.md
+
+In Testing Waters' Landscape discipline (Prominence, Prescience, Patience):
+
+- **Gestaltism:** The principle maintains that the human eye sees objects in their entirety before perceiving their individual parts, suggesting the whole is greater than the sum of its parts. *Gestalt* is a German word for form or shape, used in English to refer to a concept of 'wholeness'.
+- **Prominence:** The height of the peak's summit above the lowest contour line encircling it and no higher summit.
+- **Prescience:** Anticipation of the course of events.
 
 ---
 
@@ -227,6 +309,17 @@ Yes. A pre-purchase feasibility check helps you avoid costly surprises before co
 
 ---
 
+### What do the terms in Planning mean? _(Planning)_
+Source: https://www.testingwaters.net/knowledge/questions/planning.md
+
+In Testing Waters' Planning discipline:
+
+- **Optimum:** The greatest degree or best result obtained or obtainable under specific conditions.
+- **Potential:** A latent excellence or ability that may or may not be developed.
+- **Facilitation:** To make easier or less difficult.
+
+---
+
 ### Do you renovate or remodel existing homes and buildings? _(Revitalization)_
 Source: https://www.testingwaters.net/knowledge/questions/revitalization.md
 
@@ -236,6 +329,20 @@ Yes. We specialize in adaptive reuse and structural transformation—giving exis
 - Layout reconfiguration, natural light improvements, and facade upgrades
 - Structural and MEP retrofit coordination
 - Phased renovations for occupied homes or offices
+
+---
+
+### What do the terms in Revitalization mean? _(Revitalization)_
+Source: https://www.testingwaters.net/knowledge/questions/revitalization.md
+
+In Testing Waters' Revitalization discipline (Empathize, Customize, Realize):
+
+- **Lateral thinking:** Solving problems through a creative approach, using reasoning that is not immediately obvious and involving ideas that may not be obtainable by using only traditional step-by-step logic.
+- **Renovation:** Also called remodeling — the process of improving a structure.
+- **Revitalization:** To give new life to.
+- **Empathize:** To understand another's perspective.
+- **Customize:** To make or alter to individual or personal specifications.
+- **Realize:** To make real or concrete.
 
 ---
 
@@ -387,6 +494,18 @@ The point is not to be different for the sake of being different, but to remain 
 Source: https://www.testingwaters.net/knowledge/questions/studio.md
 
 Browse Testing Waters' projects by discipline or explore individual project galleries. Projects can also be searched by name, client, location, typology, material or other relevant attributes. If a visitor is interested in a particular project or aspect of the work, they can ask about it directly. Examples of searchable terms include CSEB, Bhopal and Secunderabad.
+
+---
+
+### Why (not) Testing Waters?
+Source: https://www.testingwaters.net/knowledge/questions/studio.md
+
+We're not the right fit for every project or client, and we'd rather be upfront about that:
+
+- **If you want a quick, template-driven turnaround:** We don't follow predetermined checklists or accepted templates, and engagements typically span at least a year from start to completion.
+- **If fee is your primary filter:** We're not inexpensive, and we don't pretend to be.
+- **If you want a turnkey contractor:** We don't act as the contractor or take on construction execution — though we do expect design decisions and site deviations not to be made without our knowledge and consent.
+- **If you prefer hands-off or purely conventional solutions:** We question assumptions, explore alternatives, and look for considered reasons behind every decision.
 
 ## Research, Computation & External Publications
 
