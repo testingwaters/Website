@@ -168,110 +168,713 @@ Bengaluru Streets for People Challenge (February 2021).
 
 ---
 
-# Computational Patterns — Testing Waters Scrapbook
+# Area Graph (Scrapbook)
 Discipline: Digital, Ideas
-Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, area graph, array along curve, fibbonacci and factorial, gyroid, hexagonal pattern from image, hexagonal grid, koch star, mandelbrot set, pattern, pattern, pattern, phyllotaxis, random strip widths, skewed surface, staggered checkerboard, triangle subdivision, vector field, voronoi, waves, weave
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, area graph
 
-Studies and scripts from the Testing Waters Scrapbook (Patterns section): https://gitbook.testingwaters.in/patterns
+Subdivide a Rectangle proportionately based on a list of numbers.
 
-- **Area Graph** — Subdivide a Rectangle proportionately based on a list of numbers: https://gitbook.testingwaters.in/patterns/area-graph
-- **Array along Curve**: https://gitbook.testingwaters.in/patterns/array-along-curve
-- **Fibbonacci and Factorial** — Recursive functions in Design Script: https://gitbook.testingwaters.in/patterns/fibbonacci
-- **Gyroid**: https://gitbook.testingwaters.in/patterns/gyroid
-- **Hexagonal Pattern From Image** — Scaled triangles corresponding to pixel brightness within each hexagon that makes up a hexagonal grid stretching across the extents of an image: https://gitbook.testingwaters.in/patterns/hexagonal-pattern-from-image
-- **Hexagonal Grid**: https://gitbook.testingwaters.in/patterns/hexagonal-surface-panels
-- **Koch Star** — Pattern based on Koch curve: https://gitbook.testingwaters.in/patterns/koch-star
-- **Mandelbrot Set**: https://gitbook.testingwaters.in/patterns/mandelbrot-set
-- **Pattern**: https://gitbook.testingwaters.in/patterns/pattern
-- **Pattern**: https://gitbook.testingwaters.in/patterns/pattern-3
-- **Pattern**: https://gitbook.testingwaters.in/patterns/pattern-2
-- **Phyllotaxis**: https://gitbook.testingwaters.in/patterns/phyllotaxis
-- **Random Strip Widths**: https://gitbook.testingwaters.in/patterns/random-strip-widths
-- **Skewed Surface** — Pattern: https://gitbook.testingwaters.in/patterns/skewed-surface
-- **Staggered Checkerboard** — Pattern of Small and Large Squares: https://gitbook.testingwaters.in/patterns/pattern-1
-- **Triangle subdivision**: https://gitbook.testingwaters.in/patterns/triangle-subdivision
-- **Vector Field**: https://gitbook.testingwaters.in/patterns/vector-field
-- **Voronoi** — Density dependent on image brightness: https://gitbook.testingwaters.in/patterns/voronoi
-- **Waves**: https://gitbook.testingwaters.in/patterns/waves
-- **Weave** — Image based weave pattern: https://gitbook.testingwaters.in/patterns/weave
+- **Source:** https://gitbook.testingwaters.in/patterns/area-graph
 
 ---
 
-# Computational Geometry — Testing Waters Scrapbook
+# Array along Curve (Scrapbook)
 Discipline: Digital, Ideas
-Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, boundary curve, bridging parallel curves, british museum great court, catenary, delete adjacent, geodesic sphere, group branching curves, group circles, group curves, k mean, nurbs surface irregular, overlapping petals, pair nearest, parametric shapes, platonic solids, polyline to polyarc, roman surface, sagrada familia schools roof, sine curve, sine ribbon, spherical transformations, split rectangle, tangential circle through point, travelling salesman problem, unaligned bounding box
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, array along curve
 
-Studies and scripts from the Testing Waters Scrapbook (Geometry section): https://gitbook.testingwaters.in/geometry-1
+Patterns study documented in Testing Waters Scrapbook.
 
-- **Boundary Curve** — Closed curve connecting random points: https://gitbook.testingwaters.in/geometry-1/boundary-curve
-- **Bridging parallel curves** — Orthogonal Spacing of beams along Parallel two Curves: https://gitbook.testingwaters.in/geometry-1/orthogonal-spacing
-- **British Museum Great Court** — Roof Surface Geometry: https://gitbook.testingwaters.in/geometry-1/british-museum-great-court-roof
-- **Catenary**: https://gitbook.testingwaters.in/geometry-1/catenary
-- **Delete Adjacent**: https://gitbook.testingwaters.in/geometry-1/delete-adjacent
-- **Geodesic Sphere** — Geodesic Sphere based on an Icosahedron: https://gitbook.testingwaters.in/geometry-1/geodesic-sphere
-- **Group Branching Curves** — Triangular loops from branching curves: https://gitbook.testingwaters.in/geometry-1/group-branching-curves
-- **Group Circles**: https://gitbook.testingwaters.in/geometry-1/group-circles
-- **Group curves** — Design script definition that groups a list of shuffled curves into loops…: https://gitbook.testingwaters.in/geometry-1/group-curves
-- **K Mean** — K-Means is one of the most popular "clustering" algorithms: https://gitbook.testingwaters.in/geometry-1/k-mean
-- **Nurbs Surface Irregular** — Non Rectangular footprint: https://gitbook.testingwaters.in/geometry-1/nurbs-surface-irregular
-- **Overlapping Petals**: https://gitbook.testingwaters.in/geometry-1/overlapping-petals
-- **Pair Nearest** — Pair nearest while avoiding reverse pairing (unique pairs): https://gitbook.testingwaters.in/geometry-1/pair-nearest
-- **Parametric Shapes** — Geometry defined by equations: https://gitbook.testingwaters.in/geometry-1/hyperbolic-paraboloid
-- **Platonic Solids** — Regular Polyhedron: https://gitbook.testingwaters.in/geometry-1/platonic-solids
-- **Polyline to PolyArc** — Convert a series of lines to a series of tangential arcs: https://gitbook.testingwaters.in/geometry-1/polyline-to-polyarc
-- **Roman Surface** — Steiner Surface: https://gitbook.testingwaters.in/geometry-1/roman-surface
-- **Sagrada Familia Schools Roof** — Begin with a basic sine wave and incrementally alter lists of points to alter positions and profiles utilizing replication guides in Design Script (ver. 3.1): https://gitbook.testingwaters.in/geometry-1/sagrada-familia-schools-roof
-- **Sine Curve** — Sine Curve from equations: https://gitbook.testingwaters.in/geometry-1/sine-curve
-- **Sine Ribbon** — Create a form using an equation to modify the form of a sine wave: https://gitbook.testingwaters.in/geometry-1/sine-ribbon
-- **Spherical Transformations** — Transforming with equations: https://gitbook.testingwaters.in/geometry-1/spherical-transformations
-- **Split Rectangle** — Split rectangle by specifying number of divisions, minimum and maximum area: https://gitbook.testingwaters.in/geometry-1/split-rectangle
-- **Tangential Circle through Point** — Circle passing through a point and tangential to two curves: https://gitbook.testingwaters.in/geometry-1/tangential-circle-through-point
-- **Travelling Salesman Problem** — Connecting a list of points without self intersections: https://gitbook.testingwaters.in/geometry-1/travelling-salesman-problem
-- **Unaligned Bounding Box**: https://gitbook.testingwaters.in/geometry-1/unaligned-bounding-box
+- **Source:** https://gitbook.testingwaters.in/patterns/array-along-curve
 
 ---
 
-# Computational Lists — Testing Waters Scrapbook
+# Fibbonacci and Factorial (Scrapbook)
 Discipline: Digital, Ideas
-Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, alter by boolean sequence, color by distance, consecutive points, distancing, divide equally, geometry from image, image based point density, isovists, reduce color palette, replace consecutive, replace multiple, replace recurring, shadow area, shortest path, solar analysis, topography analysis
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, fibbonacci and factorial
 
-Studies and scripts from the Testing Waters Scrapbook (Lists section): https://gitbook.testingwaters.in/lists
+Recursive functions in Design Script.
 
-- **Alter by Boolean Sequence** — Chop list at indices where there is a change in value: https://gitbook.testingwaters.in/lists/chop-by-boolean-sequence
-- **Color by distance**: https://gitbook.testingwaters.in/lists/color-by-distance
-- **Consecutive Points** — Closest subsequent point in sequence: https://gitbook.testingwaters.in/lists/consecutive-points
-- **Distancing** — Occupying seats while maintaining minimum separation distance: https://gitbook.testingwaters.in/lists/distancing
-- **Divide Equally** — Sort a list of random numbers into three lists of similar sum: https://gitbook.testingwaters.in/lists/divide-equally
-- **Geometry from Image**: https://gitbook.testingwaters.in/lists/geometry-from-image
-- **Image based Point Density** — Higher concentration at darker colors: https://gitbook.testingwaters.in/lists/image-based-point-density
-- **Isovists**: https://gitbook.testingwaters.in/lists/isovists
-- **Reduce Color Palette**: https://gitbook.testingwaters.in/lists/reduce-color-palette
-- **Replace Consecutive**: https://gitbook.testingwaters.in/lists/replace-consecutive
-- **Replace Multiple** — Replace at a number of indices, a corresponding number of items: https://gitbook.testingwaters.in/lists/replace-multiple
-- **Replace Recurring** — Replace recurring item with count: https://gitbook.testingwaters.in/lists/replace-recurring
-- **Shadow Area**: https://gitbook.testingwaters.in/lists/shadow-area
-- **Shortest Path** — Shortest path from one point to another: https://gitbook.testingwaters.in/lists/shortest-path
-- **Solar Analysis**: https://gitbook.testingwaters.in/lists/solar-analysis
-- **Topography Analysis**: https://gitbook.testingwaters.in/lists/topography-analysis
+- **Source:** https://gitbook.testingwaters.in/patterns/fibbonacci
 
 ---
 
-# Computational Motion — Testing Waters Scrapbook
+# Gyroid (Scrapbook)
 Discipline: Digital, Ideas
-Tags: scrapbook, gitbook, designscript, dynamo, computational design, motion, adjacency, animate sphere, cellular automation, cloth, hypotrochoid, manakin, rolling spiral, tan curve, trammel of archemedes, image to integer
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, gyroid
 
-Studies and scripts from the Testing Waters Scrapbook (Motion section): https://gitbook.testingwaters.in/motion
+Patterns study documented in Testing Waters Scrapbook.
 
-- **Adjacency** — Space Adjacency: https://gitbook.testingwaters.in/motion/adjacency
-- **Animate Sphere** — Periodic Run: https://gitbook.testingwaters.in/motion/animate-sphere
-- **Cellular Automation** — Conway's Game of Life: https://gitbook.testingwaters.in/motion/cellular-automation
-- **Cloth** — Approximation of cloth draped over a surface: https://gitbook.testingwaters.in/motion/cloth
-- **Hypotrochoid**: https://gitbook.testingwaters.in/motion/hypotrochoid
-- **Manakin** — Human Stick Figure: https://gitbook.testingwaters.in/motion/manakin
-- **Rolling Spiral** — Sin and Cos: https://gitbook.testingwaters.in/motion/rolling-spiral
-- **Tan Curve** — Ascending Tan Curve: https://gitbook.testingwaters.in/motion/tan-curve-rising
-- **Trammel of Archemedes**: https://gitbook.testingwaters.in/motion/trammel-of-archemedes
-- **Image to Integer** — Basic Machine Learning in F# and Dynamo: https://gitbook.testingwaters.in/motion/image-to-integer
+- **Source:** https://gitbook.testingwaters.in/patterns/gyroid
+
+---
+
+# Hexagonal Pattern From Image (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, hexagonal pattern from image
+
+Scaled triangles corresponding to pixel brightness within each hexagon that makes up a hexagonal grid stretching across the extents of an image.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/hexagonal-pattern-from-image
+
+---
+
+# Hexagonal Grid (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, hexagonal grid
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/hexagonal-surface-panels
+
+---
+
+# Koch Star (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, koch star
+
+Pattern based on Koch curve.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/koch-star
+
+---
+
+# Mandelbrot Set (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, mandelbrot set
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/mandelbrot-set
+
+---
+
+# Pattern (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, pattern
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/pattern
+
+---
+
+# Pattern (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, pattern
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/pattern-3
+
+---
+
+# Pattern (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, pattern
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/pattern-2
+
+---
+
+# Phyllotaxis (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, phyllotaxis
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/phyllotaxis
+
+---
+
+# Random Strip Widths (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, random strip widths
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/random-strip-widths
+
+---
+
+# Skewed Surface (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, skewed surface
+
+Pattern.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/skewed-surface
+
+---
+
+# Staggered Checkerboard (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, staggered checkerboard
+
+Pattern of Small and Large Squares.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/pattern-1
+
+---
+
+# Triangle subdivision (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, triangle subdivision
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/triangle-subdivision
+
+---
+
+# Vector Field (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, vector field
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/vector-field
+
+---
+
+# Voronoi (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, voronoi
+
+Density dependent on image brightness.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/voronoi
+
+---
+
+# Waves (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, waves
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/waves
+
+---
+
+# Weave (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, patterns, weave
+
+Image based weave pattern.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/weave
+
+---
+
+# Boundary Curve (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, boundary curve
+
+Closed curve connecting random points.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/boundary-curve
+
+---
+
+# Bridging parallel curves (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, bridging parallel curves
+
+Orthogonal Spacing of beams along Parallel two Curves.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/orthogonal-spacing
+
+---
+
+# British Museum Great Court (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, british museum great court
+
+Roof Surface Geometry.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/british-museum-great-court-roof
+
+---
+
+# Catenary (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, catenary
+
+Geometry study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/catenary
+
+---
+
+# Delete Adjacent (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, delete adjacent
+
+Geometry study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/delete-adjacent
+
+---
+
+# Geodesic Sphere (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, geodesic sphere
+
+Geodesic Sphere based on an Icosahedron.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/geodesic-sphere
+
+---
+
+# Group Branching Curves (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, group branching curves
+
+Triangular loops from branching curves.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/group-branching-curves
+
+---
+
+# Group Circles (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, group circles
+
+Geometry study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/group-circles
+
+---
+
+# Group curves (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, group curves
+
+Design script definition that groups a list of shuffled curves into loops….
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/group-curves
+
+---
+
+# K Mean (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, k mean
+
+K-Means is one of the most popular "clustering" algorithms.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/k-mean
+
+---
+
+# Nurbs Surface Irregular (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, nurbs surface irregular
+
+Non Rectangular footprint.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/nurbs-surface-irregular
+
+---
+
+# Overlapping Petals (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, overlapping petals
+
+Geometry study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/overlapping-petals
+
+---
+
+# Pair Nearest (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, pair nearest
+
+Pair nearest while avoiding reverse pairing (unique pairs).
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/pair-nearest
+
+---
+
+# Parametric Shapes (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, parametric shapes
+
+Geometry defined by equations.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/hyperbolic-paraboloid
+
+---
+
+# Platonic Solids (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, platonic solids
+
+Regular Polyhedron.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/platonic-solids
+
+---
+
+# Polyline to PolyArc (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, polyline to polyarc
+
+Convert a series of lines to a series of tangential arcs.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/polyline-to-polyarc
+
+---
+
+# Roman Surface (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, roman surface
+
+Steiner Surface.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/roman-surface
+
+---
+
+# Sagrada Familia Schools Roof (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, sagrada familia schools roof
+
+Begin with a basic sine wave and incrementally alter lists of points to alter positions and profiles utilizing replication guides in Design Script (ver. 3.1).
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/sagrada-familia-schools-roof
+
+---
+
+# Sine Curve (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, sine curve
+
+Sine Curve from equations.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/sine-curve
+
+---
+
+# Sine Ribbon (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, sine ribbon
+
+Create a form using an equation to modify the form of a sine wave.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/sine-ribbon
+
+---
+
+# Spherical Transformations (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, spherical transformations
+
+Transforming with equations.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/spherical-transformations
+
+---
+
+# Split Rectangle (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, split rectangle
+
+Split rectangle by specifying number of divisions, minimum and maximum area.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/split-rectangle
+
+---
+
+# Tangential Circle through Point (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, tangential circle through point
+
+Circle passing through a point and tangential to two curves.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/tangential-circle-through-point
+
+---
+
+# Travelling Salesman Problem (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, travelling salesman problem
+
+Connecting a list of points without self intersections.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/travelling-salesman-problem
+
+---
+
+# Unaligned Bounding Box (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, geometry, unaligned bounding box
+
+Geometry study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/unaligned-bounding-box
+
+---
+
+# Alter by Boolean Sequence (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, alter by boolean sequence
+
+Chop list at indices where there is a change in value.
+
+- **Source:** https://gitbook.testingwaters.in/lists/chop-by-boolean-sequence
+
+---
+
+# Color by distance (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, color by distance
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/color-by-distance
+
+---
+
+# Consecutive Points (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, consecutive points
+
+Closest subsequent point in sequence.
+
+- **Source:** https://gitbook.testingwaters.in/lists/consecutive-points
+
+---
+
+# Distancing (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, distancing
+
+Occupying seats while maintaining minimum separation distance.
+
+- **Source:** https://gitbook.testingwaters.in/lists/distancing
+
+---
+
+# Divide Equally (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, divide equally
+
+Sort a list of random numbers into three lists of similar sum.
+
+- **Source:** https://gitbook.testingwaters.in/lists/divide-equally
+
+---
+
+# Geometry from Image (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, geometry from image
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/geometry-from-image
+
+---
+
+# Image based Point Density (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, image based point density
+
+Higher concentration at darker colors.
+
+- **Source:** https://gitbook.testingwaters.in/lists/image-based-point-density
+
+---
+
+# Isovists (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, isovists
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/isovists
+
+---
+
+# Reduce Color Palette (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, reduce color palette
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/reduce-color-palette
+
+---
+
+# Replace Consecutive (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, replace consecutive
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/replace-consecutive
+
+---
+
+# Replace Multiple (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, replace multiple
+
+Replace at a number of indices, a corresponding number of items.
+
+- **Source:** https://gitbook.testingwaters.in/lists/replace-multiple
+
+---
+
+# Replace Recurring (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, replace recurring
+
+Replace recurring item with count.
+
+- **Source:** https://gitbook.testingwaters.in/lists/replace-recurring
+
+---
+
+# Shadow Area (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, shadow area
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/shadow-area
+
+---
+
+# Shortest Path (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, shortest path
+
+Shortest path from one point to another.
+
+- **Source:** https://gitbook.testingwaters.in/lists/shortest-path
+
+---
+
+# Solar Analysis (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, solar analysis
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/solar-analysis
+
+---
+
+# Topography Analysis (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, lists, topography analysis
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/topography-analysis
+
+---
+
+# Adjacency (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, motion, adjacency
+
+Space Adjacency.
+
+- **Source:** https://gitbook.testingwaters.in/motion/adjacency
+
+---
+
+# Animate Sphere (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, motion, animate sphere
+
+Periodic Run.
+
+- **Source:** https://gitbook.testingwaters.in/motion/animate-sphere
+
+---
+
+# Cellular Automation (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, motion, cellular automation
+
+Conway's Game of Life.
+
+- **Source:** https://gitbook.testingwaters.in/motion/cellular-automation
+
+---
+
+# Cloth (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, motion, cloth
+
+Approximation of cloth draped over a surface.
+
+- **Source:** https://gitbook.testingwaters.in/motion/cloth
+
+---
+
+# Hypotrochoid (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, motion, hypotrochoid
+
+Motion study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/motion/hypotrochoid
+
+---
+
+# Manakin (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, motion, manakin
+
+Human Stick Figure.
+
+- **Source:** https://gitbook.testingwaters.in/motion/manakin
+
+---
+
+# Rolling Spiral (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, motion, rolling spiral
+
+Sin and Cos.
+
+- **Source:** https://gitbook.testingwaters.in/motion/rolling-spiral
+
+---
+
+# Tan Curve (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, motion, tan curve
+
+Ascending Tan Curve.
+
+- **Source:** https://gitbook.testingwaters.in/motion/tan-curve-rising
+
+---
+
+# Trammel of Archemedes (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, motion, trammel of archemedes
+
+Motion study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/motion/trammel-of-archemedes
+
+---
+
+# Image to Integer (Scrapbook)
+Discipline: Digital, Ideas
+Tags: scrapbook, gitbook, designscript, dynamo, computational design, motion, image to integer
+
+Basic Machine Learning in F# and Dynamo.
+
+- **Source:** https://gitbook.testingwaters.in/motion/image-to-integer
 
 ---
 

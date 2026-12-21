@@ -1045,106 +1045,642 @@ Bengaluru Streets for People Challenge (February 2021).
 
 ---
 
-### Computational Patterns — Testing Waters Scrapbook _(Digital, Ideas)_
+### Area Graph (Scrapbook) _(Digital, Ideas)_
 Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
-Studies and scripts from the Testing Waters Scrapbook (Patterns section): https://gitbook.testingwaters.in/patterns
+Subdivide a Rectangle proportionately based on a list of numbers.
 
-- **Area Graph** — Subdivide a Rectangle proportionately based on a list of numbers: https://gitbook.testingwaters.in/patterns/area-graph
-- **Array along Curve**: https://gitbook.testingwaters.in/patterns/array-along-curve
-- **Fibbonacci and Factorial** — Recursive functions in Design Script: https://gitbook.testingwaters.in/patterns/fibbonacci
-- **Gyroid**: https://gitbook.testingwaters.in/patterns/gyroid
-- **Hexagonal Pattern From Image** — Scaled triangles corresponding to pixel brightness within each hexagon that makes up a hexagonal grid stretching across the extents of an image: https://gitbook.testingwaters.in/patterns/hexagonal-pattern-from-image
-- **Hexagonal Grid**: https://gitbook.testingwaters.in/patterns/hexagonal-surface-panels
-- **Koch Star** — Pattern based on Koch curve: https://gitbook.testingwaters.in/patterns/koch-star
-- **Mandelbrot Set**: https://gitbook.testingwaters.in/patterns/mandelbrot-set
-- **Pattern**: https://gitbook.testingwaters.in/patterns/pattern
-- **Pattern**: https://gitbook.testingwaters.in/patterns/pattern-3
-- **Pattern**: https://gitbook.testingwaters.in/patterns/pattern-2
-- **Phyllotaxis**: https://gitbook.testingwaters.in/patterns/phyllotaxis
-- **Random Strip Widths**: https://gitbook.testingwaters.in/patterns/random-strip-widths
-- **Skewed Surface** — Pattern: https://gitbook.testingwaters.in/patterns/skewed-surface
-- **Staggered Checkerboard** — Pattern of Small and Large Squares: https://gitbook.testingwaters.in/patterns/pattern-1
-- **Triangle subdivision**: https://gitbook.testingwaters.in/patterns/triangle-subdivision
-- **Vector Field**: https://gitbook.testingwaters.in/patterns/vector-field
-- **Voronoi** — Density dependent on image brightness: https://gitbook.testingwaters.in/patterns/voronoi
-- **Waves**: https://gitbook.testingwaters.in/patterns/waves
-- **Weave** — Image based weave pattern: https://gitbook.testingwaters.in/patterns/weave
+- **Source:** https://gitbook.testingwaters.in/patterns/area-graph
 
 ---
 
-### Computational Geometry — Testing Waters Scrapbook _(Digital, Ideas)_
+### Array along Curve (Scrapbook) _(Digital, Ideas)_
 Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
-Studies and scripts from the Testing Waters Scrapbook (Geometry section): https://gitbook.testingwaters.in/geometry-1
+Patterns study documented in Testing Waters Scrapbook.
 
-- **Boundary Curve** — Closed curve connecting random points: https://gitbook.testingwaters.in/geometry-1/boundary-curve
-- **Bridging parallel curves** — Orthogonal Spacing of beams along Parallel two Curves: https://gitbook.testingwaters.in/geometry-1/orthogonal-spacing
-- **British Museum Great Court** — Roof Surface Geometry: https://gitbook.testingwaters.in/geometry-1/british-museum-great-court-roof
-- **Catenary**: https://gitbook.testingwaters.in/geometry-1/catenary
-- **Delete Adjacent**: https://gitbook.testingwaters.in/geometry-1/delete-adjacent
-- **Geodesic Sphere** — Geodesic Sphere based on an Icosahedron: https://gitbook.testingwaters.in/geometry-1/geodesic-sphere
-- **Group Branching Curves** — Triangular loops from branching curves: https://gitbook.testingwaters.in/geometry-1/group-branching-curves
-- **Group Circles**: https://gitbook.testingwaters.in/geometry-1/group-circles
-- **Group curves** — Design script definition that groups a list of shuffled curves into loops…: https://gitbook.testingwaters.in/geometry-1/group-curves
-- **K Mean** — K-Means is one of the most popular "clustering" algorithms: https://gitbook.testingwaters.in/geometry-1/k-mean
-- **Nurbs Surface Irregular** — Non Rectangular footprint: https://gitbook.testingwaters.in/geometry-1/nurbs-surface-irregular
-- **Overlapping Petals**: https://gitbook.testingwaters.in/geometry-1/overlapping-petals
-- **Pair Nearest** — Pair nearest while avoiding reverse pairing (unique pairs): https://gitbook.testingwaters.in/geometry-1/pair-nearest
-- **Parametric Shapes** — Geometry defined by equations: https://gitbook.testingwaters.in/geometry-1/hyperbolic-paraboloid
-- **Platonic Solids** — Regular Polyhedron: https://gitbook.testingwaters.in/geometry-1/platonic-solids
-- **Polyline to PolyArc** — Convert a series of lines to a series of tangential arcs: https://gitbook.testingwaters.in/geometry-1/polyline-to-polyarc
-- **Roman Surface** — Steiner Surface: https://gitbook.testingwaters.in/geometry-1/roman-surface
-- **Sagrada Familia Schools Roof** — Begin with a basic sine wave and incrementally alter lists of points to alter positions and profiles utilizing replication guides in Design Script (ver. 3.1): https://gitbook.testingwaters.in/geometry-1/sagrada-familia-schools-roof
-- **Sine Curve** — Sine Curve from equations: https://gitbook.testingwaters.in/geometry-1/sine-curve
-- **Sine Ribbon** — Create a form using an equation to modify the form of a sine wave: https://gitbook.testingwaters.in/geometry-1/sine-ribbon
-- **Spherical Transformations** — Transforming with equations: https://gitbook.testingwaters.in/geometry-1/spherical-transformations
-- **Split Rectangle** — Split rectangle by specifying number of divisions, minimum and maximum area: https://gitbook.testingwaters.in/geometry-1/split-rectangle
-- **Tangential Circle through Point** — Circle passing through a point and tangential to two curves: https://gitbook.testingwaters.in/geometry-1/tangential-circle-through-point
-- **Travelling Salesman Problem** — Connecting a list of points without self intersections: https://gitbook.testingwaters.in/geometry-1/travelling-salesman-problem
-- **Unaligned Bounding Box**: https://gitbook.testingwaters.in/geometry-1/unaligned-bounding-box
+- **Source:** https://gitbook.testingwaters.in/patterns/array-along-curve
 
 ---
 
-### Computational Lists — Testing Waters Scrapbook _(Digital, Ideas)_
+### Fibbonacci and Factorial (Scrapbook) _(Digital, Ideas)_
 Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
-Studies and scripts from the Testing Waters Scrapbook (Lists section): https://gitbook.testingwaters.in/lists
+Recursive functions in Design Script.
 
-- **Alter by Boolean Sequence** — Chop list at indices where there is a change in value: https://gitbook.testingwaters.in/lists/chop-by-boolean-sequence
-- **Color by distance**: https://gitbook.testingwaters.in/lists/color-by-distance
-- **Consecutive Points** — Closest subsequent point in sequence: https://gitbook.testingwaters.in/lists/consecutive-points
-- **Distancing** — Occupying seats while maintaining minimum separation distance: https://gitbook.testingwaters.in/lists/distancing
-- **Divide Equally** — Sort a list of random numbers into three lists of similar sum: https://gitbook.testingwaters.in/lists/divide-equally
-- **Geometry from Image**: https://gitbook.testingwaters.in/lists/geometry-from-image
-- **Image based Point Density** — Higher concentration at darker colors: https://gitbook.testingwaters.in/lists/image-based-point-density
-- **Isovists**: https://gitbook.testingwaters.in/lists/isovists
-- **Reduce Color Palette**: https://gitbook.testingwaters.in/lists/reduce-color-palette
-- **Replace Consecutive**: https://gitbook.testingwaters.in/lists/replace-consecutive
-- **Replace Multiple** — Replace at a number of indices, a corresponding number of items: https://gitbook.testingwaters.in/lists/replace-multiple
-- **Replace Recurring** — Replace recurring item with count: https://gitbook.testingwaters.in/lists/replace-recurring
-- **Shadow Area**: https://gitbook.testingwaters.in/lists/shadow-area
-- **Shortest Path** — Shortest path from one point to another: https://gitbook.testingwaters.in/lists/shortest-path
-- **Solar Analysis**: https://gitbook.testingwaters.in/lists/solar-analysis
-- **Topography Analysis**: https://gitbook.testingwaters.in/lists/topography-analysis
+- **Source:** https://gitbook.testingwaters.in/patterns/fibbonacci
 
 ---
 
-### Computational Motion — Testing Waters Scrapbook _(Digital, Ideas)_
+### Gyroid (Scrapbook) _(Digital, Ideas)_
 Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
 
-Studies and scripts from the Testing Waters Scrapbook (Motion section): https://gitbook.testingwaters.in/motion
+Patterns study documented in Testing Waters Scrapbook.
 
-- **Adjacency** — Space Adjacency: https://gitbook.testingwaters.in/motion/adjacency
-- **Animate Sphere** — Periodic Run: https://gitbook.testingwaters.in/motion/animate-sphere
-- **Cellular Automation** — Conway's Game of Life: https://gitbook.testingwaters.in/motion/cellular-automation
-- **Cloth** — Approximation of cloth draped over a surface: https://gitbook.testingwaters.in/motion/cloth
-- **Hypotrochoid**: https://gitbook.testingwaters.in/motion/hypotrochoid
-- **Manakin** — Human Stick Figure: https://gitbook.testingwaters.in/motion/manakin
-- **Rolling Spiral** — Sin and Cos: https://gitbook.testingwaters.in/motion/rolling-spiral
-- **Tan Curve** — Ascending Tan Curve: https://gitbook.testingwaters.in/motion/tan-curve-rising
-- **Trammel of Archemedes**: https://gitbook.testingwaters.in/motion/trammel-of-archemedes
-- **Image to Integer** — Basic Machine Learning in F# and Dynamo: https://gitbook.testingwaters.in/motion/image-to-integer
+- **Source:** https://gitbook.testingwaters.in/patterns/gyroid
+
+---
+
+### Hexagonal Pattern From Image (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Scaled triangles corresponding to pixel brightness within each hexagon that makes up a hexagonal grid stretching across the extents of an image.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/hexagonal-pattern-from-image
+
+---
+
+### Hexagonal Grid (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/hexagonal-surface-panels
+
+---
+
+### Koch Star (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Pattern based on Koch curve.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/koch-star
+
+---
+
+### Mandelbrot Set (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/mandelbrot-set
+
+---
+
+### Pattern (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/pattern
+
+---
+
+### Pattern (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/pattern-3
+
+---
+
+### Pattern (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/pattern-2
+
+---
+
+### Phyllotaxis (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/phyllotaxis
+
+---
+
+### Random Strip Widths (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/random-strip-widths
+
+---
+
+### Skewed Surface (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Pattern.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/skewed-surface
+
+---
+
+### Staggered Checkerboard (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Pattern of Small and Large Squares.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/pattern-1
+
+---
+
+### Triangle subdivision (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/triangle-subdivision
+
+---
+
+### Vector Field (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/vector-field
+
+---
+
+### Voronoi (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Density dependent on image brightness.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/voronoi
+
+---
+
+### Waves (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Patterns study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/waves
+
+---
+
+### Weave (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Image based weave pattern.
+
+- **Source:** https://gitbook.testingwaters.in/patterns/weave
+
+---
+
+### Boundary Curve (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Closed curve connecting random points.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/boundary-curve
+
+---
+
+### Bridging parallel curves (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Orthogonal Spacing of beams along Parallel two Curves.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/orthogonal-spacing
+
+---
+
+### British Museum Great Court (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Roof Surface Geometry.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/british-museum-great-court-roof
+
+---
+
+### Catenary (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Geometry study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/catenary
+
+---
+
+### Delete Adjacent (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Geometry study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/delete-adjacent
+
+---
+
+### Geodesic Sphere (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Geodesic Sphere based on an Icosahedron.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/geodesic-sphere
+
+---
+
+### Group Branching Curves (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Triangular loops from branching curves.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/group-branching-curves
+
+---
+
+### Group Circles (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Geometry study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/group-circles
+
+---
+
+### Group curves (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Design script definition that groups a list of shuffled curves into loops….
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/group-curves
+
+---
+
+### K Mean (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+K-Means is one of the most popular "clustering" algorithms.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/k-mean
+
+---
+
+### Nurbs Surface Irregular (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Non Rectangular footprint.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/nurbs-surface-irregular
+
+---
+
+### Overlapping Petals (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Geometry study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/overlapping-petals
+
+---
+
+### Pair Nearest (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Pair nearest while avoiding reverse pairing (unique pairs).
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/pair-nearest
+
+---
+
+### Parametric Shapes (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Geometry defined by equations.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/hyperbolic-paraboloid
+
+---
+
+### Platonic Solids (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Regular Polyhedron.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/platonic-solids
+
+---
+
+### Polyline to PolyArc (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Convert a series of lines to a series of tangential arcs.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/polyline-to-polyarc
+
+---
+
+### Roman Surface (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Steiner Surface.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/roman-surface
+
+---
+
+### Sagrada Familia Schools Roof (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Begin with a basic sine wave and incrementally alter lists of points to alter positions and profiles utilizing replication guides in Design Script (ver. 3.1).
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/sagrada-familia-schools-roof
+
+---
+
+### Sine Curve (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Sine Curve from equations.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/sine-curve
+
+---
+
+### Sine Ribbon (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Create a form using an equation to modify the form of a sine wave.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/sine-ribbon
+
+---
+
+### Spherical Transformations (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Transforming with equations.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/spherical-transformations
+
+---
+
+### Split Rectangle (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Split rectangle by specifying number of divisions, minimum and maximum area.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/split-rectangle
+
+---
+
+### Tangential Circle through Point (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Circle passing through a point and tangential to two curves.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/tangential-circle-through-point
+
+---
+
+### Travelling Salesman Problem (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Connecting a list of points without self intersections.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/travelling-salesman-problem
+
+---
+
+### Unaligned Bounding Box (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Geometry study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/geometry-1/unaligned-bounding-box
+
+---
+
+### Alter by Boolean Sequence (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Chop list at indices where there is a change in value.
+
+- **Source:** https://gitbook.testingwaters.in/lists/chop-by-boolean-sequence
+
+---
+
+### Color by distance (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/color-by-distance
+
+---
+
+### Consecutive Points (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Closest subsequent point in sequence.
+
+- **Source:** https://gitbook.testingwaters.in/lists/consecutive-points
+
+---
+
+### Distancing (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Occupying seats while maintaining minimum separation distance.
+
+- **Source:** https://gitbook.testingwaters.in/lists/distancing
+
+---
+
+### Divide Equally (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Sort a list of random numbers into three lists of similar sum.
+
+- **Source:** https://gitbook.testingwaters.in/lists/divide-equally
+
+---
+
+### Geometry from Image (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/geometry-from-image
+
+---
+
+### Image based Point Density (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Higher concentration at darker colors.
+
+- **Source:** https://gitbook.testingwaters.in/lists/image-based-point-density
+
+---
+
+### Isovists (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/isovists
+
+---
+
+### Reduce Color Palette (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/reduce-color-palette
+
+---
+
+### Replace Consecutive (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/replace-consecutive
+
+---
+
+### Replace Multiple (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Replace at a number of indices, a corresponding number of items.
+
+- **Source:** https://gitbook.testingwaters.in/lists/replace-multiple
+
+---
+
+### Replace Recurring (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Replace recurring item with count.
+
+- **Source:** https://gitbook.testingwaters.in/lists/replace-recurring
+
+---
+
+### Shadow Area (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/shadow-area
+
+---
+
+### Shortest Path (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Shortest path from one point to another.
+
+- **Source:** https://gitbook.testingwaters.in/lists/shortest-path
+
+---
+
+### Solar Analysis (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/solar-analysis
+
+---
+
+### Topography Analysis (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Lists study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/lists/topography-analysis
+
+---
+
+### Adjacency (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Space Adjacency.
+
+- **Source:** https://gitbook.testingwaters.in/motion/adjacency
+
+---
+
+### Animate Sphere (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Periodic Run.
+
+- **Source:** https://gitbook.testingwaters.in/motion/animate-sphere
+
+---
+
+### Cellular Automation (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Conway's Game of Life.
+
+- **Source:** https://gitbook.testingwaters.in/motion/cellular-automation
+
+---
+
+### Cloth (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Approximation of cloth draped over a surface.
+
+- **Source:** https://gitbook.testingwaters.in/motion/cloth
+
+---
+
+### Hypotrochoid (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Motion study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/motion/hypotrochoid
+
+---
+
+### Manakin (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Human Stick Figure.
+
+- **Source:** https://gitbook.testingwaters.in/motion/manakin
+
+---
+
+### Rolling Spiral (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Sin and Cos.
+
+- **Source:** https://gitbook.testingwaters.in/motion/rolling-spiral
+
+---
+
+### Tan Curve (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Ascending Tan Curve.
+
+- **Source:** https://gitbook.testingwaters.in/motion/tan-curve-rising
+
+---
+
+### Trammel of Archemedes (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Motion study documented in Testing Waters Scrapbook.
+
+- **Source:** https://gitbook.testingwaters.in/motion/trammel-of-archemedes
+
+---
+
+### Image to Integer (Scrapbook) _(Digital, Ideas)_
+Source: https://www.testingwaters.net/generated/external/gitbook-gitbook-testingwaters-in.md
+
+Basic Machine Learning in F# and Dynamo.
+
+- **Source:** https://gitbook.testingwaters.in/motion/image-to-integer
 
 ---
 
