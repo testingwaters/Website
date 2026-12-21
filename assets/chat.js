@@ -984,6 +984,27 @@
         actions.appendChild(mailLink);
       }
 
+      if (entry && entry.body && typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "tw-msg-copy-btn";
+        copyBtn.textContent = "Copy";
+        copyBtn.setAttribute("aria-label", "Copy response");
+        copyBtn.addEventListener("click", () => {
+          const textToCopy = [entry.title, entry.body].filter(Boolean).join("\n\n");
+          navigator.clipboard.writeText(textToCopy).then(() => {
+            if (typeof window.twHaptic === "function") window.twHaptic(6);
+            copyBtn.textContent = "Copied";
+            copyBtn.classList.add("is-copied");
+            window.setTimeout(() => {
+              copyBtn.textContent = "Copy";
+              copyBtn.classList.remove("is-copied");
+            }, 1600);
+          }).catch(() => {});
+        });
+        actions.appendChild(copyBtn);
+      }
+
       ui.messages.appendChild(el);
       scrollToBottom();
     }
@@ -1478,6 +1499,35 @@
     ui.galleryModal.addEventListener("click", (e) => {
       if (e.target === ui.galleryModal) closeGallery();
     });
+
+    if (ui.galleryStage) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let trackSwipe = false;
+      ui.galleryStage.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) {
+          trackSwipe = false;
+          return;
+        }
+        if (e.target && e.target.closest && e.target.closest("model-viewer, .pnlm-container")) {
+          trackSwipe = false;
+          return;
+        }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        trackSwipe = true;
+      }, { passive: true });
+      ui.galleryStage.addEventListener("touchend", (e) => {
+        if (!trackSwipe || ui.galleryModal.hidden || !e.changedTouches || !e.changedTouches.length) return;
+        trackSwipe = false;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          haptic(6);
+          stepGallery(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
 
     window.addEventListener("keydown", (e) => {
       if (ui.galleryModal.hidden) return;

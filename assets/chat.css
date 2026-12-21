@@ -362,6 +362,30 @@
   font-size: 12px;
 }
 
+.tw-msg-copy-btn {
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.62);
+  font-family: inherit;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.tw-msg-copy-btn:hover,
+.tw-msg-copy-btn:focus-visible {
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+  outline: none;
+}
+
+.tw-msg-copy-btn.is-copied {
+  border-color: #d0582a;
+  color: #f3a688;
+}
+
 .tw-msg-summary {
   margin: 0 0 6px 0;
   color: #d8d8d8;

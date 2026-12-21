@@ -318,14 +318,18 @@
       if (twaLogo) twaLogo.setAttribute("title", "Back to Cover");
       setStyles(rolloverTwa, { transition: "all 0.5s linear", top: "275px" });
       if (photoCredit) photoCredit.hidden = true;
+      document.title = `${item.title || item.panelId} — Testing Waters`;
       replayStartAnimation(item._panel);
       document.dispatchEvent(new CustomEvent("tw:sectionchange", {
         detail: { panelId: item.panelId, title: item.title || item.panelId }
       }));
     }
 
+    const baseDocumentTitle = document.title || "Testing Waters — Architecture & Design Computation";
+
     function openStartScreen(options) {
       activePanelId = "TestingWaters";
+      document.title = baseDocumentTitle;
       if (!(options && options.skipHashUpdate) && window.location.hash) {
         history.pushState(null, "", window.location.pathname + window.location.search);
       }
@@ -449,10 +453,31 @@
     window.addEventListener("hashchange", () => openByHash(window.location.hash));
     window.addEventListener("popstate", () => openByHash(window.location.hash));
 
-    // Allow Escape key to return to Start Screen when viewing a discipline
+    // Keyboard navigation: Escape returns to Cover; ArrowUp/ArrowDown cycles disciplines
     window.addEventListener("keydown", (e) => {
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName)) return;
+      if (e.target && e.target.isContentEditable) return;
+      const chatBackdrop = document.getElementById("tw-chat-backdrop");
+      if (chatBackdrop && !chatBackdrop.hidden) return;
+
       if (e.key === "Escape" && activePanelId !== "TestingWaters") {
         openStartScreen();
+        return;
+      }
+
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && DISCIPLINES.length) {
+        e.preventDefault();
+        const currentIdx = DISCIPLINES.findIndex((d) => d.panelId === activePanelId);
+        let nextIdx;
+        if (currentIdx === -1) {
+          nextIdx = e.key === "ArrowDown" ? 0 : DISCIPLINES.length - 1;
+        } else {
+          nextIdx = e.key === "ArrowDown"
+            ? (currentIdx + 1) % DISCIPLINES.length
+            : (currentIdx - 1 + DISCIPLINES.length) % DISCIPLINES.length;
+        }
+        triggerHaptic(6);
+        openDiscipline(DISCIPLINES[nextIdx]);
       }
     });
   }
