@@ -516,6 +516,7 @@
       launcher: root.querySelector("#tw-chat-launcher"),
       launcherForm: root.querySelector("#tw-chat-launcher-form"),
       launcherInput: root.querySelector("#tw-chat-launcher-input"),
+      launcherBadge: root.querySelector(".tw-chat-launcher-badge"),
       launcherLang: root.querySelector("#tw-chat-launcher-lang"),
       launcherMic: root.querySelector("#tw-chat-launcher-mic"),
       launcherPrompts: root.querySelector("#tw-chat-launcher-prompts"),
@@ -1499,6 +1500,7 @@
     const ASK_I18N = {
       en: {
         name: "English", speechLang: "en-IN", modalTitle: "Testing Waters Guide", send: "Ask",
+        launcherPlaceholder: "Ask us about our work, process, fees, etc.",
         modalPlaceholder: "Describe your project or question...", contactNote: "Ask below or contact directly",
         privacy: "Unanswered questions may be noted anonymously to improve this guide.", thinking: "Thinking…",
         welcomeTitle: "Testing Waters — Studio Guide",
@@ -1712,6 +1714,8 @@
       const dir = key === "ar" ? "rtl" : "ltr";
       if (ui.panel) ui.panel.setAttribute("dir", dir);
       if (ui.modalTitle) ui.modalTitle.textContent = loc.modalTitle;
+      if (ui.launcherInput) ui.launcherInput.placeholder = loc.launcherPlaceholder || loc.modalPlaceholder;
+      if (ui.launcherBadge) ui.launcherBadge.textContent = `${loc.send} \u2192`;
       if (ui.input) ui.input.placeholder = loc.modalPlaceholder;
       if (ui.sendBtn) ui.sendBtn.textContent = loc.send;
       if (ui.contactNote) ui.contactNote.textContent = loc.contactNote;
