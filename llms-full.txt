@@ -1425,8 +1425,7 @@ The Spatial Canvas
 When you click the **hyWEAVE** button in either the **Program** or **Boundary** panel, the engine calculates the deterministic geometry of your space tree and automatically navigates here to render the generated floorplan.
 
 * **Level Breadcrumbs & Terminal Height Bar:** Positioned at the top of the panel, this unified bar lets you switch between building levels (`L#`), nested sub-programs (`N#`), and adjust the terminal level's extrusion height across all visualization panels.
-* **Alternate Configurations Slider:** Positioned directly below the level bar, this scrubber allows you to cycle through the canonical sequence operators (e.g., `VRCCNE`, `HRCWWW`) to immediately evaluate alternative spatial topologies without modifying the program. When **Courts** is `Off`, upper levels can be varied independently within the base level's Vertical/Horizontal category (`12` operators); when **Courts** is `Auto`, levels remain sequence-aligned.
-* **Th
+* **Alternate Configurations Slider & Rank Badges:** Positioned directly below the level bar, this scrubber allows you to cycle through the canonical sequence operators (e.g., `VRCCNE`, `HRCWWW`) to immediately evaluate alternative spatial topologies without modifying the program. When **Courts** is `Off`, upper levels can be varied independently within the base level's Vertical/Horizontal category (`12` operators); when **Courts** is `Auto`, levels remain sequence-a
 
 - **Wiki Page:** https://github.com/vykrum/Hywe/wiki/Layout
 
@@ -1440,14 +1439,17 @@ The **Analyze** panel (accessible via the `Analysis` tab in the navigation bar) 
 
 1. Top Qualitative Architectural KPIs
 
-The Analysis panel displays a high-level summary dashboard evaluating the synthesized plan across five core architectural descriptors:
+The Analysis panel displays a high-level summary dashboard evaluating the synthesized plan across six core architectural descriptors:
 
 | KPI Card | Metric / Field | Formula / Notation | Description |
 | :--- | :---: | :---: | :--- |
-| **Plan Compactness** | Compactness Index | $I_{\text{comp}} = \frac{4\pi A}{P^2}$ | Evaluates envelope efficiency and form factor using the isoperimetric quotient (circularity ratio) of total hexels ($A$) over outer perimeter segments ($P$):• **`Compact`**: $I_{\text{comp}} \ge 0.67$• **`Balanced`**: $0.60 \le I_{\text{comp}} • **`Sprawled`**: $I_{\text{comp}}  [!NOTE]
-> **Proportion is an independent geometric shape descriptor.** It is **not** based on, nor does it factor into, the Configuration Score. The score strictly tracks programmatic quantity/completeness, while Proportion evaluates 2D morphology.
+| **Plan Compactness** | Compactness Index | $I_{\text{comp}} = \frac{4\pi A}{P^2}$ | Evaluates envelope efficiency and form factor using the isoperimetric quotient (circularity ratio) of total hexels ($A$) over outer perimeter segments ($P$):• **`Compact`**: $I_{\text{comp}} \ge 0.67$• **`Balanced`**: $0.60 \le I_{\text{comp}} • **`Sprawled`**: $I_{\text{comp}}  [!IMPORTANT]
+> **Validity Gate:** Layouts with unplaced spaces (`not AllSpacesCreated`) or missing required `Lexel` parent-child adjacencies (`not AllRequiredAdjacenciesMet`) are capped at `59.0` so faulty configurations never outrank valid ones.
 
-1. **Bounding Extent Calculation:** For each room, the compiler inspects all allocate
+
+3. Area Metrics & Room Proportion Logic
+
+The **Area Metrics** table details program
 
 - **Wiki Page:** https://github.com/vykrum/Hywe/wiki/Analysis
 
@@ -1483,8 +1485,8 @@ A single architectural program defined in the Interactive Tree does not have a s
 Batch Processing & Matrix Sweeps
 
 * **Simultaneous 24-Sequence Evaluation:** Instead of manually toggling through alternate configurations one by one using the Alternate Configurations Slider at the top of the **[[Layout]]**, **[[Analysis|Analyze]]**, or **[[3D]]** panels, the Batch tab computes and evaluates all 24 deterministic topological sequences (e.g., `VRCCNE`, `HRCWWW`) simultaneously.
-* **Side-by-Side Comparison:** Designers can review a gallery of generated spatial configurations side-by-side, quickly identifying optimal floorplans, assessing boundary conformance, and discarding inefficient variations.
-* **Multi-Level Support:** Batch evaluation sweeps across all defined vertical levels (`L0`, `L1`) and nested sub-tiers (`N0`, `N1`), keeping mul
+* **Composite Scoring & Rank Badges:** Each of the 24 configuration cards displays a `#rank · score` badge computed by `Mexel.scoreLayout` (weighted across exterior exposure, tail/lobe-free room convexity, proportion, area fit, and space syntax). Clicking any rank badge jumps directly to the **[[Layout]]** panel with that configuration selected.
+* **Best Score Sorti
 
 - **Wiki Page:** https://github.com/vykrum/Hywe/wiki/Batch
 
@@ -1524,8 +1526,7 @@ Modular Report Configuration
 The Report tab allows users to tailor the exact contents and structure of the exported document:
 
 * **Global Session Attribution:** Project titles and author credits are drawn directly from the persistent **Session Metadata Bar** (`Weave name...` and `Woven by...`). If either field is empty or under the 3-word minimum, a validation prompt alerts the user before generation.
-* **Cover Page Toggle:** Option to include a stylized title cover page with timestamp, author, exploration summary, and level statistics.
-* **Per-Level & Per-Nest Sections:** For every vertical tier (`L0`, `L1`) and nested cluster (`N0`, `N1`), desi
+* **Cover Page Toggle & 3D Lock Link:** Option to include a stylized title cover page with timestamp, author, exploration summary, and level statistics. When no 3D view is locked yet, the `"Please lock 3D view for inclusion in cover page"` notice li
 
 - **Wiki Page:** https://github.com/vykrum/Hywe/wiki/Report
 
