@@ -1394,6 +1394,7 @@
     function renderLauncherPrompts(panelId, title) {
       if (!ui.launcherPrompts) return;
       const isCover = !panelId || panelId === "TestingWaters";
+      if (ui.launcher) ui.launcher.classList.toggle("is-compact", !isCover);
       activeContextDiscipline = isCover ? "" : (title || panelId);
       const termPrompt = !isCover && (DISCIPLINE_TERM_PROMPTS[panelId] || {
         label: `Terms in ${activeContextDiscipline}?`,

@@ -173,6 +173,21 @@
   display: none;
 }
 
+.tw-chat-launcher.is-compact {
+  padding: 10px 14px;
+  gap: 8px;
+}
+
+.tw-chat-launcher.is-compact .tw-chat-launcher-head,
+.tw-chat-launcher.is-compact .tw-chat-launcher-copy,
+.tw-chat-launcher.is-compact .tw-chat-launcher-cta {
+  display: none;
+}
+
+.tw-chat-launcher.is-compact .tw-chat-launcher-form {
+  margin-top: 0;
+}
+
 .tw-chat-dot {
   width: 7px;
   height: 7px;

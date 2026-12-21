@@ -5405,9 +5405,9 @@ body {
   font-size: 14px !important;
   line-height: 1.45 !important;
   color: #f2f2f2 !important;
-  background-color: rgba(10, 10, 10, 0.38) !important;
-  backdrop-filter: brightness(0.34) contrast(1.1);
-  -webkit-backdrop-filter: brightness(0.34) contrast(1.1);
+  background-color: rgba(10, 10, 10, 0.54) !important;
+  backdrop-filter: brightness(0.32) contrast(1.12) blur(3px);
+  -webkit-backdrop-filter: brightness(0.32) contrast(1.12) blur(3px);
   border: none !important;
   top: 575px !important;
   width: 437px !important;
