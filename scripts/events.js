@@ -193,50 +193,6 @@
         });
       }
     });
-
-    let guideI18nCache = null;
-    async function applyGuideLocale(code) {
-      if (!code || code === "en") return;
-      try {
-        if (!guideI18nCache) {
-          const res = await fetch("data/guide-i18n.json");
-          if (!res.ok) return;
-          guideI18nCache = await res.json();
-        }
-        const pack = guideI18nCache && guideI18nCache[code];
-        if (!pack || !pack.guides) return;
-        const dir = code === "ar" ? "rtl" : "ltr";
-        DISCIPLINES.forEach((item) => {
-          const t = pack.guides[item.panelId];
-          if (!t) return;
-          const panel = document.getElementById(item.panelId);
-          const box = panel && panel.querySelector(".panel-guide-box");
-          if (!box) return;
-          box.setAttribute("dir", dir);
-          const titleEl = box.querySelector(".sites-embed-title");
-          const sumEl = box.querySelector(".client-guide-summary");
-          const btnEl = box.querySelector(".client-guide-discuss-btn");
-          if (titleEl && pack.heading) titleEl.textContent = pack.heading;
-          if (sumEl && t.summary) sumEl.textContent = t.summary;
-          if (btnEl && t.cta) btnEl.innerHTML = `${t.cta} &rarr;`;
-        });
-      } catch (_) {}
-    }
-
-    const browserLangs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]).filter(Boolean);
-    for (const l of browserLangs) {
-      const code = String(l).toLowerCase().split("-")[0];
-      if (code === "en") break;
-      if (/^(hi|kn|ta|fr|de|es|it|pt|ja|ar)$/.test(code)) {
-        applyGuideLocale(code);
-        break;
-      }
-    }
-
-    document.addEventListener("tw:localechange", (e) => {
-      const code = e && e.detail && e.detail.code;
-      if (code) applyGuideLocale(code);
-    });
   }
 
   function updateViewportScale() {

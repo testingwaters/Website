@@ -401,6 +401,12 @@
   }
 
   function createUI() {
+    const langOptionsHtml = [
+      ["en", "EN"], ["kn", "KN"], ["hi", "HI"], ["ta", "TA"],
+      ["fr", "FR"], ["de", "DE"], ["es", "ES"], ["it", "IT"],
+      ["pt", "PT"], ["ja", "JA"], ["ar", "AR"]
+    ].map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+
     const root = document.createElement("div");
     root.className = "tw-chat-root";
     root.id = "tw-chat-root";
@@ -416,6 +422,10 @@
         <form class="tw-chat-launcher-form" id="tw-chat-launcher-form">
           <svg class="tw-chat-launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5v-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
           <input type="text" class="tw-chat-launcher-input" id="tw-chat-launcher-input" placeholder="Ask us about our work, process, fees, etc." autocomplete="off" aria-label="Ask Testing Waters" />
+          <select class="tw-chat-lang-select tw-chat-launcher-lang" id="tw-chat-launcher-lang" aria-label="Chat language" title="Language">${langOptionsHtml}</select>
+          <button type="button" class="tw-chat-launcher-mic" id="tw-chat-launcher-mic" aria-label="Voice input" title="Speak your question" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
           <button type="submit" class="tw-chat-launcher-badge">Ask &rarr;</button>
         </form>
         <div class="tw-chat-launcher-prompts" id="tw-chat-launcher-prompts" aria-label="Suggested prompts"></div>
@@ -427,7 +437,10 @@
             <span class="tw-chat-dot" aria-hidden="true"></span>
             <span class="tw-chat-title">Testing Waters Guide</span>
           </div>
-          <button type="button" class="tw-chat-close" id="tw-chat-close" aria-label="Close Studio Guide">&times;</button>
+          <div class="tw-chat-header-actions">
+            <select class="tw-chat-lang-select" id="tw-chat-lang-select" aria-label="Chat language" title="Language">${langOptionsHtml}</select>
+            <button type="button" class="tw-chat-close" id="tw-chat-close" aria-label="Close Studio Guide">&times;</button>
+          </div>
         </header>
         <div class="tw-chat-contact-bar">
           <span class="tw-chat-contact-note">Ask below or contact directly</span>
@@ -487,10 +500,12 @@
       launcher: root.querySelector("#tw-chat-launcher"),
       launcherForm: root.querySelector("#tw-chat-launcher-form"),
       launcherInput: root.querySelector("#tw-chat-launcher-input"),
-      launcherBadge: root.querySelector(".tw-chat-launcher-badge"),
+      launcherLang: root.querySelector("#tw-chat-launcher-lang"),
+      launcherMic: root.querySelector("#tw-chat-launcher-mic"),
       launcherPrompts: root.querySelector("#tw-chat-launcher-prompts"),
       backdrop,
       panel: root.querySelector("#tw-chat-panel"),
+      langSelect: root.querySelector("#tw-chat-lang-select"),
       closeBtn: root.querySelector("#tw-chat-close"),
       contactNote: root.querySelector(".tw-chat-contact-note"),
       mailtoLink: root.querySelector("#tw-chat-mailto"),
@@ -1257,6 +1272,16 @@
       if (!SpeechRec || !ui.micBtn) return;
 
       ui.micBtn.hidden = false;
+      if (ui.launcherMic) {
+        ui.launcherMic.hidden = false;
+        ui.launcherMic.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (typeof window.twHaptic === "function") window.twHaptic(10);
+          setOpen(true, activeContextDiscipline ? { discipline: activeContextDiscipline } : undefined);
+          ui.micBtn.click();
+        });
+      }
       const recognition = new SpeechRec();
       recognition.lang = "en-IN";
       recognition.interimResults = true;
@@ -1410,26 +1435,27 @@
     let currentAskLocale = null;
 
     const ASK_I18N = {
-      hi: { speechLang: "hi-IN", placeholder: "हमारे काम, प्रक्रिया, शुल्क आदि के बारे में पूछें।", ask: "पूछें →", send: "पूछें", modalPlaceholder: "अपना प्रोजेक्ट या प्रश्न लिखें...", contactNote: "नीचे पूछें या सीधे संपर्क करें", thinking: "सोच रहे हैं…" },
-      kn: { speechLang: "kn-IN", placeholder: "ನಮ್ಮ ಕೆಲಸ, ಪ್ರಕ್ರಿಯೆ, ಶುಲ್ಕ ಇತ್ಯಾದಿಗಳ ಬಗ್ಗೆ ಕೇಳಿ.", ask: "ಕೇಳಿ →", send: "ಕೇಳಿ", modalPlaceholder: "ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ವಿವರಿಸಿ...", contactNote: "ಕೆಳಗೆ ಕೇಳಿ ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ", thinking: "ಆಲೋಚಿಸುತ್ತಿದೆ…" },
-      ta: { speechLang: "ta-IN", placeholder: "எங்கள் பணி, செயல்முறை, கட்டணம் போன்றவற்றைப் பற்றி கேளுங்கள்.", ask: "கேளுங்கள் →", send: "கேளுங்கள்", modalPlaceholder: "உங்கள் திட்டம் அல்லது கேள்வியை எழுதுங்கள்...", contactNote: "கீழே கேளுங்கள் அல்லது நேரடியாகத் தொடர்பு கொள்ளுங்கள்", thinking: "சிந்திக்கிறது…" },
-      fr: { speechLang: "fr-FR", placeholder: "Posez vos questions sur nos projets, notre démarche, nos honoraires…", ask: "Demander →", send: "Envoyer", modalPlaceholder: "Décrivez votre projet ou question...", contactNote: "Posez votre question ci-dessous ou contactez-nous", thinking: "Réflexion…" },
-      de: { speechLang: "de-DE", placeholder: "Fragen Sie uns zu Projekten, Ablauf, Honorar usw.", ask: "Fragen →", send: "Fragen", modalPlaceholder: "Beschreiben Sie Ihr Projekt oder Ihre Frage...", contactNote: "Unten fragen oder direkt kontaktieren", thinking: "Einen Moment…" },
-      es: { speechLang: "es-ES", placeholder: "Pregúntenos sobre nuestro trabajo, proceso, honorarios, etc.", ask: "Preguntar →", send: "Enviar", modalPlaceholder: "Describa su proyecto o pregunta...", contactNote: "Pregunte abajo o contáctenos directamente", thinking: "Pensando…" },
-      it: { speechLang: "it-IT", placeholder: "Chiedici del nostro lavoro, processo, compensi, ecc.", ask: "Chiedi →", send: "Invia", modalPlaceholder: "Descrivi il tuo progetto o domanda...", contactNote: "Chiedi qui sotto o contattaci direttamente", thinking: "Elaborazione…" },
-      pt: { speechLang: "pt-BR", placeholder: "Pergunte sobre nosso trabalho, processo, honorários, etc.", ask: "Perguntar →", send: "Enviar", modalPlaceholder: "Descreva seu projeto ou pergunta...", contactNote: "Pergunte abaixo ou entre em contato diretamente", thinking: "Pensando…" },
-      ja: { speechLang: "ja-JP", placeholder: "実績、進め方、設計料などについてお尋ねください。", ask: "質問する →", send: "送信", modalPlaceholder: "プロジェクトやご質問をご記入ください...", contactNote: "以下から質問、または直接お問い合わせください", thinking: "確認中…" },
-      ar: { speechLang: "ar-SA", placeholder: "اسألنا عن أعمالنا أو منهجيتنا أو أتعابنا...", ask: "اسأل ←", send: "إرسال", modalPlaceholder: "صف مشروعك أو سؤالك...", contactNote: "اسأل أدناه أو تواصل معنا مباشرة", thinking: "جارٍ التفكير…" }
+      en: { speechLang: "en-IN", send: "Ask", modalPlaceholder: "Describe your project or question...", contactNote: "Ask below or contact directly", thinking: "Thinking…" },
+      hi: { speechLang: "hi-IN", send: "पूछें", modalPlaceholder: "अपना प्रोजेक्ट या प्रश्न लिखें...", contactNote: "नीचे पूछें या सीधे संपर्क करें", thinking: "सोच रहे हैं…" },
+      kn: { speechLang: "kn-IN", send: "ಕೇಳಿ", modalPlaceholder: "ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ವಿವರಿಸಿ...", contactNote: "ಕೆಳಗೆ ಕೇಳಿ ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ", thinking: "ಆಲೋಚಿಸುತ್ತಿದೆ…" },
+      ta: { speechLang: "ta-IN", send: "கேளுங்கள்", modalPlaceholder: "உங்கள் திட்டம் அல்லது கேள்வியை எழுதுங்கள்...", contactNote: "கீழே கேளுங்கள் அல்லது நேரடியாகத் தொடர்பு கொள்ளுங்கள்", thinking: "சிந்திக்கிறது…" },
+      fr: { speechLang: "fr-FR", send: "Envoyer", modalPlaceholder: "Décrivez votre projet ou question...", contactNote: "Posez votre question ci-dessous ou contactez-nous", thinking: "Réflexion…" },
+      de: { speechLang: "de-DE", send: "Fragen", modalPlaceholder: "Beschreiben Sie Ihr Projekt oder Ihre Frage...", contactNote: "Unten fragen oder direkt kontaktieren", thinking: "Einen Moment…" },
+      es: { speechLang: "es-ES", send: "Enviar", modalPlaceholder: "Describa su proyecto o pregunta...", contactNote: "Pregunte abajo o contáctenos directamente", thinking: "Pensando…" },
+      it: { speechLang: "it-IT", send: "Invia", modalPlaceholder: "Descrivi il tuo progetto o domanda...", contactNote: "Chiedi qui sotto o contattaci direttamente", thinking: "Elaborazione…" },
+      pt: { speechLang: "pt-BR", send: "Enviar", modalPlaceholder: "Descreva seu projeto ou pergunta...", contactNote: "Pergunte abaixo ou entre em contato diretamente", thinking: "Pensando…" },
+      ja: { speechLang: "ja-JP", send: "送信", modalPlaceholder: "プロジェクトやご質問をご記入ください...", contactNote: "以下から質問、または直接お問い合わせください", thinking: "確認中…" },
+      ar: { speechLang: "ar-SA", send: "إرسال", modalPlaceholder: "صف مشروعك أو سؤالك...", contactNote: "اسأل أدناه أو تواصل معنا مباشرة", thinking: "جارٍ التفكير…" }
     };
 
     function detectLocaleFromBrowser() {
       const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]).filter(Boolean);
       for (const l of langs) {
         const code = String(l).toLowerCase().split("-")[0];
-        if (code === "en") return null;
+        if (code === "en") return "en";
         if (ASK_I18N[code]) return code;
       }
-      return null;
+      return "en";
     }
 
     function detectLocaleFromText(text) {
@@ -1443,21 +1469,23 @@
     }
 
     function applyAskLocale(code) {
-      const loc = code && ASK_I18N[code];
-      if (!loc) return;
+      const key = code && ASK_I18N[code] ? code : "en";
+      const loc = ASK_I18N[key];
       currentAskLocale = loc;
-      const dir = code === "ar" ? "rtl" : "ltr";
-      if (ui.launcher) ui.launcher.setAttribute("dir", dir);
+      const dir = key === "ar" ? "rtl" : "ltr";
       if (ui.panel) ui.panel.setAttribute("dir", dir);
-      if (ui.launcherInput) ui.launcherInput.placeholder = loc.placeholder;
-      if (ui.launcherBadge) ui.launcherBadge.textContent = loc.ask;
       if (ui.input) ui.input.placeholder = loc.modalPlaceholder;
       if (ui.sendBtn) ui.sendBtn.textContent = loc.send;
       if (ui.contactNote) ui.contactNote.textContent = loc.contactNote;
-      document.dispatchEvent(new CustomEvent("tw:localechange", { detail: { code } }));
+      if (ui.langSelect && ui.langSelect.value !== key) ui.langSelect.value = key;
+      if (ui.launcherLang && ui.launcherLang.value !== key) ui.launcherLang.value = key;
     }
 
     applyAskLocale(detectLocaleFromBrowser());
+    [ui.langSelect, ui.launcherLang].forEach((sel) => {
+      if (!sel) return;
+      sel.addEventListener("change", () => applyAskLocale(sel.value));
+    });
 
     const DISCIPLINE_TERM_PROMPTS = {
       Architecture: { label: "Meaning of 'Disembodied'?", query: "What does Disembodied mean in Architecture?" },
