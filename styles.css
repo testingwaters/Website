@@ -5624,7 +5624,7 @@ body {
 }
 
 .panel-stage-word:not(:last-child)::after {
-  content: "â†’";
+  content: "\2192";
   color: rgba(208, 88, 42, 0.85);
   font-size: 12px;
   font-weight: 400;
