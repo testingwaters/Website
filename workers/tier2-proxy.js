@@ -308,6 +308,7 @@ export default {
     }
 
     const activeDiscipline = String(payload?.activeDiscipline || "").trim();
+    const preferredLanguage = String(payload?.preferredLanguage || "").trim().slice(0, 40);
     const forceProvider = String(payload?.provider || "").trim().toLowerCase();
     const primaryMatchId = String(payload?.primaryMatchId || "").trim();
     const history = Array.isArray(payload?.history) ? payload.history.slice(-6) : [];
@@ -345,6 +346,7 @@ export default {
 
     const userPrompt = [
       activeDiscipline ? `Active discipline: ${activeDiscipline}` : "",
+      preferredLanguage ? `Preferred reply language (if visitor's question is in English or ambiguous): ${preferredLanguage}` : "",
       primaryMatchId ? `Primary Tier-1 match id: ${primaryMatchId}` : "",
       `Studio: ${JSON.stringify(studio).slice(0, 600)}`,
       `Knowledge context:\n${context.map((c) => `- id="${c.id || ""}" | [${c.epistemicStatus === "exploratory" ? "exploratory" : "documented"}] ${String(c.title || "").slice(0, 140)}${c.discipline ? ` [${c.discipline}]` : ""}: ${String(c.body || "").slice(0, 1500)}`).join("\n")}`,

@@ -404,7 +404,7 @@
     const langOptionsHtml = [
       ["en", "EN"], ["kn", "KN"], ["hi", "HI"], ["ta", "TA"],
       ["fr", "FR"], ["de", "DE"], ["es", "ES"], ["it", "IT"],
-      ["pt", "PT"], ["ja", "JA"], ["ar", "AR"]
+      ["pt", "PT"], ["ja", "JA"], ["ar", "AR"], ["other", "+"]
     ].map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
 
     const root = document.createElement("div");
@@ -1062,6 +1062,7 @@
         body: JSON.stringify({
           query,
           activeDiscipline: state.activeDiscipline,
+          preferredLanguage: currentCustomLanguage ? currentCustomLanguage.label : (currentLangKey !== "en" ? currentLangKey : ""),
           primaryMatchId,
           guardStrikes: state.guardStrikes || 0,
           history: conversationHistory.slice(-6),
@@ -1340,7 +1341,7 @@
         }
         finalTranscript = "";
         try {
-          recognition.lang = (currentAskLocale && currentAskLocale.speechLang) || navigator.language || "en-IN";
+          recognition.lang = (currentCustomLanguage && currentCustomLanguage.speechLang) || (currentAskLocale && currentAskLocale.speechLang) || navigator.language || "en-IN";
           recognition.start();
           setListening(true);
         } catch (_) {
@@ -1433,6 +1434,29 @@
     let activeContextDiscipline = "";
 
     let currentAskLocale = null;
+    let currentLangKey = "en";
+    let currentCustomLanguage = null;
+
+    const CUSTOM_SPEECH_MAP = {
+      telugu: ["te", "te-IN", "Telugu"], te: ["te", "te-IN", "Telugu"],
+      malayalam: ["ml", "ml-IN", "Malayalam"], ml: ["ml", "ml-IN", "Malayalam"],
+      marathi: ["mr", "mr-IN", "Marathi"], mr: ["mr", "mr-IN", "Marathi"],
+      bengali: ["bn", "bn-IN", "Bengali"], bn: ["bn", "bn-IN", "Bengali"],
+      gujarati: ["gu", "gu-IN", "Gujarati"], gu: ["gu", "gu-IN", "Gujarati"],
+      punjabi: ["pa", "pa-IN", "Punjabi"], pa: ["pa", "pa-IN", "Punjabi"],
+      urdu: ["ur", "ur-IN", "Urdu"], ur: ["ur", "ur-IN", "Urdu"],
+      oriya: ["or", "or-IN", "Odia"], odia: ["or", "or-IN", "Odia"],
+      korean: ["ko", "ko-KR", "Korean"], ko: ["ko", "ko-KR", "Korean"],
+      chinese: ["zh", "zh-CN", "Chinese"], mandarin: ["zh", "zh-CN", "Mandarin"], zh: ["zh", "zh-CN", "Chinese"],
+      dutch: ["nl", "nl-NL", "Dutch"], nl: ["nl", "nl-NL", "Dutch"],
+      swedish: ["sv", "sv-SE", "Swedish"], sv: ["sv", "sv-SE", "Swedish"],
+      russian: ["ru", "ru-RU", "Russian"], ru: ["ru", "ru-RU", "Russian"],
+      turkish: ["tr", "tr-TR", "Turkish"], tr: ["tr", "tr-TR", "Turkish"],
+      thai: ["th", "th-TH", "Thai"], th: ["th", "th-TH", "Thai"],
+      vietnamese: ["vi", "vi-VN", "Vietnamese"], vi: ["vi", "vi-VN", "Vietnamese"],
+      indonesian: ["id", "id-ID", "Indonesian"], id: ["id", "id-ID", "Indonesian"],
+      polish: ["pl", "pl-PL", "Polish"], pl: ["pl", "pl-PL", "Polish"]
+    };
 
     const ASK_I18N = {
       en: { speechLang: "en-IN", send: "Ask", modalPlaceholder: "Describe your project or question...", contactNote: "Ask below or contact directly", thinking: "Thinking…" },
@@ -1469,7 +1493,45 @@
     }
 
     function applyAskLocale(code) {
+      if (code === "other") {
+        const raw = window.prompt("Enter language name or code (e.g. Telugu, Malayalam, Korean, Dutch, te, ko, nl):", "");
+        const trimmed = String(raw || "").trim();
+        if (!trimmed) {
+          if (ui.langSelect) ui.langSelect.value = currentLangKey;
+          if (ui.launcherLang) ui.launcherLang.value = currentLangKey;
+          return;
+        }
+        const lower = trimmed.toLowerCase();
+        if (ASK_I18N[lower]) {
+          currentCustomLanguage = null;
+          return applyAskLocale(lower);
+        }
+        const mapped = CUSTOM_SPEECH_MAP[lower];
+        const shortCode = mapped ? mapped[0] : (lower.length <= 5 ? lower : lower.slice(0, 2));
+        const speechLang = mapped ? mapped[1] : (/^[a-z]{2}(-[a-z]{2})?$/i.test(trimmed) ? trimmed : navigator.language || "en-IN");
+        const label = mapped ? mapped[2] : trimmed;
+        currentCustomLanguage = { code: shortCode, speechLang, label };
+        currentLangKey = "other";
+        currentAskLocale = ASK_I18N.en;
+        if (ui.panel) ui.panel.setAttribute("dir", "ltr");
+        [ui.langSelect, ui.launcherLang].forEach((sel) => {
+          if (!sel) return;
+          const otherOpt = sel.querySelector('option[value="other"]');
+          if (otherOpt) otherOpt.textContent = shortCode.toUpperCase();
+          sel.value = "other";
+        });
+        return;
+      }
+
+      currentCustomLanguage = null;
+      [ui.langSelect, ui.launcherLang].forEach((sel) => {
+        if (!sel) return;
+        const otherOpt = sel.querySelector('option[value="other"]');
+        if (otherOpt) otherOpt.textContent = "+";
+      });
+
       const key = code && ASK_I18N[code] ? code : "en";
+      currentLangKey = key;
       const loc = ASK_I18N[key];
       currentAskLocale = loc;
       const dir = key === "ar" ? "rtl" : "ltr";
