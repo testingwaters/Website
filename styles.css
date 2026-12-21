@@ -5596,34 +5596,20 @@ body {
     top: auto;
   }
 }
-/* Unified Glossary Typography Across All Sections */
+/* Unified Client Guide Typography Across All Sections */
 [data-group="Architecture"] .panel-guide-box--arch,
 .panel-guide-box {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 12px !important;
+  font-size: 14px !important;
   line-height: 1.45 !important;
   color: #f2f2f2 !important;
   top: 575px !important;
   width: 437px !important;
-  height: 185px !important;
-  padding: 10px 14px !important;
+  min-height: 185px !important;
+  height: auto !important;
+  padding: 12px 14px !important;
   box-sizing: border-box !important;
-  overflow-y: auto !important;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
-}
-
-.panel-guide-box::-webkit-scrollbar {
-  width: 4px;
-}
-
-.panel-guide-box::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.panel-guide-box::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.28);
-  border-radius: 2px;
+  overflow: visible !important;
 }
 
 [data-group="Architecture"] .panel-guide-box--arch *,
@@ -5652,12 +5638,15 @@ body {
 .panel-guide-box > h4.sites-embed-title:first-child,
 .panel-guide-box > h4.sites-embed-title:first-child * {
   display: block;
-  font-size: 14px !important;
-  font-weight: bold !important;
-  letter-spacing: 0.08em !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
-  color: #ffffff !important;
-  margin: 0 0 6px 0 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  padding-bottom: 5px !important;
+  margin: 0 0 8px 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
 [data-group="Architecture"] .panel-guide-box--arch a,
@@ -5684,29 +5673,29 @@ body {
 .panel-guide-box .client-guide *,
 .client-guide,
 .client-guide * {
-  font-size: 15px !important;
-  line-height: 1.55 !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
 }
 
 .client-guide-summary {
-  margin: 0 0 10px 0 !important;
+  margin: 0 0 7px 0 !important;
   color: #f2f2f2 !important;
 }
 
 .client-guide-scope {
-  margin: 0 0 8px 0 !important;
+  margin: 0 0 6px 0 !important;
   padding-left: 18px !important;
 }
 
 .client-guide-scope li {
-  margin-bottom: 4px !important;
+  margin-bottom: 3px !important;
   color: #d8d8d8 !important;
 }
 
 .client-guide-contact {
   display: flex;
   align-items: center;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 [data-group="Architecture"] .panel-guide-box--arch .client-guide-discuss-btn,
