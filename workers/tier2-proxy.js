@@ -100,13 +100,15 @@ function jsonResponse(body, status, origin, extraHeaders = {}) {
   });
 }
 
-async function recordUnansweredQuestion(env, { query, activeDiscipline, provider, answer }) {
-  const normalized = query.toLowerCase().replace(/\s+/g, " ").trim();
+async function recordUnansweredQuestion(env, { query, englishQuery, activeDiscipline, provider, answer }) {
+  const canonicalQuery = String(englishQuery || query).replace(/\s+/g, " ").trim();
+  const normalized = canonicalQuery.toLowerCase();
   const ts = new Date().toISOString();
   console.log(JSON.stringify({
     event: "unanswered_question",
     ts,
     query,
+    englishQuery: canonicalQuery,
     activeDiscipline: activeDiscipline || null,
     provider: provider || null
   }));
@@ -135,7 +137,7 @@ async function recordUnansweredQuestion(env, { query, activeDiscipline, provider
         "User-Agent": "testingwaters-tier2-worker",
         "Content-Type": "application/json"
       };
-      const issueTitle = `Unanswered: ${query.replace(/\s+/g, " ").trim().slice(0, 90)}`;
+      const issueTitle = `Unanswered: ${canonicalQuery.slice(0, 90)}`;
       const listRes = await fetch(
         `https://api.github.com/repos/${repo}/issues?state=open&labels=unanswered-question&per_page=100`,
         { headers: ghHeaders, signal: AbortSignal.timeout(5000) }
@@ -150,7 +152,9 @@ async function recordUnansweredQuestion(env, { query, activeDiscipline, provider
       }
       if (!alreadyOpen) {
         const safeQuery = query.replace(/\r?\n/g, " ");
+        const safeEnglishQuery = canonicalQuery.replace(/\r?\n/g, " ");
         const safeAnswer = String(answer || "").replace(/\r?\n/g, " ");
+        const isTranslated = safeEnglishQuery.toLowerCase() !== safeQuery.replace(/\s+/g, " ").trim().toLowerCase();
         await fetch(`https://api.github.com/repos/${repo}/issues`, {
           method: "POST",
           headers: ghHeaders,
@@ -158,8 +162,9 @@ async function recordUnansweredQuestion(env, { query, activeDiscipline, provider
             title: issueTitle,
             labels: ["unanswered-question"],
             body: [
-              "**Visitor question:**",
-              `> ${safeQuery}`,
+              isTranslated ? "**Visitor question (English):**" : "**Visitor question:**",
+              `> ${safeEnglishQuery}`,
+              ...(isTranslated ? ["", "**Original visitor question:**", `> ${safeQuery}`] : []),
               "",
               `- **Discipline:** ${activeDiscipline || "General"}`,
               `- **Provider:** ${provider || "unknown"}`,
@@ -321,7 +326,7 @@ export default {
       "Entries marked [exploratory] are experimental research, competition concepts, or speculative notes (such as Hywe or Scrapbook)—present them clearly as research or explorations rather than standard commercial studio services unless a [documented] entry confirms it.",
       "When referencing a specific Scrapbook study, article, or external resource from Knowledge context that has a URL, include a direct Markdown link to that specific page ([Page Title](url)) rather than referring to 'Scrapbook' generically.",
       "Accept ignorance honestly: if the provided context does not answer the core question, set `grounded` to false, state clearly what is missing from studio records, let the visitor know their question has been noted anonymously for the Testing Waters team to review, and suggest contacting Vikram directly by phone or email for an immediate reply.",
-      "Keep replies concise (2-5 clear sentences), and never mention internal project codes (like 2005-002-BPL) or IDs in `answer`. Return `sourceIds` listing the exact `id` strings from Knowledge context or Projects that directly support your answer, and `projectIds` for relevant projects whose galleries should be offered."
+      "Keep replies concise (2-5 clear sentences), and never mention internal project codes (like 2005-002-BPL) or IDs in `answer`. Return `sourceIds` listing the exact `id` strings from Knowledge context or Projects that directly support your answer, and `projectIds` for relevant projects whose galleries should be offered. Always set `englishQuery` to a concise English translation of the visitor's question (or the exact question if it is already in English)."
     ].join("\n");
 
     const historyText = history.length
@@ -365,7 +370,7 @@ export default {
           messages: [
             {
               role: "system",
-              content: `${systemPrompt}\nAlways respond with valid JSON matching: {"title": string, "answer": string, "projectIds": string[], "sourceIds": string[], "grounded": boolean}.`
+              content: `${systemPrompt}\nAlways respond with valid JSON matching: {"title": string, "answer": string, "englishQuery": string, "projectIds": string[], "sourceIds": string[], "grounded": boolean}.`
             },
             { role: "user", content: userPrompt }
           ]
@@ -398,6 +403,7 @@ export default {
           provider,
           title: String(parsed.title || "Testing Waters — Studio Guide"),
           answer: String(parsed.answer || ""),
+          englishQuery: String(parsed.englishQuery || query).trim(),
           projectIds,
           sourceIds,
           grounded
@@ -422,6 +428,7 @@ export default {
       if (!result.grounded) {
         const task = recordUnansweredQuestion(env, {
           query,
+          englishQuery: result.englishQuery,
           activeDiscipline,
           provider: result.provider,
           answer: result.answer
@@ -452,6 +459,7 @@ export default {
             properties: {
               title: { type: "STRING" },
               answer: { type: "STRING" },
+              englishQuery: { type: "STRING" },
               projectIds: {
                 type: "ARRAY",
                 items: { type: "STRING" }
@@ -462,7 +470,7 @@ export default {
               },
               grounded: { type: "BOOLEAN" }
             },
-            required: ["title", "answer", "projectIds", "sourceIds", "grounded"]
+            required: ["title", "answer", "englishQuery", "projectIds", "sourceIds", "grounded"]
           }
         }
       });
