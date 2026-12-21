@@ -1315,6 +1315,7 @@
         }
         finalTranscript = "";
         try {
+          recognition.lang = (currentAskLocale && currentAskLocale.speechLang) || navigator.language || "en-IN";
           recognition.start();
           setListening(true);
         } catch (_) {
@@ -1409,16 +1410,16 @@
     let currentAskLocale = null;
 
     const ASK_I18N = {
-      hi: { placeholder: "हमारे काम, प्रक्रिया, शुल्क आदि के बारे में पूछें।", ask: "पूछें →", send: "पूछें", modalPlaceholder: "अपना प्रोजेक्ट या प्रश्न लिखें...", contactNote: "नीचे पूछें या सीधे संपर्क करें", thinking: "सोच रहे हैं…" },
-      kn: { placeholder: "ನಮ್ಮ ಕೆಲಸ, ಪ್ರಕ್ರಿಯೆ, ಶುಲ್ಕ ಇತ್ಯಾದಿಗಳ ಬಗ್ಗೆ ಕೇಳಿ.", ask: "ಕೇಳಿ →", send: "ಕೇಳಿ", modalPlaceholder: "ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ವಿವರಿಸಿ...", contactNote: "ಕೆಳಗೆ ಕೇಳಿ ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ", thinking: "ಆಲೋಚಿಸುತ್ತಿದೆ…" },
-      ta: { placeholder: "எங்கள் பணி, செயல்முறை, கட்டணம் போன்றவற்றைப் பற்றி கேளுங்கள்.", ask: "கேளுங்கள் →", send: "கேளுங்கள்", modalPlaceholder: "உங்கள் திட்டம் அல்லது கேள்வியை எழுதுங்கள்...", contactNote: "கீழே கேளுங்கள் அல்லது நேரடியாகத் தொடர்பு கொள்ளுங்கள்", thinking: "சிந்திக்கிறது…" },
-      fr: { placeholder: "Posez vos questions sur nos projets, notre démarche, nos honoraires…", ask: "Demander →", send: "Envoyer", modalPlaceholder: "Décrivez votre projet ou question...", contactNote: "Posez votre question ci-dessous ou contactez-nous", thinking: "Réflexion…" },
-      de: { placeholder: "Fragen Sie uns zu Projekten, Ablauf, Honorar usw.", ask: "Fragen →", send: "Fragen", modalPlaceholder: "Beschreiben Sie Ihr Projekt oder Ihre Frage...", contactNote: "Unten fragen oder direkt kontaktieren", thinking: "Einen Moment…" },
-      es: { placeholder: "Pregúntenos sobre nuestro trabajo, proceso, honorarios, etc.", ask: "Preguntar →", send: "Enviar", modalPlaceholder: "Describa su proyecto o pregunta...", contactNote: "Pregunte abajo o contáctenos directamente", thinking: "Pensando…" },
-      it: { placeholder: "Chiedici del nostro lavoro, processo, compensi, ecc.", ask: "Chiedi →", send: "Invia", modalPlaceholder: "Descrivi il tuo progetto o domanda...", contactNote: "Chiedi qui sotto o contattaci direttamente", thinking: "Elaborazione…" },
-      pt: { placeholder: "Pergunte sobre nosso trabalho, processo, honorários, etc.", ask: "Perguntar →", send: "Enviar", modalPlaceholder: "Descreva seu projeto ou pergunta...", contactNote: "Pergunte abaixo ou entre em contato diretamente", thinking: "Pensando…" },
-      ja: { placeholder: "実績、進め方、設計料などについてお尋ねください。", ask: "質問する →", send: "送信", modalPlaceholder: "プロジェクトやご質問をご記入ください...", contactNote: "以下から質問、または直接お問い合わせください", thinking: "確認中…" },
-      ar: { placeholder: "اسألنا عن أعمالنا أو منهجيتنا أو أتعابنا...", ask: "اسأل ←", send: "إرسال", modalPlaceholder: "صف مشروعك أو سؤالك...", contactNote: "اسأل أدناه أو تواصل معنا مباشرة", thinking: "جارٍ التفكير…" }
+      hi: { speechLang: "hi-IN", placeholder: "हमारे काम, प्रक्रिया, शुल्क आदि के बारे में पूछें।", ask: "पूछें →", send: "पूछें", modalPlaceholder: "अपना प्रोजेक्ट या प्रश्न लिखें...", contactNote: "नीचे पूछें या सीधे संपर्क करें", thinking: "सोच रहे हैं…" },
+      kn: { speechLang: "kn-IN", placeholder: "ನಮ್ಮ ಕೆಲಸ, ಪ್ರಕ್ರಿಯೆ, ಶುಲ್ಕ ಇತ್ಯಾದಿಗಳ ಬಗ್ಗೆ ಕೇಳಿ.", ask: "ಕೇಳಿ →", send: "ಕೇಳಿ", modalPlaceholder: "ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ವಿವರಿಸಿ...", contactNote: "ಕೆಳಗೆ ಕೇಳಿ ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ", thinking: "ಆಲೋಚಿಸುತ್ತಿದೆ…" },
+      ta: { speechLang: "ta-IN", placeholder: "எங்கள் பணி, செயல்முறை, கட்டணம் போன்றவற்றைப் பற்றி கேளுங்கள்.", ask: "கேளுங்கள் →", send: "கேளுங்கள்", modalPlaceholder: "உங்கள் திட்டம் அல்லது கேள்வியை எழுதுங்கள்...", contactNote: "கீழே கேளுங்கள் அல்லது நேரடியாகத் தொடர்பு கொள்ளுங்கள்", thinking: "சிந்திக்கிறது…" },
+      fr: { speechLang: "fr-FR", placeholder: "Posez vos questions sur nos projets, notre démarche, nos honoraires…", ask: "Demander →", send: "Envoyer", modalPlaceholder: "Décrivez votre projet ou question...", contactNote: "Posez votre question ci-dessous ou contactez-nous", thinking: "Réflexion…" },
+      de: { speechLang: "de-DE", placeholder: "Fragen Sie uns zu Projekten, Ablauf, Honorar usw.", ask: "Fragen →", send: "Fragen", modalPlaceholder: "Beschreiben Sie Ihr Projekt oder Ihre Frage...", contactNote: "Unten fragen oder direkt kontaktieren", thinking: "Einen Moment…" },
+      es: { speechLang: "es-ES", placeholder: "Pregúntenos sobre nuestro trabajo, proceso, honorarios, etc.", ask: "Preguntar →", send: "Enviar", modalPlaceholder: "Describa su proyecto o pregunta...", contactNote: "Pregunte abajo o contáctenos directamente", thinking: "Pensando…" },
+      it: { speechLang: "it-IT", placeholder: "Chiedici del nostro lavoro, processo, compensi, ecc.", ask: "Chiedi →", send: "Invia", modalPlaceholder: "Descrivi il tuo progetto o domanda...", contactNote: "Chiedi qui sotto o contattaci direttamente", thinking: "Elaborazione…" },
+      pt: { speechLang: "pt-BR", placeholder: "Pergunte sobre nosso trabalho, processo, honorários, etc.", ask: "Perguntar →", send: "Enviar", modalPlaceholder: "Descreva seu projeto ou pergunta...", contactNote: "Pergunte abaixo ou entre em contato diretamente", thinking: "Pensando…" },
+      ja: { speechLang: "ja-JP", placeholder: "実績、進め方、設計料などについてお尋ねください。", ask: "質問する →", send: "送信", modalPlaceholder: "プロジェクトやご質問をご記入ください...", contactNote: "以下から質問、または直接お問い合わせください", thinking: "確認中…" },
+      ar: { speechLang: "ar-SA", placeholder: "اسألنا عن أعمالنا أو منهجيتنا أو أتعابنا...", ask: "اسأل ←", send: "إرسال", modalPlaceholder: "صف مشروعك أو سؤالك...", contactNote: "اسأل أدناه أو تواصل معنا مباشرة", thinking: "جارٍ التفكير…" }
     };
 
     function detectLocaleFromBrowser() {
@@ -1453,6 +1454,7 @@
       if (ui.input) ui.input.placeholder = loc.modalPlaceholder;
       if (ui.sendBtn) ui.sendBtn.textContent = loc.send;
       if (ui.contactNote) ui.contactNote.textContent = loc.contactNote;
+      document.dispatchEvent(new CustomEvent("tw:localechange", { detail: { code } }));
     }
 
     applyAskLocale(detectLocaleFromBrowser());
