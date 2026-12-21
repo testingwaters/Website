@@ -402,10 +402,12 @@
 
   function createUI() {
     const langOptionsHtml = [
-      ["en", "EN"], ["kn", "KN"], ["hi", "HI"], ["ta", "TA"],
-      ["fr", "FR"], ["de", "DE"], ["es", "ES"], ["it", "IT"],
-      ["pt", "PT"], ["ja", "JA"], ["ar", "AR"], ["other", "+"]
-    ].map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+      ["en", "EN", "English"], ["kn", "KN", "Kannada"], ["hi", "HI", "Hindi"],
+      ["ta", "TA", "Tamil"], ["te", "TE", "Telugu"], ["ml", "ML", "Malayalam"],
+      ["fr", "FR", "French"], ["de", "DE", "German"], ["es", "ES", "Spanish"],
+      ["it", "IT", "Italian"], ["pt", "PT", "Portuguese"], ["ja", "JA", "Japanese"],
+      ["ar", "AR", "Arabic"], ["other", "+", "Other language"]
+    ].map(([v, l, name]) => `<option value="${v}" title="${name}">${l}</option>`).join("");
 
     const root = document.createElement("div");
     root.className = "tw-chat-root";
@@ -1459,17 +1461,19 @@
     };
 
     const ASK_I18N = {
-      en: { speechLang: "en-IN", send: "Ask", modalPlaceholder: "Describe your project or question...", contactNote: "Ask below or contact directly", thinking: "Thinking…" },
-      hi: { speechLang: "hi-IN", send: "पूछें", modalPlaceholder: "अपना प्रोजेक्ट या प्रश्न लिखें...", contactNote: "नीचे पूछें या सीधे संपर्क करें", thinking: "सोच रहे हैं…" },
-      kn: { speechLang: "kn-IN", send: "ಕೇಳಿ", modalPlaceholder: "ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ವಿವರಿಸಿ...", contactNote: "ಕೆಳಗೆ ಕೇಳಿ ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ", thinking: "ಆಲೋಚಿಸುತ್ತಿದೆ…" },
-      ta: { speechLang: "ta-IN", send: "கேளுங்கள்", modalPlaceholder: "உங்கள் திட்டம் அல்லது கேள்வியை எழுதுங்கள்...", contactNote: "கீழே கேளுங்கள் அல்லது நேரடியாகத் தொடர்பு கொள்ளுங்கள்", thinking: "சிந்திக்கிறது…" },
-      fr: { speechLang: "fr-FR", send: "Envoyer", modalPlaceholder: "Décrivez votre projet ou question...", contactNote: "Posez votre question ci-dessous ou contactez-nous", thinking: "Réflexion…" },
-      de: { speechLang: "de-DE", send: "Fragen", modalPlaceholder: "Beschreiben Sie Ihr Projekt oder Ihre Frage...", contactNote: "Unten fragen oder direkt kontaktieren", thinking: "Einen Moment…" },
-      es: { speechLang: "es-ES", send: "Enviar", modalPlaceholder: "Describa su proyecto o pregunta...", contactNote: "Pregunte abajo o contáctenos directamente", thinking: "Pensando…" },
-      it: { speechLang: "it-IT", send: "Invia", modalPlaceholder: "Descrivi il tuo progetto o domanda...", contactNote: "Chiedi qui sotto o contattaci direttamente", thinking: "Elaborazione…" },
-      pt: { speechLang: "pt-BR", send: "Enviar", modalPlaceholder: "Descreva seu projeto ou pergunta...", contactNote: "Pergunte abaixo ou entre em contato diretamente", thinking: "Pensando…" },
-      ja: { speechLang: "ja-JP", send: "送信", modalPlaceholder: "プロジェクトやご質問をご記入ください...", contactNote: "以下から質問、または直接お問い合わせください", thinking: "確認中…" },
-      ar: { speechLang: "ar-SA", send: "إرسال", modalPlaceholder: "صف مشروعك أو سؤالك...", contactNote: "اسأل أدناه أو تواصل معنا مباشرة", thinking: "جارٍ التفكير…" }
+      en: { name: "English", speechLang: "en-IN", send: "Ask", modalPlaceholder: "Describe your project or question...", contactNote: "Ask below or contact directly", thinking: "Thinking…" },
+      hi: { name: "Hindi", speechLang: "hi-IN", send: "पूछें", modalPlaceholder: "अपना प्रोजेक्ट या प्रश्न लिखें...", contactNote: "नीचे पूछें या सीधे संपर्क करें", thinking: "सोच रहे हैं…" },
+      kn: { name: "Kannada", speechLang: "kn-IN", send: "ಕೇಳಿ", modalPlaceholder: "ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ವಿವರಿಸಿ...", contactNote: "ಕೆಳಗೆ ಕೇಳಿ ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ", thinking: "ಆಲೋಚಿಸುತ್ತಿದೆ…" },
+      ta: { name: "Tamil", speechLang: "ta-IN", send: "கேளுங்கள்", modalPlaceholder: "உங்கள் திட்டம் அல்லது கேள்வியை எழுதுங்கள்...", contactNote: "கீழே கேளுங்கள் அல்லது நேரடியாகத் தொடர்பு கொள்ளுங்கள்", thinking: "சிந்திக்கிறது…" },
+      te: { name: "Telugu", speechLang: "te-IN", send: "అడగండి", modalPlaceholder: "మీ ప్రాజెక్ట్ లేదా ప్రశ్నను వివరించండి...", contactNote: "క్రింద అడగండి లేదా నేరుగా సంప్రదించండి", thinking: "ఆలోచిస్తోంది…" },
+      ml: { name: "Malayalam", speechLang: "ml-IN", send: "ചോദിക്കുക", modalPlaceholder: "നിങ്ങളുടെ പ്രോജക്റ്റ് അല്ലെങ്കിൽ ചോദ്യം വിവരിക്കുക...", contactNote: "താഴെ ചോദിക്കുക അല്ലെങ്കിൽ നേരിട്ട് ബന്ധപ്പെടുക", thinking: "ചിന്തിക്കുന്നു…" },
+      fr: { name: "French", speechLang: "fr-FR", send: "Envoyer", modalPlaceholder: "Décrivez votre projet ou question...", contactNote: "Posez votre question ci-dessous ou contactez-nous", thinking: "Réflexion…" },
+      de: { name: "German", speechLang: "de-DE", send: "Fragen", modalPlaceholder: "Beschreiben Sie Ihr Projekt oder Ihre Frage...", contactNote: "Unten fragen oder direkt kontaktieren", thinking: "Einen Moment…" },
+      es: { name: "Spanish", speechLang: "es-ES", send: "Enviar", modalPlaceholder: "Describa su proyecto o pregunta...", contactNote: "Pregunte abajo o contáctenos directamente", thinking: "Pensando…" },
+      it: { name: "Italian", speechLang: "it-IT", send: "Invia", modalPlaceholder: "Descrivi il tuo progetto o domanda...", contactNote: "Chiedi qui sotto o contattaci direttamente", thinking: "Elaborazione…" },
+      pt: { name: "Portuguese", speechLang: "pt-BR", send: "Enviar", modalPlaceholder: "Descreva seu projeto ou pergunta...", contactNote: "Pergunte abaixo ou entre em contato diretamente", thinking: "Pensando…" },
+      ja: { name: "Japanese", speechLang: "ja-JP", send: "送信", modalPlaceholder: "プロジェクトやご質問をご記入ください...", contactNote: "以下から質問、または直接お問い合わせください", thinking: "確認中…" },
+      ar: { name: "Arabic", speechLang: "ar-SA", send: "إرسال", modalPlaceholder: "صف مشروعك أو سؤالك...", contactNote: "اسأل أدناه أو تواصل معنا مباشرة", thinking: "جارٍ التفكير…" }
     };
 
     function detectLocaleFromBrowser() {
@@ -1487,6 +1491,8 @@
       if (/[\u0900-\u097F]/.test(s)) return "hi";
       if (/[\u0C80-\u0CFF]/.test(s)) return "kn";
       if (/[\u0B80-\u0BFF]/.test(s)) return "ta";
+      if (/[\u0C00-\u0C7F]/.test(s)) return "te";
+      if (/[\u0D00-\u0D7F]/.test(s)) return "ml";
       if (/[\u0600-\u06FF]/.test(s)) return "ar";
       if (/[\u3040-\u30FF\u4E00-\u9FAF]/.test(s)) return "ja";
       return null;
@@ -1494,7 +1500,7 @@
 
     function applyAskLocale(code) {
       if (code === "other") {
-        const raw = window.prompt("Enter language name or code (e.g. Telugu, Malayalam, Korean, Dutch, te, ko, nl):", "");
+        const raw = window.prompt("Enter language name or code (e.g. Marathi, Bengali, Korean, Dutch, mr, bn, ko):", "");
         const trimmed = String(raw || "").trim();
         if (!trimmed) {
           if (ui.langSelect) ui.langSelect.value = currentLangKey;
@@ -1517,8 +1523,12 @@
         [ui.langSelect, ui.launcherLang].forEach((sel) => {
           if (!sel) return;
           const otherOpt = sel.querySelector('option[value="other"]');
-          if (otherOpt) otherOpt.textContent = shortCode.toUpperCase();
+          if (otherOpt) {
+            otherOpt.textContent = shortCode.toUpperCase();
+            otherOpt.title = label;
+          }
           sel.value = "other";
+          sel.title = `Language: ${label} (${shortCode.toUpperCase()})`;
         });
         return;
       }
@@ -1527,7 +1537,10 @@
       [ui.langSelect, ui.launcherLang].forEach((sel) => {
         if (!sel) return;
         const otherOpt = sel.querySelector('option[value="other"]');
-        if (otherOpt) otherOpt.textContent = "+";
+        if (otherOpt) {
+          otherOpt.textContent = "+";
+          otherOpt.title = "Other language";
+        }
       });
 
       const key = code && ASK_I18N[code] ? code : "en";
@@ -1539,8 +1552,15 @@
       if (ui.input) ui.input.placeholder = loc.modalPlaceholder;
       if (ui.sendBtn) ui.sendBtn.textContent = loc.send;
       if (ui.contactNote) ui.contactNote.textContent = loc.contactNote;
-      if (ui.langSelect && ui.langSelect.value !== key) ui.langSelect.value = key;
-      if (ui.launcherLang && ui.launcherLang.value !== key) ui.launcherLang.value = key;
+      const tip = `Language: ${loc.name} (${key.toUpperCase()})`;
+      if (ui.langSelect) {
+        if (ui.langSelect.value !== key) ui.langSelect.value = key;
+        ui.langSelect.title = tip;
+      }
+      if (ui.launcherLang) {
+        if (ui.launcherLang.value !== key) ui.launcherLang.value = key;
+        ui.launcherLang.title = tip;
+      }
     }
 
     applyAskLocale(detectLocaleFromBrowser());
