@@ -421,7 +421,7 @@
         <div class="tw-chat-launcher-copy">Prefer to test the waters without wading through the dense conceptual islands above?</div>
         <div class="tw-chat-launcher-cta">Every path flows here anyway. Ask us directly.</div>
         <form class="tw-chat-launcher-form" id="tw-chat-launcher-form">
-          <svg class="tw-chat-launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5v-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="tw-chat-launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
           <input type="text" class="tw-chat-launcher-input" id="tw-chat-launcher-input" placeholder="Ask us about our work, process, fees, etc." autocomplete="off" aria-label="Ask Testing Waters" />
           <select class="tw-chat-lang-select tw-chat-launcher-lang" id="tw-chat-launcher-lang" aria-label="Chat language" title="Language">${langOptionsHtml}</select>
           <button type="button" class="tw-chat-launcher-mic" id="tw-chat-launcher-mic" aria-label="Voice input" title="Speak your question" hidden>
