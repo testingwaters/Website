@@ -62,33 +62,24 @@ function buildGitBookMarkdown(sections) {
   for (const sec of sections) {
     if (sec.title === "Scrapbook" && sec.items.length === 0) continue;
 
-    if (sec.title === "Projects" || sec.title === "Articles") {
-      const disc = sec.title === "Projects" ? "Architecture, Ideas, Digital" : "Digital, Ideas";
-      for (const item of sec.items) {
-        const desc = item.summary ? `${item.summary}.` : `${sec.title.slice(0, -1)} documented in Testing Waters Scrapbook.`;
-        blocks.push([
-          `# ${item.title} (Scrapbook)`,
-          `Discipline: ${disc}`,
-          `Tags: scrapbook, gitbook, ${sec.title.toLowerCase()}, ${item.title.toLowerCase()}`,
-          "",
-          desc,
-          "",
-          `- **Source:** ${item.url}`
-        ].join("\n"));
-      }
-    } else if (sec.items.length > 0) {
-      const list = sec.items
-        .map((it) => `- **${it.title}**${it.summary ? ` — ${it.summary}` : ""}: ${it.url}`)
-        .join("\n");
-      const names = sec.items.map((it) => it.title.toLowerCase()).slice(0, 25).join(", ");
+    const isProjectOrArticle = sec.title === "Projects" || sec.title === "Articles";
+    const disc = sec.title === "Projects" ? "Architecture, Ideas, Digital" : "Digital, Ideas";
+
+    for (const item of sec.items) {
+      const desc = item.summary
+        ? `${item.summary}.`
+        : `${isProjectOrArticle ? sec.title.slice(0, -1) : `${sec.title} study`} documented in Testing Waters Scrapbook.`;
+      const tags = isProjectOrArticle
+        ? `scrapbook, gitbook, ${sec.title.toLowerCase()}, ${item.title.toLowerCase()}`
+        : `scrapbook, gitbook, designscript, dynamo, computational design, ${sec.title.toLowerCase()}, ${item.title.toLowerCase()}`;
       blocks.push([
-        `# Computational ${sec.title} — Testing Waters Scrapbook`,
-        `Discipline: Digital, Ideas`,
-        `Tags: scrapbook, gitbook, designscript, dynamo, computational design, ${sec.title.toLowerCase()}, ${names}`,
+        `# ${item.title} (Scrapbook)`,
+        `Discipline: ${disc}`,
+        `Tags: ${tags}`,
         "",
-        `Studies and scripts from the Testing Waters Scrapbook (${sec.title} section): ${sec.url}`,
+        desc,
         "",
-        list
+        `- **Source:** ${item.url}`
       ].join("\n"));
     }
   }

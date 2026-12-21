@@ -362,8 +362,14 @@
   }
 
   function formatInlineHtml(text) {
-    return escapeHtml(text)
+    const placeholders = [];
+    const withMdLinks = escapeHtml(text)
       .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)<]+)\)/g, (_, label, url) => {
+        const idx = placeholders.length;
+        placeholders.push(`<a class="tw-msg-link" href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+        return `\u0000LINK${idx}\u0000`;
+      })
       .replace(/(https?:\/\/[^\s<]+)/g, (url) => {
         const clean = url.replace(/[.,);]+$/, "");
         const trail = url.slice(clean.length);
@@ -374,6 +380,7 @@
         const tel = num.replace(/[\s-]+/g, "");
         return `<a class="tw-msg-link" href="tel:${tel}">${num}</a>`;
       });
+    return withMdLinks.replace(/\u0000LINK(\d+)\u0000/g, (_, idx) => placeholders[Number(idx)] || "");
   }
 
   function renderSectionContent(content) {
