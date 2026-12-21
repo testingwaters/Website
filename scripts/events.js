@@ -57,23 +57,10 @@
       .catch(() => {});
   }
 
-  function buildStepDotsHtml(stepIndex, totalSteps) {
-    const dots = Array.from({ length: totalSteps }, (_, i) =>
-      `<span class="step-dot${i <= stepIndex ? " is-active" : ""}"></span>`
-    ).join("");
-    return `<span class="step-dots" aria-label="Step ${stepIndex + 1} of ${totalSteps}">${dots}</span>`;
-  }
-
   function renderDisciplines() {
     const panelsMount = document.getElementById("discipline-panels");
     const rolloversMount = document.getElementById("discipline-rollovers");
     if (!panelsMount || !rolloversMount || !DISCIPLINES.length) return;
-
-    const dotSpanClasses = [
-      (grp) => `slide-dots--1 ${grp}`,
-      (grp) => `slide-dots--2 ${grp}`,
-      (grp) => `slide-dots--3 ${grp}`
-    ];
 
     panelsMount.innerHTML = DISCIPLINES.map((d) => {
       const watersAttr = d.watersClass ? ` class="${d.watersClass}"` : "";
@@ -105,7 +92,6 @@
           <div class="${d.titleClass}">${d.title}</div>
           ${slidesHtml}
           <div class="${d.taglineClass}">${d.taglineHtml}</div>
-          <div class="${d.barClass}"></div>
         </div>
       `;
     }).join("");
