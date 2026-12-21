@@ -507,9 +507,11 @@
       launcherPrompts: root.querySelector("#tw-chat-launcher-prompts"),
       backdrop,
       panel: root.querySelector("#tw-chat-panel"),
+      modalTitle: root.querySelector(".tw-chat-title"),
       langSelect: root.querySelector("#tw-chat-lang-select"),
       closeBtn: root.querySelector("#tw-chat-close"),
       contactNote: root.querySelector(".tw-chat-contact-note"),
+      privacyNote: root.querySelector(".tw-chat-privacy"),
       mailtoLink: root.querySelector("#tw-chat-mailto"),
       messages: root.querySelector("#tw-chat-messages"),
       chips: root.querySelector("#tw-chat-chips"),
@@ -1380,9 +1382,12 @@
         welcome.className = "tw-msg tw-msg--bot";
         if (clean) {
           const article = /^[AEIOU]/i.test(clean) ? "an" : "a";
+          const discIntro = currentAskLocale && currentAskLocale.welcomeDiscipline
+            ? currentAskLocale.welcomeDiscipline.replace(/\{discipline\}/g, escapeHtml(clean))
+            : `Looking to discuss ${article} <strong>${escapeHtml(clean)}</strong> project? Reach us directly above, or ask about our process, timelines, or fees below.`;
           welcome.innerHTML = `
             <div class="tw-msg-title">Testing Waters — ${escapeHtml(clean)}</div>
-            <p class="tw-msg-summary">Looking to discuss ${article} <strong>${escapeHtml(clean)}</strong> project? Reach us directly above, or ask about our process, timelines, or fees below.</p>
+            <p class="tw-msg-summary">${discIntro}</p>
             <div class="tw-msg-actions"></div>
           `;
           const welcomeActions = welcome.querySelector(".tw-msg-actions");
@@ -1397,10 +1402,12 @@
             })
             .catch(() => {});
         } else {
+          const wTitle = (currentAskLocale && currentAskLocale.welcomeTitle) || "Testing Waters — Studio Guide";
+          const wBody = (currentAskLocale && currentAskLocale.welcomeBody) ||
+            `<p class="tw-msg-summary"><strong>Testing Waters</strong> (est. 2004, Bangalore) is an architecture and design practice led by Vikram Subbaiah—working across architecture, interiors, planning, alternate construction, and computational design, guided by the philosophy <em>For Everything A Reason</em>.</p><p class="tw-msg-summary">Pick a topic below, or ask anything about our work, process, or starting a project.</p>`;
           welcome.innerHTML = `
-            <div class="tw-msg-title">Testing Waters — Studio Guide</div>
-            <p class="tw-msg-summary"><strong>Testing Waters</strong> (est. 2004, Bangalore) is an architecture and design practice led by Vikram Subbaiah—working across architecture, interiors, planning, alternate construction, and computational design, guided by the philosophy <em>For Everything A Reason</em>.</p>
-            <p class="tw-msg-summary">Pick a topic below, or ask anything about our work, process, or starting a project.</p>
+            <div class="tw-msg-title">${wTitle}</div>
+            ${wBody}
           `;
         }
         ui.messages.appendChild(welcome);
@@ -1461,19 +1468,109 @@
     };
 
     const ASK_I18N = {
-      en: { name: "English", speechLang: "en-IN", send: "Ask", modalPlaceholder: "Describe your project or question...", contactNote: "Ask below or contact directly", thinking: "Thinking…" },
-      hi: { name: "Hindi", speechLang: "hi-IN", send: "पूछें", modalPlaceholder: "अपना प्रोजेक्ट या प्रश्न लिखें...", contactNote: "नीचे पूछें या सीधे संपर्क करें", thinking: "सोच रहे हैं…" },
-      kn: { name: "Kannada", speechLang: "kn-IN", send: "ಕೇಳಿ", modalPlaceholder: "ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ವಿವರಿಸಿ...", contactNote: "ಕೆಳಗೆ ಕೇಳಿ ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ", thinking: "ಆಲೋಚಿಸುತ್ತಿದೆ…" },
-      ta: { name: "Tamil", speechLang: "ta-IN", send: "கேளுங்கள்", modalPlaceholder: "உங்கள் திட்டம் அல்லது கேள்வியை எழுதுங்கள்...", contactNote: "கீழே கேளுங்கள் அல்லது நேரடியாகத் தொடர்பு கொள்ளுங்கள்", thinking: "சிந்திக்கிறது…" },
-      te: { name: "Telugu", speechLang: "te-IN", send: "అడగండి", modalPlaceholder: "మీ ప్రాజెక్ట్ లేదా ప్రశ్నను వివరించండి...", contactNote: "క్రింద అడగండి లేదా నేరుగా సంప్రదించండి", thinking: "ఆలోచిస్తోంది…" },
-      ml: { name: "Malayalam", speechLang: "ml-IN", send: "ചോദിക്കുക", modalPlaceholder: "നിങ്ങളുടെ പ്രോജക്റ്റ് അല്ലെങ്കിൽ ചോദ്യം വിവരിക്കുക...", contactNote: "താഴെ ചോദിക്കുക അല്ലെങ്കിൽ നേരിട്ട് ബന്ധപ്പെടുക", thinking: "ചിന്തിക്കുന്നു…" },
-      fr: { name: "French", speechLang: "fr-FR", send: "Envoyer", modalPlaceholder: "Décrivez votre projet ou question...", contactNote: "Posez votre question ci-dessous ou contactez-nous", thinking: "Réflexion…" },
-      de: { name: "German", speechLang: "de-DE", send: "Fragen", modalPlaceholder: "Beschreiben Sie Ihr Projekt oder Ihre Frage...", contactNote: "Unten fragen oder direkt kontaktieren", thinking: "Einen Moment…" },
-      es: { name: "Spanish", speechLang: "es-ES", send: "Enviar", modalPlaceholder: "Describa su proyecto o pregunta...", contactNote: "Pregunte abajo o contáctenos directamente", thinking: "Pensando…" },
-      it: { name: "Italian", speechLang: "it-IT", send: "Invia", modalPlaceholder: "Descrivi il tuo progetto o domanda...", contactNote: "Chiedi qui sotto o contattaci direttamente", thinking: "Elaborazione…" },
-      pt: { name: "Portuguese", speechLang: "pt-BR", send: "Enviar", modalPlaceholder: "Descreva seu projeto ou pergunta...", contactNote: "Pergunte abaixo ou entre em contato diretamente", thinking: "Pensando…" },
-      ja: { name: "Japanese", speechLang: "ja-JP", send: "送信", modalPlaceholder: "プロジェクトやご質問をご記入ください...", contactNote: "以下から質問、または直接お問い合わせください", thinking: "確認中…" },
-      ar: { name: "Arabic", speechLang: "ar-SA", send: "إرسال", modalPlaceholder: "صف مشروعك أو سؤالك...", contactNote: "اسأل أدناه أو تواصل معنا مباشرة", thinking: "جارٍ التفكير…" }
+      en: {
+        name: "English", speechLang: "en-IN", modalTitle: "Testing Waters Guide", send: "Ask",
+        modalPlaceholder: "Describe your project or question...", contactNote: "Ask below or contact directly",
+        privacy: "Unanswered questions may be noted anonymously to improve this guide.", thinking: "Thinking…",
+        welcomeTitle: "Testing Waters — Studio Guide",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (est. 2004, Bangalore) is an architecture and design practice led by Vikram Subbaiah—working across architecture, interiors, planning, alternate construction, and computational design, guided by the philosophy <em>For Everything A Reason</em>.</p><p class=\"tw-msg-summary\">Pick a topic below, or ask anything about our work, process, or starting a project.</p>"
+      },
+      hi: {
+        name: "Hindi", speechLang: "hi-IN", modalTitle: "Testing Waters गाइड", send: "पूछें",
+        modalPlaceholder: "अपना प्रोजेक्ट या प्रश्न लिखें...", contactNote: "नीचे पूछें या सीधे संपर्क करें",
+        privacy: "अनुत्तरित प्रश्न इस गाइड को बेहतर बनाने के लिए गुमनाम रूप से नोट किए जा सकते हैं।", thinking: "सोच रहे हैं…",
+        welcomeTitle: "Testing Waters — स्टूडियो गाइड",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (स्था. 2004, बैंगलोर) विक्रम सुब्बैया के नेतृत्व में एक आर्किटेक्चर और कम्प्यूटेशनल डिज़ाइन प्रैक्टिस है।</p><p class=\"tw-msg-summary\">हमारे काम, प्रक्रिया, शुल्क या नया प्रोजेक्ट शुरू करने के बारे में नीचे कुछ भी पूछें।</p>",
+        welcomeDiscipline: "क्या आप <strong>{discipline}</strong> प्रोजेक्ट पर चर्चा करना चाहते हैं? ऊपर सीधे संपर्क करें या नीचे प्रक्रिया, समयसीमा या शुल्क के बारे में पूछें।"
+      },
+      kn: {
+        name: "Kannada", speechLang: "kn-IN", modalTitle: "Testing Waters ಮಾರ್ಗದರ್ಶಿ", send: "ಕೇಳಿ",
+        modalPlaceholder: "ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ವಿವರಿಸಿ...", contactNote: "ಕೆಳಗೆ ಕೇಳಿ ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ",
+        privacy: "ಉತ್ತರಿಸಲಾಗದ ಪ್ರಶ್ನೆಗಳನ್ನು ಈ ಮಾರ್ಗದರ್ಶಿಯನ್ನು ಸುಧಾರಿಸಲು ಅನಾಮಧೇಯವಾಗಿ ದಾಖಲಿಸಬಹುದು.", thinking: "ಆಲೋಚಿಸುತ್ತಿದೆ…",
+        welcomeTitle: "Testing Waters — ಸ್ಟುಡಿಯೋ ಮಾರ್ಗದರ್ಶಿ",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (ಸ್ಥಾಪನೆ 2004, ಬೆಂಗಳೂರು) ವಿಕ್ರಮ್ ಸುಬ್ಬಯ್ಯ ಅವರ ನೇತೃತ್ವದ ಆರ್ಕಿಟೆಕ್ಚರ್ ಮತ್ತು ಕಂಪ್ಯೂಟೇಶನಲ್ ಡಿಸೈನ್ ಸ್ಟುಡಿಯೋ ಆಗಿದೆ.</p><p class=\"tw-msg-summary\">ನಮ್ಮ ಕೆಲಸ, ಪ್ರಕ್ರಿಯೆ, ಶುಲ್ಕ ಅಥವಾ ಹೊಸ ಪ್ರಾಜೆಕ್ಟ್ ಕುರಿತು ಕೆಳಗೆ ಕೇಳಿ.</p>",
+        welcomeDiscipline: "<strong>{discipline}</strong> ಪ್ರಾಜೆಕ್ಟ್ ಕುರಿತು ಚರ್ಚಿಸಲು ಬಯಸುತ್ತೀರಾ? ಮೇಲೆ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ ಅಥವಾ ಕೆಳಗೆ ಪ್ರಕ್ರಿಯೆ, ಸಮಯ ಅಥವಾ ಶುಲ್ಕದ ಬಗ್ಗೆ ಕೇಳಿ."
+      },
+      ta: {
+        name: "Tamil", speechLang: "ta-IN", modalTitle: "Testing Waters வழிகாட்டி", send: "கேளுங்கள்",
+        modalPlaceholder: "உங்கள் திட்டம் அல்லது கேள்வியை எழுதுங்கள்...", contactNote: "கீழே கேளுங்கள் அல்லது நேரடியாகத் தொடர்பு கொள்ளுங்கள்",
+        privacy: "பதிலளிக்கப்படாத கேள்விகள் இந்த வழிகாட்டியை மேம்படுத்த அநாமதேயமாகக் குறிக்கப்படலாம்.", thinking: "சிந்திக்கிறது…",
+        welcomeTitle: "Testing Waters — ஸ்டுடியோ வழிகாட்டி",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (நிறுவப்பட்டது 2004, பெங்களூரு) விக்ரம் சுப்பையா தலைமையிலான கட்டிடக்கலை மற்றும் கணினி வடிவமைப்பு நிறுவனமாகும்.</p><p class=\"tw-msg-summary\">எங்கள் பணி, செயல்முறை, கட்டணம் அல்லது புதிய திட்டம் குறித்து கீழே கேளுங்கள்.</p>",
+        welcomeDiscipline: "<strong>{discipline}</strong> திட்டம் குறித்து பேச விரும்புகிறீர்களா? மேலே தொடர்பு கொள்ளவும் அல்லது கீழே செயல்முறை, கால அளவு, கட்டணம் குறித்து கேளுங்கள்."
+      },
+      te: {
+        name: "Telugu", speechLang: "te-IN", modalTitle: "Testing Waters గైడ్", send: "అడగండి",
+        modalPlaceholder: "మీ ప్రాజెక్ట్ లేదా ప్రశ్నను వివరించండి...", contactNote: "క్రింద అడగండి లేదా నేరుగా సంప్రదించండి",
+        privacy: "సమాధానం లేని ప్రశ్నలు ఈ గైడ్‌ను మెరుగుపరచడానికి అజ్ఞాతంగా నమోదు చేయబడవచ్చు.", thinking: "ఆలోచిస్తోంది…",
+        welcomeTitle: "Testing Waters — స్టూడియో గైడ్",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (స్థాపన 2004, బెంగళూరు) విక్రమ్ సుబ్బయ్య నేతృత్వంలోని ఆర్కిటెక్చర్ మరియు కంప్యూటేషనల్ డిజైన్ సంస్థ.</p><p class=\"tw-msg-summary\">మా పని, ప్రక్రియ, ఫీజులు లేదా కొత్త ప్రాజెక్ట్ గురించి క్రింద అడగండి.</p>",
+        welcomeDiscipline: "<strong>{discipline}</strong> ప్రాజెక్ట్ గురించి చర్చించాలనుకుంటున్నారా? పైన నేరుగా సంప్రదించండి లేదా క్రింద ప్రక్రియ, సమయం, ఫీజుల గురించి అడగండి."
+      },
+      ml: {
+        name: "Malayalam", speechLang: "ml-IN", modalTitle: "Testing Waters ഗൈഡ്", send: "ചോദിക്കുക",
+        modalPlaceholder: "നിങ്ങളുടെ പ്രോജക്റ്റ് അല്ലെങ്കിൽ ചോദ്യം വിവരിക്കുക...", contactNote: "താഴെ ചോദിക്കുക അല്ലെങ്കിൽ നേരിട്ട് ബന്ധപ്പെടുക",
+        privacy: "ഉത്തരമില്ലാത്ത ചോദ്യങ്ങൾ ഈ ഗൈഡ് മെച്ചപ്പെടുത്താൻ അജ്ഞാതമായി രേഖപ്പെടുത്തിയേക്കാം.", thinking: "ചിന്തിക്കുന്നു…",
+        welcomeTitle: "Testing Waters — സ്റ്റുഡിയോ ഗൈഡ്",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (സ്ഥാപിതം 2004, ബെംഗളൂരു) വിക്രം സുബ്ബയ്യ നയിക്കുന്ന ആർക്കിടെക്ചർ, കമ്പ്യൂട്ടേഷണൽ ഡിസൈൻ സ്ഥാപനമാണ്.</p><p class=\"tw-msg-summary\">ഞങ്ങളുടെ പ്രവർത്തനം, പ്രക്രിയ, ഫീസ് അല്ലെങ്കിൽ പുതിയ പ്രോജക്റ്റിനെക്കുറിച്ച് താഴെ ചോദിക്കുക.</p>",
+        welcomeDiscipline: "<strong>{discipline}</strong> പ്രോജക്റ്റിനെക്കുറിച്ച് സംസാരിക്കണോ? മുകളിൽ നേരിട്ട് ബന്ധപ്പെടുക അല്ലെങ്കിൽ താഴെ പ്രക്രിയ, സമയം, ഫീസ് എന്നിവയെക്കുറിച്ച് ചോദിക്കുക."
+      },
+      fr: {
+        name: "French", speechLang: "fr-FR", modalTitle: "Guide Testing Waters", send: "Envoyer",
+        modalPlaceholder: "Décrivez votre projet ou question...", contactNote: "Posez votre question ci-dessous ou contactez-nous",
+        privacy: "Les questions sans réponse peuvent être notées anonymement pour améliorer ce guide.", thinking: "Réflexion…",
+        welcomeTitle: "Testing Waters — Guide du Studio",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (fondé en 2004, Bangalore) est un atelier d'architecture et de design computationnel dirigé par Vikram Subbaiah.</p><p class=\"tw-msg-summary\">Posez vos questions ci-dessous sur nos réalisations, notre démarche, nos honoraires ou le démarrage d'un projet.</p>",
+        welcomeDiscipline: "Vous souhaitez discuter d'un projet <strong>{discipline}</strong> ? Contactez-nous ci-dessus ou posez vos questions sur notre démarche, les délais ou les honoraires."
+      },
+      de: {
+        name: "German", speechLang: "de-DE", modalTitle: "Testing Waters Leitfaden", send: "Fragen",
+        modalPlaceholder: "Beschreiben Sie Ihr Projekt oder Ihre Frage...", contactNote: "Unten fragen oder direkt kontaktieren",
+        privacy: "Unbeantwortete Fragen können anonym notiert werden, um diesen Leitfaden zu verbessern.", thinking: "Einen Moment…",
+        welcomeTitle: "Testing Waters — Studio-Leitfaden",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (gegr. 2004, Bangalore) ist ein Büro für Architektur und Computational Design unter der Leitung von Vikram Subbaiah.</p><p class=\"tw-msg-summary\">Fragen Sie unten nach Projekten, Ablauf, Honorar oder einem Projektstart.</p>",
+        welcomeDiscipline: "Möchten Sie ein <strong>{discipline}</strong>-Projekt besprechen? Kontaktieren Sie uns oben oder fragen Sie unten nach Ablauf, Zeitrahmen oder Honorar."
+      },
+      es: {
+        name: "Spanish", speechLang: "es-ES", modalTitle: "Guía de Testing Waters", send: "Enviar",
+        modalPlaceholder: "Describa su proyecto o pregunta...", contactNote: "Pregunte abajo o contáctenos directamente",
+        privacy: "Las preguntas sin respuesta pueden anotarse de forma anónima para mejorar esta guía.", thinking: "Pensando…",
+        welcomeTitle: "Testing Waters — Guía del Estudio",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (est. 2004, Bangalore) es un estudio de arquitectura y diseño computacional dirigido por Vikram Subbaiah.</p><p class=\"tw-msg-summary\">Pregunte abajo sobre nuestros proyectos, proceso, honorarios o cómo iniciar un proyecto.</p>",
+        welcomeDiscipline: "¿Desea hablar sobre un proyecto de <strong>{discipline}</strong>? Contáctenos arriba o pregunte abajo sobre el proceso, plazos u honorarios."
+      },
+      it: {
+        name: "Italian", speechLang: "it-IT", modalTitle: "Guida Testing Waters", send: "Invia",
+        modalPlaceholder: "Descrivi il tuo progetto o domanda...", contactNote: "Chiedi qui sotto o contattaci direttamente",
+        privacy: "Le domande senza risposta possono essere annotate in forma anonima per migliorare questa guida.", thinking: "Elaborazione…",
+        welcomeTitle: "Testing Waters — Guida dello Studio",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (fondato nel 2004, Bangalore) è uno studio di architettura e design computazionale guidato da Vikram Subbaiah.</p><p class=\"tw-msg-summary\">Chiedi qui sotto informazioni su progetti, processo, compensi o su come iniziare un progetto.</p>",
+        welcomeDiscipline: "Vuoi discutere un progetto di <strong>{discipline}</strong>? Contattaci sopra o chiedi qui sotto informazioni su processo, tempistiche o compensi."
+      },
+      pt: {
+        name: "Portuguese", speechLang: "pt-BR", modalTitle: "Guia Testing Waters", send: "Enviar",
+        modalPlaceholder: "Descreva seu projeto ou pergunta...", contactNote: "Pergunte abaixo ou entre em contato diretamente",
+        privacy: "Perguntas sem resposta podem ser registradas anonimamente para aprimorar este guia.", thinking: "Pensando…",
+        welcomeTitle: "Testing Waters — Guia do Estúdio",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (est. 2004, Bangalore) é um estúdio de arquitetura e design computacional liderado por Vikram Subbaiah.</p><p class=\"tw-msg-summary\">Pergunte abaixo sobre nossos projetos, processo, honorários ou como iniciar um projeto.</p>",
+        welcomeDiscipline: "Quer conversar sobre um projeto de <strong>{discipline}</strong>? Entre em contato acima ou pergunte abaixo sobre processo, prazos ou honorários."
+      },
+      ja: {
+        name: "Japanese", speechLang: "ja-JP", modalTitle: "Testing Waters ガイド", send: "送信",
+        modalPlaceholder: "プロジェクトやご質問をご記入ください...", contactNote: "以下から質問、または直接お問い合わせください",
+        privacy: "未回答の質問は本ガイド改善のため匿名で記録される場合があります。", thinking: "確認中…",
+        welcomeTitle: "Testing Waters — スタジオガイド",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong>（2004年設立・バンガロール）は、Vikram Subbaiah率いる建築・コンピュテーショナルデザイン事務所です。</p><p class=\"tw-msg-summary\">実績、進め方、設計料、ご相談方法などについて以下よりお尋ねください。</p>",
+        welcomeDiscipline: "<strong>{discipline}</strong>のプロジェクトについてご相談ですか？上記より直接ご連絡いただくか、進め方・期間・設計料についてお尋ねください。"
+      },
+      ar: {
+        name: "Arabic", speechLang: "ar-SA", modalTitle: "دليل Testing Waters", send: "إرسال",
+        modalPlaceholder: "صف مشروعك أو سؤالك...", contactNote: "اسأل أدناه أو تواصل معنا مباشرة",
+        privacy: "قد يتم تسجيل الأسئلة غير المجابة بشكل مجهول لتحسين هذا الدليل.", thinking: "جارٍ التفكير…",
+        welcomeTitle: "Testing Waters — دليل الاستوديو",
+        welcomeBody: "<p class=\"tw-msg-summary\"><strong>Testing Waters</strong> (تأسس عام 2004 في بنغالور) هو استوديو للعمارة والتصميم الحوسبي بقيادة فيكرام سوبايا.</p><p class=\"tw-msg-summary\">اسأل أدناه عن أعمالنا أو منهجيتنا أو أتعابنا أو بدء مشروع جديد.</p>",
+        welcomeDiscipline: "هل ترغب في مناقشة مشروع <strong>{discipline}</strong>؟ تواصل معنا أعلاه أو اسأل أدناه عن المنهجية أو الجدول الزمني أو الأتعاب."
+      }
     };
 
     function detectLocaleFromBrowser() {
@@ -1549,9 +1646,11 @@
       currentAskLocale = loc;
       const dir = key === "ar" ? "rtl" : "ltr";
       if (ui.panel) ui.panel.setAttribute("dir", dir);
+      if (ui.modalTitle) ui.modalTitle.textContent = loc.modalTitle;
       if (ui.input) ui.input.placeholder = loc.modalPlaceholder;
       if (ui.sendBtn) ui.sendBtn.textContent = loc.send;
       if (ui.contactNote) ui.contactNote.textContent = loc.contactNote;
+      if (ui.privacyNote) ui.privacyNote.textContent = loc.privacy;
       const tip = `Language: ${loc.name} (${key.toUpperCase()})`;
       if (ui.langSelect) {
         if (ui.langSelect.value !== key) ui.langSelect.value = key;
@@ -1560,6 +1659,9 @@
       if (ui.launcherLang) {
         if (ui.launcherLang.value !== key) ui.launcherLang.value = key;
         ui.launcherLang.title = tip;
+      }
+      if (!ui.messages.querySelector(".tw-msg--user")) {
+        applyContext(state.activeDiscipline);
       }
     }
 
