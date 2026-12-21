@@ -77,26 +77,15 @@
 
     panelsMount.innerHTML = DISCIPLINES.map((d) => {
       const watersAttr = d.watersClass ? ` class="${d.watersClass}"` : "";
-      const slidesHtml = (d.slides || []).map((slide, idx) => {
-        const divs = slide.innerDivClasses || ["", "", ""];
-        const dotsHtml = buildStepDotsHtml(idx, d.slides.length);
-        const dotSpanCls = d.panelId === "Landscape" && idx === 0
-          ? "slide-dots--landscape-1"
-          : dotSpanClasses[idx](d.grpClass);
-        const brCls1 = idx === 0 ? `br-zlxe ${d.grpClass}` : idx === 1 ? `br-reza ${d.grpClass}` : `br-u97a ${d.grpClass}`;
-        const brCls2 = idx === 0 ? `br-ddua ${d.grpClass}` : idx === 1 ? `br-olyn ${d.grpClass}` : `br-t4qu ${d.grpClass}`;
-        const spCls1 = idx === 0 ? `slide-sp-1a ${d.grpClass}` : idx === 1 ? `slide-sp-2a ${d.grpClass}` : `slide-sp-3a ${d.grpClass}`;
-        const spCls2 = idx === 0 ? `slide-sp-1b ${d.grpClass}` : idx === 1 ? `slide-sp-2b ${d.grpClass}` : `slide-sp-3b ${d.grpClass}`;
-
-        return `
-          <div class="${slide.className}" data-grp-id="${slide.id}">
-            <div${divs[0] ? ` class="${divs[0]}"` : ""}><span class="${dotSpanCls}">${dotsHtml}</span></div>
-            <div${divs[1] ? ` class="${divs[1]}"` : ""}><span class="${spCls1}"><br class="${brCls1}"></span></div>
-            <div${divs[2] ? ` class="${divs[2]}"` : ""}><span class="${spCls2}"><br class="${brCls2}"></span></div>
-            ${slide.labelHtml}
-          </div>
-        `;
-      }).join("");
+      const slidesHtml = Array.isArray(d.slides) && d.slides.length
+        ? (() => {
+            const first = d.slides[0];
+            const wordsHtml = d.slides.map((slide, idx) =>
+              `<div class="panel-stage-word" style="animation-delay:${idx * 450}ms">${slide.labelHtml}</div>`
+            ).join("");
+            return `<div class="${first.className} panel-stages-block" data-grp-id="${first.id}">${wordsHtml}</div>`;
+          })()
+        : "";
 
       const glossaryHtml = Array.isArray(d.glossary)
         ? d.glossary.map((entry) => {
@@ -356,11 +345,16 @@
       DISCIPLINES.forEach((other) => {
         const isTarget = other.panelId === item.panelId;
         setStyles(other._panel, {
-          transition: isTarget ? "all 0.5s ease-in" : "all 0.5s ease-out",
+          transition: "opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1)",
           opacity: isTarget ? "1" : "0",
+          transform: isTarget ? "translateY(0)" : "translateY(6px)",
           pointerEvents: isTarget ? "auto" : "none",
           zIndex: isTarget ? "10" : "1"
         });
+        if (other._btn) {
+          other._btn.classList.toggle("is-active", isTarget);
+          other._btn.setAttribute("aria-pressed", String(isTarget));
+        }
         setButtonHoverState(other, isTarget);
       });
       setStyles(twaLogo, { transition: "all 0.5s linear", top: "275px" });
@@ -373,7 +367,17 @@
       activePanelId = "TestingWaters";
       setBackground("Images/cover.webp");
       DISCIPLINES.forEach((item) => {
-        setStyles(item._panel, { transition: "all 0.5s ease-out", opacity: "0", pointerEvents: "none", zIndex: "1" });
+        setStyles(item._panel, {
+          transition: "opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1)",
+          opacity: "0",
+          transform: "translateY(6px)",
+          pointerEvents: "none",
+          zIndex: "1"
+        });
+        if (item._btn) {
+          item._btn.classList.remove("is-active");
+          item._btn.setAttribute("aria-pressed", "false");
+        }
         setButtonHoverState(item, false);
       });
       setStyles(startScreen, { transition: "all 0.5s ease-in", opacity: "1", pointerEvents: "auto", zIndex: "10" });
