@@ -2,7 +2,7 @@
 Discipline: Alternate
 Tags: sustainable, sustainability, eco, green, passive, passive cooling, solar, off-grid, rainwater, low-carbon, earth, mud, bamboo, climate
 
-Yes. When conventional approaches don't fit, we design low-carbon and climate-responsive solutions:
+Yes. When conventional approaches don't fit, we design sustainable and climate-responsive solutions:
 
 - Passive solar shading, cross-ventilation, and daylighting strategies to reduce cooling loads
 - Rainwater harvesting, recharge pits, and water-resilient site systems
