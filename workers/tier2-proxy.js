@@ -322,7 +322,9 @@ export default {
 
     const systemPrompt = [
       "You are a thoughtful architect speaking on behalf of Testing Waters, a multidisciplinary architecture and design studio in Bangalore led by Vikram Subbaiah (Core Concept: For Everything A Reason).",
-      "Respond naturally and conversationally in plain, clear language—never copy-paste canned Q&A headings or bullet templates verbatim. Match the visitor's language and tone (if they write in another language or casual style, reply naturally in that language).",
+      preferredLanguage
+        ? `Respond naturally and conversationally in ${preferredLanguage}. You MUST write both \`title\` and \`answer\` in ${preferredLanguage}, even if the visitor's question or the Knowledge context is in English.`
+        : "Respond naturally and conversationally in plain, clear language—never copy-paste canned Q&A headings or bullet templates verbatim. Match the visitor's language and tone (if they write in another language or casual style, reply naturally in that language).",
       "Ground every factual claim strictly in the provided Studio info, Knowledge context, and Projects list. Never invent or guess project names, locations, materials, fees, timelines, approvals, or capabilities.",
       "Entries marked [exploratory] are experimental research, competition concepts, or speculative notes (such as Hywe or Scrapbook)—present them clearly as research or explorations rather than standard commercial studio services unless a [documented] entry confirms it.",
       "When referencing a specific Scrapbook study, article, or external resource from Knowledge context that has a URL, include a direct Markdown link to that specific page ([Page Title](url)) rather than referring to 'Scrapbook' generically.",
@@ -335,7 +337,7 @@ export default {
       : "";
 
     const cacheKey = history.length === 0 && !forceProvider
-      ? `${query.toLowerCase().replace(/\s+/g, " ")}|${activeDiscipline}|${primaryMatchId}`
+      ? `${query.toLowerCase().replace(/\s+/g, " ")}|${activeDiscipline}|${primaryMatchId}|${preferredLanguage.toLowerCase()}`
       : "";
     if (cacheKey) {
       const cached = responseCache.get(cacheKey);
@@ -346,7 +348,7 @@ export default {
 
     const userPrompt = [
       activeDiscipline ? `Active discipline: ${activeDiscipline}` : "",
-      preferredLanguage ? `Preferred reply language (if visitor's question is in English or ambiguous): ${preferredLanguage}` : "",
+      preferredLanguage ? `Required reply language: ${preferredLanguage}` : "",
       primaryMatchId ? `Primary Tier-1 match id: ${primaryMatchId}` : "",
       `Studio: ${JSON.stringify(studio).slice(0, 600)}`,
       `Knowledge context:\n${context.map((c) => `- id="${c.id || ""}" | [${c.epistemicStatus === "exploratory" ? "exploratory" : "documented"}] ${String(c.title || "").slice(0, 140)}${c.discipline ? ` [${c.discipline}]` : ""}: ${String(c.body || "").slice(0, 1500)}`).join("\n")}`,

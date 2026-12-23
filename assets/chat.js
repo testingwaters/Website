@@ -1089,7 +1089,7 @@
         body: JSON.stringify({
           query,
           activeDiscipline: state.activeDiscipline,
-          preferredLanguage: currentCustomLanguage ? currentCustomLanguage.label : (currentLangKey !== "en" ? currentLangKey : ""),
+          preferredLanguage: currentCustomLanguage ? currentCustomLanguage.label : (currentLangKey !== "en" && currentAskLocale ? currentAskLocale.name : ""),
           primaryMatchId,
           guardStrikes: state.guardStrikes || 0,
           history: conversationHistory.slice(-6),
