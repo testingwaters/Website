@@ -1085,7 +1085,7 @@
       const res = await fetch(state.tier2Endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(9000) : undefined,
+        signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(18000) : undefined,
         body: JSON.stringify({
           query,
           activeDiscipline: state.activeDiscipline,

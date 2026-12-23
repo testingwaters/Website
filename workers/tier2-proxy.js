@@ -237,8 +237,8 @@ export default {
       });
     }
 
-    if (!env.GROQ_API_KEY && !env.GEMINI_API_KEY) {
-      return jsonResponse({ error: "Missing GROQ_API_KEY or GEMINI_API_KEY secret" }, 500, origin);
+    if (!env.GROQ_API_KEY && !env.GEMINI_API_KEY && !env.AI) {
+      return jsonResponse({ error: "Missing GROQ_API_KEY, GEMINI_API_KEY, or AI binding" }, 500, origin);
     }
 
     const contentLength = Number(request.headers.get("Content-Length") || 0);
@@ -377,7 +377,7 @@ export default {
             { role: "user", content: userPrompt }
           ]
         }),
-        signal: AbortSignal.timeout(8000)
+        signal: AbortSignal.timeout(12000)
       });
       if (!res.ok) {
         const errText = await res.text().catch(() => "");
@@ -444,7 +444,37 @@ export default {
 
     const errors = [];
 
-    if (env.GEMINI_API_KEY && forceProvider !== "groq") {
+    if (env.GROQ_API_KEY && forceProvider !== "gemini" && forceProvider !== "workers-ai") {
+      try {
+        const groqEndpoint = "https://api.groq.com/openai/v1/chat/completions";
+        let groqModel = env.GROQ_MODEL || "llama-3.3-70b-versatile";
+        let r = await callOpenAICompat(groqEndpoint, env.GROQ_API_KEY, groqModel);
+        if (!r.ok && r.status === 404 && !env.GROQ_MODEL) {
+          const listRes = await fetch("https://api.groq.com/openai/v1/models", {
+            headers: { "Authorization": `Bearer ${env.GROQ_API_KEY}` },
+            signal: AbortSignal.timeout(5000)
+          });
+          if (listRes.ok) {
+            const listData = await listRes.json();
+            const candidates = (listData.data || [])
+              .map((m) => m && m.id)
+              .filter((id) => id && /^(llama|meta-llama|qwen|openai\/gpt-oss|mixtral|gemma|moonshotai)/i.test(id) && !/guard|safeguard|prompt|whisper|tts|audio|orpheus/i.test(id))
+              .slice(0, 3);
+            for (const cand of candidates) {
+              groqModel = cand;
+              r = await callOpenAICompat(groqEndpoint, env.GROQ_API_KEY, groqModel);
+              if (r.ok && r.content) break;
+            }
+          }
+        }
+        if (r.ok && r.content) return finalizeResponse(parseModelJson(r.content, `groq:${groqModel}`));
+        errors.push({ provider: "groq", status: r.status, model: r.model, detail: r.detail });
+      } catch (e) {
+        errors.push({ provider: "groq", detail: e.message });
+      }
+    }
+
+    if (env.GEMINI_API_KEY && forceProvider !== "groq" && forceProvider !== "workers-ai") {
       const modelsToTry = env.GEMINI_MODEL
         ? [env.GEMINI_MODEL]
         : ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"];
@@ -484,7 +514,7 @@ export default {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: requestBody,
-          signal: AbortSignal.timeout(8000)
+          signal: AbortSignal.timeout(12000)
         });
       }
 
@@ -532,33 +562,32 @@ export default {
       errors.push({ provider: "gemini", status: geminiRes ? geminiRes.status : 504, model: lastGeminiModel, detail: gErr.slice(0, 180) });
     }
 
-    if (env.GROQ_API_KEY) {
-      try {
-        const groqEndpoint = "https://api.groq.com/openai/v1/chat/completions";
-        let groqModel = env.GROQ_MODEL || "llama-3.3-70b-versatile";
-        let r = await callOpenAICompat(groqEndpoint, env.GROQ_API_KEY, groqModel);
-        if (!r.ok && r.status === 404 && !env.GROQ_MODEL) {
-          const listRes = await fetch("https://api.groq.com/openai/v1/models", {
-            headers: { "Authorization": `Bearer ${env.GROQ_API_KEY}` },
-            signal: AbortSignal.timeout(5000)
+    if (env.AI && forceProvider !== "groq" && forceProvider !== "gemini") {
+      const cfModels = env.CF_AI_MODEL
+        ? [env.CF_AI_MODEL]
+        : ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"];
+      for (const cfModel of cfModels) {
+        try {
+          const aiRes = await env.AI.run(cfModel, {
+            messages: [
+              {
+                role: "system",
+                content: `${systemPrompt}\nAlways respond with valid JSON matching: {"title": string, "answer": string, "englishQuery": string, "projectIds": string[], "sourceIds": string[], "grounded": boolean}.`
+              },
+              { role: "user", content: userPrompt }
+            ],
+            temperature: 0.3,
+            max_tokens: 450
           });
-          if (listRes.ok) {
-            const listData = await listRes.json();
-            const candidates = (listData.data || [])
-              .map((m) => m && m.id)
-              .filter((id) => id && /^(llama|meta-llama|qwen|openai\/gpt-oss|mixtral|gemma|moonshotai)/i.test(id) && !/guard|safeguard|prompt|whisper|tts|audio|orpheus/i.test(id))
-              .slice(0, 3);
-            for (const cand of candidates) {
-              groqModel = cand;
-              r = await callOpenAICompat(groqEndpoint, env.GROQ_API_KEY, groqModel);
-              if (r.ok && r.content) break;
-            }
+          const rawText = typeof aiRes?.response === "string"
+            ? aiRes.response
+            : (aiRes?.response ? JSON.stringify(aiRes.response) : "");
+          if (rawText) {
+            return finalizeResponse(parseModelJson(rawText, `workers-ai:${cfModel}`));
           }
+        } catch (e) {
+          errors.push({ provider: "workers-ai", model: cfModel, detail: String(e?.message || e).slice(0, 180) });
         }
-        if (r.ok && r.content) return finalizeResponse(parseModelJson(r.content, `groq:${groqModel}`));
-        errors.push({ provider: "groq", status: r.status, model: r.model, detail: r.detail });
-      } catch (e) {
-        errors.push({ provider: "groq", detail: e.message });
       }
     }
 
