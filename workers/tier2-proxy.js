@@ -323,7 +323,7 @@ export default {
     const systemPrompt = [
       "You are a thoughtful architect speaking on behalf of Testing Waters, a multidisciplinary architecture and design studio in Bangalore led by Vikram Subbaiah (Core Concept: For Everything A Reason).",
       preferredLanguage
-        ? `Respond naturally and conversationally in ${preferredLanguage}. You MUST write both \`title\` and \`answer\` in ${preferredLanguage}, even if the visitor's question or the Knowledge context is in English.`
+        ? `Respond naturally and conversationally in ${preferredLanguage}. You MUST write \`title\`, \`answer\`, and \`translatedQuery\` (the visitor's question translated into ${preferredLanguage}) in ${preferredLanguage}, even if the visitor's question or the Knowledge context is in English.`
         : "Respond naturally and conversationally in plain, clear language—never copy-paste canned Q&A headings or bullet templates verbatim. Match the visitor's language and tone (if they write in another language or casual style, reply naturally in that language).",
       "Ground every factual claim strictly in the provided Studio info, Knowledge context, and Projects list. Never invent or guess project names, locations, materials, fees, timelines, approvals, or capabilities.",
       "Entries marked [exploratory] are experimental research, competition concepts, or speculative notes (such as Hywe or Scrapbook)—present them clearly as research or explorations rather than standard commercial studio services unless a [documented] entry confirms it.",
@@ -374,7 +374,7 @@ export default {
           messages: [
             {
               role: "system",
-              content: `${systemPrompt}\nAlways respond with valid JSON matching: {"title": string, "answer": string, "englishQuery": string, "projectIds": string[], "sourceIds": string[], "grounded": boolean}.`
+              content: `${systemPrompt}\nAlways respond with valid JSON matching: {"title": string, "answer": string, "englishQuery": string, "translatedQuery": string, "projectIds": string[], "sourceIds": string[], "grounded": boolean}.`
             },
             { role: "user", content: userPrompt }
           ]
@@ -408,6 +408,7 @@ export default {
           title: String(parsed.title || "Testing Waters — Studio Guide"),
           answer: String(parsed.answer || ""),
           englishQuery: String(parsed.englishQuery || query).trim(),
+          translatedQuery: preferredLanguage ? String(parsed.translatedQuery || "").trim() : "",
           projectIds,
           sourceIds,
           grounded
@@ -494,6 +495,7 @@ export default {
               title: { type: "STRING" },
               answer: { type: "STRING" },
               englishQuery: { type: "STRING" },
+              translatedQuery: { type: "STRING" },
               projectIds: {
                 type: "ARRAY",
                 items: { type: "STRING" }
@@ -574,7 +576,7 @@ export default {
             messages: [
               {
                 role: "system",
-                content: `${systemPrompt}\nAlways respond with valid JSON matching: {"title": string, "answer": string, "englishQuery": string, "projectIds": string[], "sourceIds": string[], "grounded": boolean}.`
+                content: `${systemPrompt}\nAlways respond with valid JSON matching: {"title": string, "answer": string, "englishQuery": string, "translatedQuery": string, "projectIds": string[], "sourceIds": string[], "grounded": boolean}.`
               },
               { role: "user", content: userPrompt }
             ],

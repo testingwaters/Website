@@ -787,6 +787,7 @@
       el.textContent = text;
       ui.messages.appendChild(el);
       scrollToBottom();
+      return el;
     }
 
     function createProjectThumbButton(proj) {
@@ -1133,6 +1134,7 @@
         wantsMedia: false,
         grounded: data.grounded !== false,
         terminate: Boolean(data.terminate),
+        translatedQuery: String(data.translatedQuery || "").trim(),
         sourceIds,
         sourceMediaEntries,
         sourceExternalPodcasts,
@@ -1203,11 +1205,12 @@
       if (ui.form) ui.form.hidden = true;
     }
 
-    async function handleQuery(rawText) {
+    async function handleQuery(rawText, displayText) {
       if (state.terminated) return;
       const query = String(rawText || "").trim();
       if (!query) return;
-      appendUserMessage(query);
+      const shownText = String(displayText || query).trim();
+      const userMsgEl = appendUserMessage(shownText);
 
       const detectedLang = detectLocaleFromText(query);
       if (detectedLang) applyAskLocale(detectedLang);
@@ -1259,7 +1262,12 @@
             if (!tier2 && !result.rateLimited) {
               tier2 = await tryBrowserLlmFallback(query, kb, result);
             }
-            if (tier2) result = tier2;
+            if (tier2) {
+              result = tier2;
+              if (userMsgEl && tier2.translatedQuery && !displayText) {
+                userMsgEl.textContent = tier2.translatedQuery;
+              }
+            }
           } catch (_) {
             if (!result.rateLimited) {
               const localAi = await tryBrowserLlmFallback(query, kb, result);
@@ -1890,7 +1898,7 @@
 
     ui.chips.addEventListener("click", (e) => {
       const chip = e.target.closest(".tw-chip");
-      if (chip) handleQuery(chip.getAttribute("data-query") || chip.textContent);
+      if (chip) handleQuery(chip.getAttribute("data-query") || chip.textContent, chip.textContent);
     });
 
     ui.form.addEventListener("submit", (e) => {
